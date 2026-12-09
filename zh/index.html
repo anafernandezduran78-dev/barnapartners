@@ -164,6 +164,11 @@
   .contact p{max-width:560px;opacity:.85;margin:20px 0 32px}
   .contact a.mail{font-family:var(--display);font-size:40px;color:var(--roig);text-decoration:none;border-bottom:3px solid var(--roig)}
   :lang(zh) .contact a.mail{font-family:var(--text);font-size:28px}
+  .renov{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:48px;align-items:center}
+  .renov video{width:100%;max-width:360px;aspect-ratio:9/16;background:var(--negre);display:block}
+  .renov h2{font-size:clamp(44px,6vw,76px);margin:10px 0 16px}
+  .renov p{font-size:16px;max-width:520px;color:#2a2a2e}
+  @media (max-width:800px){.renov{grid-template-columns:1fr}}
   footer{background:var(--blanc);color:var(--gris);font-size:12px;padding:28px 0;border-top:1px solid #e3e3df}
   footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   @media (max-width:800px){

@@ -245,6 +245,11 @@ CSS = """
   .contact p{max-width:560px;opacity:.85;margin:20px 0 32px}
   .contact a.mail{font-family:var(--display);font-size:40px;color:var(--roig);text-decoration:none;border-bottom:3px solid var(--roig)}
   :lang(zh) .contact a.mail{font-family:var(--text);font-size:28px}
+  .renov{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:48px;align-items:center}
+  .renov video{width:100%;max-width:360px;aspect-ratio:9/16;background:var(--negre);display:block}
+  .renov h2{font-size:clamp(44px,6vw,76px);margin:10px 0 16px}
+  .renov p{font-size:16px;max-width:520px;color:#2a2a2e}
+  @media (max-width:800px){.renov{grid-template-columns:1fr}}
   footer{background:var(--blanc);color:var(--gris);font-size:12px;padding:28px 0;border-top:1px solid #e3e3df}
   footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   @media (max-width:800px){
@@ -426,7 +431,7 @@ def render(lang):
   </div>
 </section>
 
-<section class="quote">
+{video_section(lang)}<section class="quote">
   <div class="wrap">
     <blockquote>{e(t["quote_h"])}</blockquote>
   </div>
@@ -451,6 +456,23 @@ def render(lang):
 
 </body>
 </html>
+"""
+
+
+def video_section(lang):
+    """Vídeo de renovacions: només a la versió catalana (el vídeo és en CA)."""
+    if lang != "ca":
+        return ""
+    return """<section class="paper">
+  <div class="wrap renov">
+    <video controls playsinline preload="metadata" aria-label="Renovacions de partners del CB Grup Barna, vídeo vertical en català" src="/assets/video/renovacions-barna-ca.mp4"></video>
+    <div>
+      <p class="eyebrow">Renovacions</p>
+      <h2>Un any més,<br>al nostre costat</h2>
+      <p>Els partners que continuen fent equip amb el club, en un vídeo curt. Les renovacions d'enguany inclouen Ovella Negra i Fujifilm instax.</p>
+    </div>
+  </div>
+</section>
 """
 
 
