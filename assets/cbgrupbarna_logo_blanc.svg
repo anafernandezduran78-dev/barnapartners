@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 500 515"
+     width="500" height="515">
+
+  <!-- CB Grup Barna — Logo blanc vectoritzat (SVG pur) -->
+
+  <defs>
+    <mask id="stripe-mask">
+      <polygon points="150.23,35.93 349.77,35.93 408.46,57.76 91.54,57.76" fill="white"/>
+      <line x1="131.16" y1="37.43" x2="131.16" y2="56.76" stroke="black" stroke-width="1.8" stroke-linecap="round"/>
+      <line x1="170.77" y1="37.43" x2="170.77" y2="56.76" stroke="black" stroke-width="1.8" stroke-linecap="round"/>
+      <line x1="210.39" y1="37.43" x2="210.39" y2="56.76" stroke="black" stroke-width="1.8" stroke-linecap="round"/>
+      <line x1="250.00" y1="37.43" x2="250.00" y2="56.76" stroke="black" stroke-width="1.8" stroke-linecap="round"/>
+      <line x1="289.61" y1="37.43" x2="289.61" y2="56.76" stroke="black" stroke-width="1.8" stroke-linecap="round"/>
+      <line x1="329.23" y1="37.43" x2="329.23" y2="56.76" stroke="black" stroke-width="1.8" stroke-linecap="round"/>
+      <line x1="368.84" y1="37.43" x2="368.84" y2="56.76" stroke="black" stroke-width="1.8" stroke-linecap="round"/>
+    </mask>
+
+    <path id="left-path"
+          d="M 126.72,144.56 L 179.72,256.25"/>
+    <path id="right-path"
+          d="M 373.28,144.56 L 316.20,264.84"/>
+
+    <mask id="cb-mask">
+      <rect x="98.65" y="58.26" width="302.69" height="77.25" fill="white"/>
+      <text x="174.33" y="110.80"
+            text-anchor="middle"
+            font-family="Impact, Arial Black, sans-serif"
+            font-weight="900" font-size="38.63" fill="black">C.</text>
+      <text x="325.67" y="110.80"
+            text-anchor="middle"
+            font-family="Impact, Arial Black, sans-serif"
+            font-weight="900" font-size="38.63" fill="black">B.</text>
+    </mask>
+  </defs>
+
+  <!-- BORDES TRIANGULARS -->
+  <path fill="white" fill-rule="evenodd"
+        d="M 24.00 20.00 L 476.00 20.00 L 250.00 492.00 Z M 36.31 28.57 L 463.69 28.57 L 250.00 477.00 Z"/>
+  <path fill="white" fill-rule="evenodd"
+        d="M 36.31 28.57 L 463.69 28.57 L 250.00 477.00 Z M 41.23 32.00 L 458.77 32.00 L 250.00 471.00 Z"/>
+  <path fill="white" fill-rule="evenodd"
+        d="M 41.23 32.00 L 458.77 32.00 L 250.00 471.00 Z M 46.16 35.43 L 453.84 35.43 L 250.00 465.00 Z"/>
+
+  <!-- TRAPEZI -->
+  <polygon points="150.23,35.93 349.77,35.93 408.46,57.76 91.54,57.76" fill="white" mask="url(#stripe-mask)"/>
+
+  <!-- CAPÇALERA C.B. -->
+  <rect x="98.65" y="58.26"
+        width="302.69" height="77.25"
+        fill="white" mask="url(#cb-mask)"/>
+  <line x1="250.00" y1="61.26" x2="250.00" y2="132.52"
+        stroke="black" stroke-width="1.2"/>
+  <line x1="98.65" y1="138.02" x2="401.35" y2="138.02"
+        stroke="white" stroke-width="2.5"/>
+
+  <!-- TAULER (backboard) -->
+  <rect x="226.56" y="139.81" width="46.88" height="15.46"
+        fill="none" stroke="white" stroke-width="2.2"/>
+  <rect x="230.56" y="143.81" width="38.88" height="7.46"
+        fill="none" stroke="white" stroke-width="1.2"/>
+
+  <!-- POST tauler → pilota -->
+  <line x1="250.00" y1="155.28" x2="250.00" y2="140.81"
+        stroke="white" stroke-width="2.5"/>
+
+  <!-- PILOTA -->
+  <circle cx="250.00" cy="181.77" r="39.95"
+          fill="none" stroke="white" stroke-width="2.5"/>
+  <line x1="216.05" y1="181.77" x2="283.95" y2="181.77" stroke="white" stroke-width="1.5"/>
+  <line x1="250.00" y1="147.81" x2="250.00" y2="215.72" stroke="white" stroke-width="1.5"/>
+  <path d="M 250.00,147.81 C 216.04,169.78 216.04,193.75 250.00,215.72" fill="none" stroke="white" stroke-width="1.5"/>
+  <path d="M 250.00,147.81 C 283.96,169.78 283.96,193.75 250.00,215.72" fill="none" stroke="white" stroke-width="1.5"/>
+
+  <!-- POST pilota → cèrcol -->
+  <line x1="250.00" y1="222.72" x2="250.00" y2="231.72"
+        stroke="white" stroke-width="2.5"/>
+
+  <!-- CÈRCOL -->
+  <ellipse cx="250.00" cy="231.72" rx="60.34" ry="10.74"
+           fill="none" stroke="white" stroke-width="3"/>
+
+  <!-- XARXA -->
+  <line x1="189.66" y1="231.72" x2="250.00" y2="263.94" stroke="white" stroke-width="0.9"/>
+  <line x1="203.07" y1="231.72" x2="250.00" y2="263.94" stroke="white" stroke-width="0.9"/>
+  <line x1="216.48" y1="231.72" x2="250.00" y2="263.94" stroke="white" stroke-width="0.9"/>
+  <line x1="229.89" y1="231.72" x2="250.00" y2="263.94" stroke="white" stroke-width="0.9"/>
+  <line x1="243.30" y1="231.72" x2="250.00" y2="263.94" stroke="white" stroke-width="0.9"/>
+  <line x1="256.70" y1="231.72" x2="250.00" y2="263.94" stroke="white" stroke-width="0.9"/>
+  <line x1="270.11" y1="231.72" x2="250.00" y2="263.94" stroke="white" stroke-width="0.9"/>
+  <line x1="283.52" y1="231.72" x2="250.00" y2="263.94" stroke="white" stroke-width="0.9"/>
+  <line x1="296.93" y1="231.72" x2="250.00" y2="263.94" stroke="white" stroke-width="0.9"/>
+  <line x1="310.34" y1="231.72" x2="250.00" y2="263.94" stroke="white" stroke-width="0.9"/>
+  <line x1="199.92" y1="239.77" x2="300.08" y2="239.77" stroke="white" stroke-width="0.9"/>
+  <line x1="210.18" y1="247.83" x2="289.82" y2="247.83" stroke="white" stroke-width="0.9"/>
+  <line x1="220.43" y1="255.88" x2="279.57" y2="255.88" stroke="white" stroke-width="0.9"/>
+  <line x1="230.69" y1="263.94" x2="269.31" y2="263.94" stroke="white" stroke-width="0.9"/>
+
+  <!-- CREU DE SANT JORDI -->
+  <rect x="246.25" y="266.51"
+        width="7.50" height="106.13" fill="white"/>
+  <rect x="199.04" y="296.72"
+        width="101.92" height="7.50" fill="white"/>
+
+  <!-- GRUP (costat esquerre) -->
+  <text font-family="'Arial Narrow','Gill Sans MT Condensed',sans-serif"
+        font-size="22.42" font-weight="bold" fill="white" letter-spacing="3">
+    <textPath href="#left-path" startOffset="3%">GRUP</textPath>
+  </text>
+
+  <!-- BARNA (costat dret) -->
+  <text font-family="'Arial Narrow','Gill Sans MT Condensed',sans-serif"
+        font-size="22.42" font-weight="bold" fill="white" letter-spacing="3">
+    <textPath href="#right-path" startOffset="3%">BARNA</textPath>
+  </text>
+
+</svg>
