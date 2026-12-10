@@ -206,7 +206,6 @@ MARQUES = [
     ("Clínica Podològica M.O.", "clinica-podologica-mo.jpg", False),
     ("Keepgoing", "keepgoing.png", False),
     ("Todotrofeo", "todotrofeo.webp", False),
-    ("Sorio / MySorio", "sorio.jpg", False),
     ("Onlywell", "onlywell.webp", False, "/onlywell/"),
 ]
 
