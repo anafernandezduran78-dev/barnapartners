@@ -209,12 +209,43 @@ MARQUES = [
     ("Onlywell", "onlywell.webp", False, "/onlywell/"),
 ]
 
-LOGOS_H = {
-    "ca": "Algunes marques que acompanyen el club",
-    "es": "Algunas marcas que acompañan al club",
-    "en": "Some of the brands that support the club",
-    "zh": "支持俱乐部的部分品牌",
-}
+# Partners del club (partners.json, 33). Logos a assets/partners/.
+PARTNERS = [
+    ("Aquamiga", "aquamiga.png", False, None),
+    ("OSHEE", "catalog/oshee.svg", False, None),
+    ("Eix Clot", "eix-clot.png", False, None),
+    ("Eix Comercial Sant Martí", "eix-comercial-sant-marti.png", False, None),
+    ("Encants Glòries", "catalog/encants-glories.svg", False, None),
+    ("Fundació Mullor", "fundacio-mullor.png", False, None),
+    ("Romeo Abogados", "romeo-abogados.png", False, None),
+    ("Westfield Glòries", "westfield-glories.png", False, None),
+    ("Loteria Clot", "catalog/loteria-clot.png", False, None),
+    ("Your Beauty Corner", "catalog/your-beauty-corner.png", False, "/your-beauty-corner/"),
+    ("GBK · Globasket", "gbk-globabasket.png", False, None),
+    ("Panteres Grogues", "panteres-grogues.png", False, None),
+    ("Time Chamber", "time-chamber.png", False, None),
+    ("Wilson", "catalog/wilson.svg", False, None),
+    ("Today School", "catalog/today-school.png", False, None),
+    ("ESEI", "catalog/esei.png", False, None),
+    ("Melosa", "melosa-hamburgueseria.png", False, None),
+    ("Ovella Negra", "ovella-negra.png", False, None),
+    ("Enlaza", "catalog/enlaza.png", False, None),
+    ("Manual Colors", "manual-colors.png", False, None),
+    ("Armand Òptics", "armand-optics.png", False, None),
+    ("Clínica Bac de Roda", "clinica-dental-bac-de-roda.png", False, None),
+    ("Compex", "catalog/compex.svg", False, None),
+    ("Elite Bags / Bags Up", "catalog/elite-bags.png", False, None),
+    ("Nova Farmàcia Clot", "catalog/nova-farmacia-clot.png", False, None),
+    ("EUNO Display", "catalog/euno-display.svg", False, None),
+    ("Foto Jané", "foto-jane.png", False, None),
+    ("Instax Fujifilm", "instax-fujifilm.png", False, None),
+    ("Roamix", "catalog/roamix.svg", False, None),
+    ("Zoho", "catalog/zoho.png", False, None),
+    ("Salesforce", "catalog/salesforce.svg", False, None),
+    ("Claude", "catalog/anthropic.svg", False, None),
+    ("GBK Teamswear", "catalog/gbk-teamswear.png", False, None),
+]
+
 
 CSS = """
   :root{--roig:#E31E24;--negre:#0A0A0C;--blanc:#FFFFFF;--gris:#6B6F76;--paper:#F4F4F2;
@@ -375,6 +406,13 @@ def render(lang):
         if href:
             img = f'<a href="{href}">{img}</a>'
         return f'      <li{cls}>{img}</li>'
+    def partner_item(name, file, dark, href=None):
+        cls = ' class="dk"' if dark else ""
+        img = f'<img src="/assets/partners/{file}" alt="{e(name)}" loading="lazy">'
+        if href:
+            img = f'<a href="{href}">{img}</a>'
+        return f'      <li{cls}>{img}</li>'
+    partners_html = "\n".join(partner_item(*m) for m in PARTNERS)
     logos_html = "\n".join(logo_item(*m) for m in MARQUES)
     return f"""<!DOCTYPE html>
 <html lang="{HTML_LANG[lang]}">
@@ -445,7 +483,11 @@ def render(lang):
         <p>{e(t["collab_p"])}</p>
       </article>
     </div>
-    <p class="eyebrow logos-h">{e(LOGOS_H[lang])}</p>
+    <p class="eyebrow logos-h">{e(t["partners_h"])}</p>
+    <ul class="logos">
+{partners_html}
+    </ul>
+    <p class="eyebrow logos-h">{e(t["collab_h"])}</p>
     <ul class="logos">
 {logos_html}
     </ul>
