@@ -207,6 +207,7 @@ MARQUES = [
     ("Keepgoing", "keepgoing.png", False),
     ("Todotrofeo", "todotrofeo.webp", False),
     ("Sorio / MySorio", "sorio.jpg", False),
+    ("Onlywell", "onlywell.webp", False, "/onlywell/"),
 ]
 
 LOGOS_H = {
@@ -369,9 +370,12 @@ def render(lang):
         f'        <details{" open" if i == 0 else ""}><summary>{e(q)}</summary><p>{e(a)}</p></details>'
         for i, (q, a) in enumerate(t["faq"])
     )
-    def logo_item(name, file, dark):
+    def logo_item(name, file, dark, href=None):
         cls = ' class="dk"' if dark else ""
-        return f'      <li{cls}><img src="/assets/marques/{file}" alt="{e(name)}" loading="lazy"></li>'
+        img = f'<img src="/assets/marques/{file}" alt="{e(name)}" loading="lazy">'
+        if href:
+            img = f'<a href="{href}">{img}</a>'
+        return f'      <li{cls}>{img}</li>'
     logos_html = "\n".join(logo_item(*m) for m in MARQUES)
     return f"""<!DOCTYPE html>
 <html lang="{HTML_LANG[lang]}">
