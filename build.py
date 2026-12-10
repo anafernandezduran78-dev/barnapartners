@@ -412,8 +412,8 @@ def render(lang):
         if href:
             img = f'<a href="{href}">{img}</a>'
         return f'      <li{cls}>{img}</li>'
-    partners_html = "\n".join(partner_item(*m) for m in PARTNERS)
-    logos_html = "\n".join(logo_item(*m) for m in MARQUES)
+    partners_html = "\n".join(partner_item(*m) for m in sorted(PARTNERS, key=lambda m: m[3] is None))
+    logos_html = "\n".join(logo_item(*m) for m in sorted(MARQUES, key=lambda m: len(m) < 4 or m[3] is None))
     return f"""<!DOCTYPE html>
 <html lang="{HTML_LANG[lang]}">
 <head>
