@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ESBORRANY: noindex fins que el comerç confirmi nom, WhatsApp, horari i acord, i Ana doni l'OK -->
+<meta name="robots" content="noindex, nofollow">
+<title>Parafarmàcia i perfumeria a Sant Martí | Your Beauty Corner</title>
+<meta name="description" content="Parafarmàcia, perfumeria i drogueria a C/ Cantàbria, 33 (Sant Martí, Barcelona). Cestes de regal, botiga en línia i WhatsApp. Comerç col·laborador del CB Grup Barna.">
+<style>
+  :root{--ink:#2a0a1f;--plum:#4a1535;--fuchsia:#b8336f;--gold:#c9a24b;--pink:#f6c9d9;--bg:#fdf7f9;--white:#fff;--text:#2b1a24;--muted:#6e5763;--line:#ead9e1;--black:#050505;--r:18px}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Helvetica Neue",Arial,sans-serif;color:var(--text);background:var(--bg);line-height:1.55;padding-bottom:76px}
+  a{color:var(--fuchsia)}
+  img{max-width:100%;display:block}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .lang{display:flex;gap:6px;justify-content:flex-end;padding:10px 20px 0}
+  .lang button{border:1px solid var(--plum);background:transparent;color:var(--plum);border-radius:999px;padding:4px 12px;font:600 13px Arial;cursor:pointer}
+  .lang button[aria-pressed="true"]{background:var(--plum);color:#fff}
+
+  header.hero{padding:28px 0 40px;background:linear-gradient(160deg,var(--plum) 0%,var(--ink) 100%);color:#fff;border-radius:0 0 var(--r) var(--r)}
+  .kicker{font:700 12px/1 "Courier New",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+  .wordmark{font:800 40px/1.02 Impact,"Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.01em;margin:14px 0 6px}
+  .sub{font-size:17px;opacity:.9;margin:0 0 6px}
+  h1{font:800 clamp(26px,4.6vw,44px)/1.1 Impact,"Arial Narrow",sans-serif;text-transform:uppercase;margin:18px 0 10px;max-width:18ch}
+  .lead{font-size:17px;max-width:52ch;opacity:.95}
+  .ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .btn{display:inline-block;padding:14px 20px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid transparent;text-align:center}
+  .btn-wa{background:#25d366;color:#052e16}
+  .btn-ghost{border-color:#fff;color:#fff}
+  .btn-plum{background:var(--plum);color:#fff}
+  .band{background:var(--black);color:#fff;font:700 12px/1.3 "Courier New",monospace;letter-spacing:.12em;text-transform:uppercase;padding:12px 20px;text-align:center}
+  .band span{color:var(--gold)}
+
+  section{padding:46px 0}
+  h2{font:800 clamp(22px,3vw,30px)/1.15 Impact,"Arial Narrow",sans-serif;text-transform:uppercase;margin:0 0 6px;color:var(--plum)}
+  .answer{font-size:17px;margin:0 0 20px;max-width:70ch}
+  .card-grid{display:grid;gap:14px;grid-template-columns:repeat(2,1fr)}
+  @media(min-width:760px){.card-grid{grid-template-columns:repeat(3,1fr)}}
+  .card{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+  .card h3{margin:0 0 6px;font-size:17px;color:var(--plum)}
+  .card p{margin:0 0 12px;font-size:15px;color:var(--muted)}
+  .card a{font-weight:700;text-decoration:none}
+
+  .facts{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:grid;gap:14px;grid-template-columns:1fr}
+  @media(min-width:760px){.facts{grid-template-columns:1fr 1fr}}
+  .facts dt{font:700 12px Arial;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+  .facts dd{margin:2px 0 0;font-size:16px}
+  .facts a{font-weight:600}
+
+  .reasons{display:grid;gap:12px;grid-template-columns:1fr;padding:0;list-style:none}
+  @media(min-width:760px){.reasons{grid-template-columns:repeat(3,1fr)}}
+  .reasons li{background:var(--white);border-left:4px solid var(--gold);padding:14px 16px;border-radius:10px;font-size:15px}
+  .reasons strong{display:block;color:var(--plum);margin-bottom:4px}
+
+  .baskets{background:var(--plum);color:#fff;border-radius:var(--r);padding:26px;display:grid;gap:14px}
+  @media(min-width:760px){.baskets{grid-template-columns:1fr auto;align-items:center;padding:34px}}
+  .baskets p{margin:0;opacity:.92}
+  .note{font-size:13px;color:var(--muted);margin-top:10px}
+
+  form.lead-form{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:grid;gap:12px;max-width:620px}
+  label{font-weight:600;font-size:14px;display:grid;gap:4px}
+  input,select{font:16px Arial;padding:11px 12px;border:1px solid #cdb9c3;border-radius:10px;width:100%;background:#fff}
+  .check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px}
+  .check input{width:auto;margin-top:4px}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  button.submit{background:var(--plum);color:#fff;border:0;border-radius:999px;padding:14px;font:700 16px Arial;cursor:pointer}
+  button.submit:disabled{opacity:.5;cursor:not-allowed}
+  .form-msg{font-size:14px;color:var(--muted);margin:0}
+
+  .faq details{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+  .faq summary{font-weight:700;cursor:pointer;color:var(--plum)}
+  .faq details p{margin:10px 0 0;font-size:15px}
+
+  .map-box{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:grid;gap:10px}
+  footer{background:var(--black);color:#ddd;padding:30px 0 40px;font-size:14px}
+  footer a{color:#fff}
+  footer .small{font-size:12px;opacity:.75;margin-top:14px}
+
+  .sticky{position:fixed;left:0;right:0;bottom:0;background:var(--white);border-top:1px solid var(--line);display:flex;gap:8px;padding:10px;z-index:9}
+  .sticky a{flex:1;text-align:center;padding:12px;border-radius:999px;font-weight:700;text-decoration:none}
+  .sticky .s-wa{background:#25d366;color:#052e16}
+  .sticky .s-call{background:var(--plum);color:#fff}
+  @media(min-width:900px){.sticky{display:none}body{padding-bottom:0}}
+  [hidden]{display:none!important}
+
+  /* ===== ESTIL DE MARCA (segons la lona v1 de Your Beauty Corner) ===== */
+  :root{--plum:#4a1535;--ink:#3b0a24;--fuchsia:#b8336f;--gold:#c9a24b;--gold-l:#e8d59a;--bg:#fbf1f6;--line:#e6cfd9}
+  body{background:linear-gradient(170deg,#fdf6f9 0%,#f6e6f1 45%,#eef0fa 75%,#e9f3f6 100%);color:#3b1a2c;font-family:Georgia,"Times New Roman",serif}
+  body, p, dd, li, span, label, input, select, button{font-family:Georgia,"Times New Roman",serif}
+  .kicker,.band,.lang button,.facts dt,.btn,.sticky a{font-family:"Helvetica Neue",Arial,sans-serif}
+  .lang button{border-color:var(--gold);color:var(--plum);background:#fff}
+  .lang button[aria-pressed="true"]{background:var(--plum);color:var(--gold-l);border-color:var(--plum)}
+
+  header.hero{background:linear-gradient(135deg,#fff7fb 0%,#f8e4ef 55%,#ece8fb 100%);color:var(--plum);border-radius:0 0 28px 28px;border-bottom:2px solid var(--gold);padding:34px 0 44px;box-shadow:0 10px 30px rgba(74,21,53,.08)}
+  .kicker{color:var(--fuchsia);letter-spacing:.22em}
+  .wordmark{font:700 clamp(34px,6vw,58px)/1.02 Georgia,"Times New Roman",serif;text-transform:none;color:var(--plum);margin:12px 0 0;letter-spacing:0}
+  .wordmark::after{content:"El Rincón de Jenni";display:block;font:italic 400 clamp(22px,3.4vw,32px)/1.2 "Brush Script MT","Snell Roundhand",cursive;color:var(--gold);margin-top:6px}
+  .sub{color:var(--fuchsia);font:600 13px "Helvetica Neue",Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;opacity:1}
+  h1{font:italic 600 clamp(26px,4.4vw,42px)/1.18 Georgia,"Times New Roman",serif;text-transform:none;color:var(--plum);max-width:22ch}
+  .lead{color:#4d2a3e;font-size:17px}
+  .btn-wa{background:#25d366;color:#052e16;box-shadow:0 6px 16px rgba(37,211,102,.25)}
+  .btn-ghost{border:2px solid var(--plum);color:var(--plum);background:transparent}
+  .btn-plum{background:var(--plum);color:var(--gold-l);border:2px solid var(--gold)}
+
+  .band{background:#0b0b0b;color:#fff;border-top:4px solid #e0202a;font:700 13px/1.3 "Helvetica Neue",Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:14px 20px}
+  .band span{color:#e0202a}
+
+  section{padding:52px 0}
+  h2{font:italic 600 clamp(24px,3.2vw,32px)/1.18 Georgia,"Times New Roman",serif;text-transform:none;color:var(--plum)}
+  h2::after{content:"";display:block;width:64px;height:2px;background:var(--gold);margin-top:10px}
+  .answer{color:#4d2a3e}
+  .card{background:rgba(255,255,255,.85);border:1px solid var(--gold-l);border-radius:20px;box-shadow:0 4px 14px rgba(74,21,53,.06)}
+  .card h3{color:var(--plum);font-style:italic}
+  .card p{color:#6b4a5c}
+  .card a{color:var(--fuchsia)}
+  .facts{background:#fff;border:2px solid var(--gold);border-radius:22px;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 5px var(--gold-l)}
+  .facts dt{color:var(--fuchsia)}
+  .facts dd{color:var(--plum);font-weight:600}
+  .reasons li{background:rgba(255,255,255,.9);border-left:3px solid var(--gold);border-radius:14px;color:#4d2a3e}
+  .reasons strong{color:var(--plum);font-style:italic}
+  .baskets{background:linear-gradient(135deg,#4a1535 0%,#6e1f4c 100%);border:2px solid var(--gold);border-radius:24px;color:#fff}
+  .baskets h2{color:var(--gold-l)}
+  .baskets h2::after{background:var(--gold-l)}
+  form.lead-form{background:#fff;border:1px solid var(--gold-l);border-radius:20px}
+  input,select{border-color:var(--line);border-radius:12px;color:var(--plum)}
+  button.submit{background:var(--plum);color:var(--gold-l);border:1px solid var(--gold);border-radius:999px;font-family:"Helvetica Neue",Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+  .faq details{background:rgba(255,255,255,.9);border:1px solid var(--gold-l);border-radius:16px}
+  .faq summary{color:var(--plum);font-style:italic}
+  .map-box{border-radius:20px}
+  footer{background:#0b0b0b;color:#e9dfe4;border-top:4px solid #e0202a;font-family:"Helvetica Neue",Arial,sans-serif}
+  footer a{color:var(--gold-l)}
+  .sticky{background:#fff;border-top:2px solid var(--gold)}
+  .sticky .s-call{background:var(--plum);color:var(--gold-l)}
+<style>
+  /* ===== ESTIL DEL PARTNER (copiat de ybc.sumupstore.com i de la lona): EB Garamond + Open Sans, rosa pàl·lid #FEE8EA, negre per als botons ===== */
+  body{background:#fff;color:#000;font-family:"Open Sans",Arial,sans-serif;font-size:16px}
+  body, p, dd, li, span, label, input, select, button{font-family:"Open Sans",Arial,sans-serif}
+  h1,h2,h3,.wordmark,.faq summary{font-family:"EB Garamond",Georgia,"Times New Roman",serif}
+  .lang button{border:1px solid #000;color:#000;background:#fff;border-radius:0}
+  .lang button[aria-pressed="true"]{background:#000;color:#fff}
+  header.hero{background:#fee8ea;color:#000;border:0;border-radius:0;padding:40px 0 48px;box-shadow:none}
+  .kicker{color:#000;letter-spacing:.16em;font-size:12px}
+  .wordmark{font-weight:500;font-size:clamp(34px,5.6vw,54px);color:#000;letter-spacing:0;text-transform:none}
+  .wordmark::after{content:"El Rincón de Jenni";font-family:"EB Garamond",Georgia,serif;font-style:italic;font-size:clamp(18px,2.6vw,24px);color:#333;margin-top:4px}
+  .sub{color:#000;font-family:"Open Sans",Arial,sans-serif;letter-spacing:.02em;text-transform:none;font-size:16px}
+  h1{font-weight:500;font-style:normal;font-size:clamp(28px,4.4vw,44px);color:#000;max-width:24ch}
+  .lead{color:#222}
+  .btn{border-radius:0;font-weight:600;letter-spacing:.02em}
+  .btn-wa{background:#000;color:#fff;border:2px solid #000;box-shadow:none}
+  .btn-ghost{border:2px solid #000;color:#000;background:transparent}
+  .btn-plum{background:#000;color:#fff;border:2px solid #000}
+  .band{background:#000;color:#fff;border-top:0;font-weight:600;letter-spacing:.12em;font-size:12px}
+  .band span{color:#fff}
+  section{padding:56px 0}
+  h2{font-weight:500;font-style:normal;color:#000;font-size:clamp(26px,3.2vw,34px)}
+  h2::after{background:#000;width:48px;height:1px;margin-top:12px}
+  .answer{color:#222}
+  .card{background:#fff;border:1px solid #e8e8e8;border-radius:0;box-shadow:none}
+  .card h3{font-family:"EB Garamond",Georgia,serif;font-weight:600;font-size:21px;color:#000;font-style:normal}
+  .card p{color:#444}
+  .card a{color:#000;text-decoration:underline}
+  .facts{border:1px solid #000;border-radius:0;box-shadow:none;background:#fff}
+  .facts dt{color:#555}
+  .facts dd{color:#000;font-weight:600}
+  .reasons li{background:#fee8ea;border:0;border-radius:0;color:#000}
+  .reasons strong{color:#000;font-family:"EB Garamond",Georgia,serif;font-size:20px;font-style:normal}
+  .baskets{background:#fee8ea;border:0;border-radius:0;color:#000}
+  .baskets h2{color:#000}
+  .baskets h2::after{background:#000}
+  .baskets p{color:#222}
+  form.lead-form{background:#fff;border:1px solid #000;border-radius:0}
+  input,select{border:1px solid #bbb;border-radius:0;color:#000}
+  button.submit{background:#000;color:#fff;border:0;border-radius:0;letter-spacing:.04em;text-transform:none}
+  .faq details{background:#fff;border:0;border-bottom:1px solid #ddd;border-radius:0}
+  .faq summary{color:#000;font-style:normal;font-size:19px}
+  footer{background:#000;color:#eee;border-top:0}
+  footer a{color:#fff}
+  .sticky{background:#fff;border-top:1px solid #000}
+  .sticky .s-call,.sticky .s-wa{background:#000;color:#fff}
+  .sticky a{border-radius:0}
+  .logo{width:150px;height:auto;margin:0 0 18px}
+  .prod-grid{list-style:none;padding:0;margin:0;display:grid;gap:16px;grid-template-columns:repeat(2,1fr)}
+  @media(min-width:760px){.prod-grid{grid-template-columns:repeat(3,1fr)}}
+  @media(min-width:1000px){.prod-grid{grid-template-columns:repeat(4,1fr)}}
+  .prod{display:block;background:#fff;border:1px solid #e8e8e8;text-decoration:none;color:#000}
+  .prod img{width:100%;aspect-ratio:1/1;object-fit:contain;background:#fff;display:block}
+  .prod .pn{display:block;padding:10px 12px 0;font-size:14px;line-height:1.35;color:#000}
+  .prod .pp{display:block;padding:4px 12px 12px;font-weight:700;color:#000}
+  .band .escut{display:inline-block;vertical-align:middle;margin-right:8px;width:22px;height:auto}
+  /* WhatsApp: cercle verd, com a la lona */
+  .btn-wa,.sticky .s-wa{background:#25d366;color:#052e16;border:2px solid #25d366}
+  .btn-wa::before{content:"";display:inline-block;width:18px;height:18px;margin-right:8px;vertical-align:-3px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23052e16'%3E%3Cpath d='M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8.9-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.5l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z'/%3E%3C/svg%3E") no-repeat center/contain}
+  .sticky .s-wa::before{content:none}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="lang" role="group" aria-label="Idioma">
+  <button type="button" data-lang="ca" aria-pressed="true" data-kpi="idioma_ca">CA</button>
+  <button type="button" data-lang="es" aria-pressed="false" data-kpi="idioma_es">ES</button>
+  <button type="button" data-lang="en" aria-pressed="false" data-kpi="idioma_en">EN</button>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <img class="logo" src="assets/ybc-logo.png" alt="Logotip de Your Beauty Corner" width="150" height="174">
+    <div class="kicker" data-t="kicker"></div>
+    <div class="wordmark">Your Beauty Corner</div>
+    <p class="sub" data-t="sub"></p>
+    <h1 data-t="h1"></h1>
+    <p class="lead" data-t="lead"></p>
+    <div class="ctas">
+      <a class="btn btn-wa" href="#" data-wa="hero" data-kpi="whatsapp_click" data-t-href="waHref" data-t="ctaWa"></a>
+      <a class="btn btn-ghost" href="#como-llegar" data-kpi="map_click" data-t="ctaMap"></a>
+    </div>
+  </div>
+</header>
+
+<section id="ficha" aria-labelledby="fichaH">
+  <div class="wrap">
+    <h2 id="fichaH" data-t="fichaH"></h2>
+    <dl class="facts">
+      <div><dt data-t="fkName"></dt><dd>Your Beauty Corner</dd></div>
+      <div><dt data-t="fkWhat"></dt><dd data-t="fkWhatV"></dd></div>
+      <div><dt data-t="fkAddr"></dt><dd>C/ Cantàbria, 33 · 08020 Barcelona</dd></div>
+      <div><dt data-t="fkPhone"></dt><dd>93 673 98 05</dd></div>
+      <div><dt data-t="fkWa"></dt><dd data-t="fkWaV"></dd></div>
+      <div><dt data-t="fkCats"></dt><dd data-t="fkCatsV"></dd></div>
+      <div><dt data-t="fkHours"></dt><dd data-t="hoursPending"></dd></div>
+      <div><dt data-t="fkUpd"></dt><dd>2 dic 2026</dd></div>
+    </dl>
+  </div>
+</section>
+
+<div class="band"><img class="escut" src="assets/escut-cbgb.png" alt="Escut CB Grup Barna" width="22" height="29"> <span data-t="band"></span></div>
+
+<main>
+
+<section id="que-encuentras">
+  <div class="wrap">
+    <h2 data-t="catH"></h2>
+    <p class="answer" data-t="catA"></p>
+    <div class="card-grid">
+      <div class="card"><h3 data-t="c1t"></h3><p data-t="c1p"></p><a data-kpi="shop_click" data-shop="perfumes" href="https://ybc.sumupstore.com" target="_blank" rel="noopener" data-t="go"></a></div>
+      <div class="card"><h3 data-t="c2t"></h3><p data-t="c2p"></p><a data-kpi="shop_click" data-shop="maquillaje" href="https://ybc.sumupstore.com" target="_blank" rel="noopener" data-t="go"></a></div>
+      <div class="card"><h3 data-t="c3t"></h3><p data-t="c3p"></p><a data-kpi="shop_click" data-shop="corporal" href="https://ybc.sumupstore.com" target="_blank" rel="noopener" data-t="go"></a></div>
+      <div class="card"><h3 data-t="c4t"></h3><p data-t="c4p"></p><a data-kpi="shop_click" data-shop="hogar" href="https://ybc.sumupstore.com" target="_blank" rel="noopener" data-t="go"></a></div>
+      <div class="card"><h3 data-t="c5t"></h3><p data-t="c5p"></p><a data-kpi="shop_click" data-shop="bebe" href="https://ybc.sumupstore.com" target="_blank" rel="noopener" data-t="go"></a></div>
+      <div class="card"><h3 data-t="c6t"></h3><p data-t="c6p"></p><a data-kpi="shop_click" data-shop="parafarmacia" href="https://ybc.sumupstore.com" target="_blank" rel="noopener" data-t="go"></a></div>
+    </div>
+    <p class="note" data-t="priceNote"></p>
+  </div>
+</section>
+
+<section id="destacats" aria-labelledby="prodH">
+  <div class="wrap">
+    <h2 id="prodH" data-t="prodH"></h2>
+    <p class="answer" data-t="prodA"></p>
+    <ul class="prod-grid" id="prodGrid">
+      <li><a class="prod" href="https://ybc.sumupstore.com/product/agrado-aceite-corporal-argan-250ml" target="_blank" rel="noopener" data-kpi="shop_click" data-shop="producte"><img src="https://images.sumup.com/img_0159JJZE1C9KK9A1TV29AGAS8B" alt="Agrado Aceite Corporal Argán 250ml" loading="lazy"><span class="pn">Agrado Aceite Corporal Argán 250ml</span><span class="pp">3,50 €</span></a></li>
+      <li><a class="prod" href="https://ybc.sumupstore.com/product/betres-on-jabon-manos-algodon-and-talco-500ml" target="_blank" rel="noopener" data-kpi="shop_click" data-shop="producte"><img src="https://images.sumup.com/img_7A48WWHTTM9KRT6VPH5N1DCWKM" alt="Betrés On Jabón Manos Algodón & Talco 500ml" loading="lazy"><span class="pn">Betrés On Jabón Manos Algodón &amp; Talco 500ml</span><span class="pp">2,60 €</span></a></li>
+      <li><a class="prod" href="https://ybc.sumupstore.com/product/double-s-beauty-lapiz-de-cejas-vera-s-caramel-1u" target="_blank" rel="noopener" data-kpi="shop_click" data-shop="producte"><img src="https://images.sumup.com/img_76QH8RQYZD9DDB9YATN2V3KM1W" alt="Double S Beauty Låpiz de Cejas Vera's Caramel" loading="lazy"><span class="pn">Double S Beauty Låpiz de Cejas Vera's Caramel 1u</span><span class="pp">11,95 €</span></a></li>
+      <li><a class="prod" href="https://ybc.sumupstore.com/product/jabonalia-jabon-natural-artesano-argan-100g" target="_blank" rel="noopener" data-kpi="shop_click" data-shop="producte"><img src="https://images.sumup.com/img_5FMY0KKSQ78VR9MAP92J0ZQBC3" alt="Jabonalia Jabón Natural Artesano Argán 100g" loading="lazy"><span class="pn">Jabonalia Jabón Natural Artesano Argán 100g</span><span class="pp">5,90 €</span></a></li>
+      <li><a class="prod" href="https://ybc.sumupstore.com/product/low-up-base-de-maquillaje-fluida-04-1u" target="_blank" rel="noopener" data-kpi="shop_click" data-shop="producte"><img src="https://images.sumup.com/img_02ANY10T3K90GSQKKKE7BZ78ZA" alt="Low.up Base de maquillaje fluida 04" loading="lazy"><span class="pn">Low.up Base de maquillaje fluida 04 1u</span><span class="pp">6,99 €</span></a></li>
+      <li><a class="prod" href="https://ybc.sumupstore.com/product/nelly-quitaesmalte-125ml" target="_blank" rel="noopener" data-kpi="shop_click" data-shop="producte"><img src="https://images.sumup.com/img_7Y6CCGV7M2991RKKKWZHDKSB9H" alt="Nelly Quitaesmalte 125ml" loading="lazy"><span class="pn">Nelly Quitaesmalte 125ml</span><span class="pp">1,20 €</span></a></li>
+      <li><a class="prod" href="https://ybc.sumupstore.com/product/nurana-pintalabios-larga-duracion-n071-1u" target="_blank" rel="noopener" data-kpi="shop_click" data-shop="producte"><img src="https://images.sumup.com/img_7BDBSNFCGG928TPW5VM9172HZ5" alt="Nurana Pintalabios larga duración N°71" loading="lazy"><span class="pn">Nurana Pintalabios Larga Duración N°71 1u</span><span class="pp">5,95 €</span></a></li>
+      <li><a class="prod" href="https://ybc.sumupstore.com/product/nuxe-nuxuriance-gold-crema-aceite-nutri-fortificante-50-ml" target="_blank" rel="noopener" data-kpi="shop_click" data-shop="producte"><img src="https://images.sumup.com/img_3QQSEY8BHR9XFVTA403GR8JQMF" alt="Nuxe Nuxuriance Gold crema aceite 50 ml" loading="lazy"><span class="pn">Nuxe Nuxuriance Gold Crema Aceite 50 ml</span><span class="pp">84,90 €</span></a></li>
+      <li><a class="prod" href="https://ybc.sumupstore.com/product/nuxe-sun-perfum-30ml" target="_blank" rel="noopener" data-kpi="shop_click" data-shop="producte"><img src="https://images.sumup.com/img_1KZD0Q3WW6989RKJ8226DQB3EZ" alt="Nuxe Sun Perfum 30ml" loading="lazy"><span class="pn">Nuxe Sun Perfum 30ml</span><span class="pp">21,90 €</span></a></li>
+      <li><a class="prod" href="https://ybc.sumupstore.com/product/agrado-champu-acido-hyaluronico-400ml" target="_blank" rel="noopener" data-kpi="shop_click" data-shop="producte"><img src="https://images.sumup.com/img_3XS62D9E04971SKAESZ1GBHQJ3" alt="Agrado Champú Ácido Hialurónico 400ml" loading="lazy"><span class="pn">Agrado Champú Ácido Hyaluronico 400ml</span><span class="pp">4,50 €</span></a></li>
+      <li><a class="prod" href="https://ybc.sumupstore.com/product/ambar-esencia-sandalo-50ml" target="_blank" rel="noopener" data-kpi="shop_click" data-shop="producte"><img src="https://images.sumup.com/img_1SS3M93W1W94EBZFPBYDVZY6ZG" alt="Ambar Esencia Sandalo 50ml" loading="lazy"><span class="pn">Ambar Esencia Sandalo 50ml</span><span class="pp">2,50 €</span></a></li>
+      <li><a class="prod" href="https://ybc.sumupstore.com/product/armonia-crema-masaje-deportivo-75ml" target="_blank" rel="noopener" data-kpi="shop_click" data-shop="producte"><img src="https://images.sumup.com/img_3Q6ZBMVXBP9SDT92AKZ6X79P7J" alt="Armonia Crema Masaje deportivo 75ml" loading="lazy"><span class="pn">Armonia Crema Masaje deportivo 75ml</span><span class="pp">9,95 €</span></a></li>
+    </ul>
+    <p class="note" id="prodCount"></p>
+    <p style="text-align:center"><button type="button" class="btn btn-plum" id="prodMore" hidden></button></p>
+  </div>
+</section>
+
+<section id="cestas" style="background:var(--white)">
+  <div class="wrap">
+    <div class="baskets">
+      <div>
+        <h2 style="color:#fff" data-t="bkH"></h2>
+        <p data-t="bkP"></p>
+      </div>
+      <a class="btn btn-wa" href="#" data-wa="cestas" data-kpi="whatsapp_click" data-t="bkBtn"></a>
+    </div>
+  </div>
+</section>
+
+<section id="por-que-barrio">
+  <div class="wrap">
+    <h2 data-t="whyH"></h2>
+    <ul class="reasons">
+      <li><strong data-t="w1t"></strong><span data-t="w1p"></span></li>
+      <li><strong data-t="w2t"></strong><span data-t="w2p"></span></li>
+      <li><strong data-t="w3t"></strong><span data-t="w3p"></span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="como-llegar">
+  <div class="wrap">
+    <h2 data-t="visitH"></h2>
+    <p class="answer" data-t="visitA"></p>
+    <dl class="facts">
+      <div><dt data-t="lAddr"></dt><dd>C/ Cantàbria, 33 · 08020 Barcelona</dd></div>
+      <div><dt data-t="lPhone"></dt><dd><a href="tel:+34936739805" data-kpi="call_click">93 673 98 05</a></dd></div>
+      <div><dt data-t="lHours"></dt><dd data-t="hoursPending"></dd></div>
+      <div><dt data-t="lWeb"></dt><dd><a href="https://ybc.sumupstore.com" target="_blank" rel="noopener" data-kpi="shop_click" data-shop="ficha">ybc.sumupstore.com</a></dd></div>
+      <div><dt data-t="lIg"></dt><dd><a href="https://www.instagram.com/your_beauty_corner_s.l/" target="_blank" rel="noopener">@your_beauty_corner_s.l</a></dd></div>
+      <div><dt data-t="lMail"></dt><dd><a href="mailto:yourbeautycornersl@gmail.com">yourbeautycornersl@gmail.com</a></dd></div>
+    </dl>
+    <p style="margin-top:16px"><a class="btn btn-plum" href="https://www.google.com/maps/search/?api=1&amp;query=C%2FCant%C3%A0bria+33+08020+Barcelona" target="_blank" rel="noopener" data-kpi="map_click" data-t="mapBtn"></a></p>
+  </div>
+</section>
+
+<section id="formulari" style="background:var(--white)">
+  <div class="wrap">
+    <h2 data-t="formH"></h2>
+    <p class="answer" data-t="formA"></p>
+    <form class="lead-form" id="leadForm" novalidate>
+      <input type="hidden" name="oid" id="sfOid" value="">
+      <input type="hidden" name="lead_source" value="Landing Your Beauty Corner">
+      <input type="hidden" name="retURL" value="https://cbgrupbarna.com/">
+      <div class="hp" aria-hidden="true"><label>Web <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <label><span data-t="fName"></span><input type="text" name="last_name" required autocomplete="name"></label>
+      <label><span data-t="fContact"></span><input type="text" name="phone" required autocomplete="tel"></label>
+      <label><span data-t="fWhat"></span>
+        <select name="what" required>
+          <option value="" data-t="optPick"></option>
+          <option value="perfumes" data-t="optPerf"></option>
+          <option value="maquillatge" data-t="optMake"></option>
+          <option value="parafarmacia" data-t="optPara"></option>
+          <option value="cesta" data-t="optBasket"></option>
+          <option value="altres" data-t="optOther"></option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" name="consent" required><span data-t="fConsent"></span></label>
+      <button class="submit" type="submit" id="leadBtn" disabled data-t="fSubmit"></button>
+      <p class="form-msg" id="formMsg" data-t="formPending"></p>
+    </form>
+  </div>
+</section>
+
+<section id="faq" class="faq">
+  <div class="wrap">
+    <h2 data-t="faqH"></h2>
+    <details><summary data-t="q1"></summary><p data-t="a1"></p></details>
+    <details><summary data-t="q2"></summary><p data-t="a2"></p></details>
+    <details><summary data-t="q3"></summary><p data-t="a3"></p></details>
+    <details><summary data-t="q4"></summary><p data-t="a4"></p></details>
+    <details><summary data-t="q5"></summary><p data-t="a5"></p></details>
+    <details><summary data-t="q6"></summary><p data-t="a6"></p></details>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p data-t="fPartner"></p>
+    <p data-t="fHealth"></p>
+    <p class="small" data-t="fNames"></p>
+    <p class="small" data-t="fLegal"></p>
+  </div>
+</footer>
+
+<nav class="sticky" aria-label="Contacte ràpid">
+  <a class="s-wa" href="#" data-wa="sticky" data-kpi="whatsapp_click" data-t="ctaWa"></a>
+  <a class="s-call" href="tel:+34936739805" data-kpi="call_click" data-t="ctaCall"></a>
+</nav>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Store",
+  "name":"Your Beauty Corner",
+  "alternateName":"El Rincón De Jenni",
+  "description":"Parafarmàcia, perfumeria i drogueria a Sant Martí, Barcelona. Comerç col·laborador del CB Grup Barna.",
+  "address":{"@type":"PostalAddress","streetAddress":"C/ Cantàbria, 33","postalCode":"08020","addressLocality":"Barcelona","addressCountry":"ES"},
+  "telephone":"+34 93 673 98 05",
+  "email":"yourbeautycornersl@gmail.com",
+  "url":"https://ybc.sumupstore.com",
+  "sameAs":["https://www.instagram.com/your_beauty_corner_s.l/","https://ybc.sumupstore.com"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"Where is Your Beauty Corner?","acceptedAnswer":{"@type":"Answer","text":"At C/ Cantàbria, 33, 08020 Barcelona, according to the Sant Martí Eix Comercial listing."}},
+    {"@type":"Question","name":"How do I get in touch?","acceptedAnswer":{"@type":"Answer","text":"By phone (93 673 98 05), by email (yourbeautycornersl@gmail.com) or on Instagram @your_beauty_corner_s.l."}},
+    {"@type":"Question","name":"What do they sell?","acceptedAnswer":{"@type":"Answer","text":"They describe themselves as a parapharmacy, perfumery and drugstore, with gift baskets and home items."}},
+    {"@type":"Question","name":"Do they have an online shop?","acceptedAnswer":{"@type":"Answer","text":"Yes: ybc.sumupstore.com, with categories such as perfume, makeup, body, home, baby and drugstore."}},
+    {"@type":"Question","name":"Can I ask for advice on a product?","acceptedAnswer":{"@type":"Answer","text":"For any health question, ask a pharmacist or a doctor."}},
+    {"@type":"Question","name":"How is it linked to the club?","acceptedAnswer":{"@type":"Answer","text":"It is a partner of CB Grup Barna. The details of the agreement are still to be confirmed."}}
+  ]
+}
+</script>
+
+<script src="assets/productes.js"></script>
+<script>
+/* ===== CONFIGURACIÓ (revisar abans de publicar) ===== */
+const CONFIG = {
+  // ADIVINAT: el informe dóna dos WhatsApp. Aquí s'usa el de la ficha del Eix Comercial. CONFIRMAR amb el comerç.
+  whatsapp: '34676866107',
+  // Salesforce Web-to-Lead: buit fins que el Web-to-Lead de l'org estigui habilitat i es tingui l'oid.
+  sfOid: '',
+  sfEndpoint: 'https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8'
+};
+
+const WA_MSG = {
+  ca: 'Hola, vinc de la web del CB Grup Barna i m\'interessa informació sobre Your Beauty Corner. Em podeu ajudar?',
+  es: 'Hola, vengo de la web del CB Grup Barna y me interesa información sobre Your Beauty Corner. ¿Me podéis ayudar?',
+  en: 'Hi, I come from the CB Grup Barna website and I would like information about Your Beauty Corner. Can you help me?'
+};
+
+const T = {
+ca: {
+  kicker:'Parafarmàcia · Perfumeria · Drogueria · Sant Martí',
+  prodH:'Productes destacats', prodA:'Productes disponibles avui a la botiga, amb foto i preu del 2 de desembre de 2026. Fes clic per veure\'ls a la botiga en línia.',
+  fichaH:'Ficha ràpida', fkName:'Nom', fkWhat:'Què és', fkWhatV:'Parafarmàcia, perfumeria i drogueria de barri, amb botiga en línia i cestes de regal.', fkAddr:'Adreça', fkPhone:'Telèfon', fkWa:'WhatsApp', fkWaV:'+34 676 86 61 07 (pendent de confirmar)', fkCats:'Categories', fkCatsV:'Perfums, maquillatge, corporal, facial, capilar, solars, parafarmàcia, bebè, llar i drogueria', fkHours:'Horari', fkUpd:'Dades actualitzades',
+  faqQ:'Preguntes freqüents',
+  sub:'Parafarmàcia, perfumeria i drogueria de barri',
+  h1:'La teva parafarmàcia, perfumeria i drogueria a Sant Martí',
+  lead:'Cestes de regal, cosmètica, perfums i detalls per a la llar, a C/ Cantàbria, 33. Compra a la botiga o escriu-nos per WhatsApp.',
+  ctaWa:'Escriu-nos per WhatsApp', ctaMap:'Com arribar-hi', ctaCall:'Trucar', mapBtn:'Obrir el mapa',
+  band:'Comerç col·laborador del CB Grup Barna',
+  catH:'Què hi trobaràs', catA:'A la botiga en línia hi ha perfums, maquillatge, cosmètica corporal i facial, cabells, llar, bebè i drogueria. Mostrem les categories amb productes disponibles i amb foto.',
+  c1t:'Perfumes', c1p:'Fragàncies de dona, home i unisex.',
+  c2t:'Maquillatge i llavis', c2p:'Maquillatge, pintallavis i esmalts.',
+  c3t:'Corporal', c3p:'Cura del cos, gels, cremes i productes de bany.',
+  c4t:'Llar i droguería', c4p:'Productes per a la casa i de droguería.',
+  c5t:'Bebè', c5p:'Productes per a bebè disponibles avui.',
+  c6t:'Parafarmàcia', c6p:'Productes de parafarmàcia. Per a dubtes de salut, consulta un farmacèutic o un metge.',
+  go:'Veure a la botiga →',
+  priceNote:'Preus de la botiga en línia, dades del 2 de desembre de 2026. Des de 1,50 €. Disponibilitat i preus poden canviar.',
+  bkH:'Cestes de regal', bkP:'Demana-nos una cesta per a Nadal o per a qualsevol data. T\'enviem el contingut i el preu actualitzats per WhatsApp.', bkBtn:'Pregunta per una cesta',
+  whyH:'Per què al barri',
+  w1t:'A prop de casa', w1p:'C/ Cantàbria, 33, al barri de Sant Martí.',
+  w2t:'Tracte directe', w2p:'T\'atenem a la botiga i per WhatsApp o telèfon.',
+  w3t:'Col·labores amb el club', w3p:'Un comerç del barri que col·labora amb el CB Grup Barna.',
+  visitH:'Com arribar-hi', visitA:'Estem a C/ Cantàbria, 33, 08020 Barcelona. Pots trucar-nos, escriure\'ns o venir a la botiga.',
+  lAddr:'Adreça', lPhone:'Telèfon', lHours:'Horari', hoursPending:'Pendent de confirmar amb el comerç', lWeb:'Botiga en línia', lIg:'Instagram', lMail:'Correu',
+  formH:'Escriu-nos', formA:'Deixa\'ns el teu nom i com contactar-te, i et responem. Només fem servir les dades per respondre la teva consulta.',
+  fName:'Nom', fContact:'Telèfon o correu', fWhat:'Què busques?', optPick:'Tria una opció', optPerf:'Perfums', optMake:'Maquillatge', optPara:'Parafarmàcia', optBasket:'Cesta de regal', optOther:'Una altra cosa',
+  fConsent:'Accepto que Your Beauty Corner em contacti per respondre la meva consulta.',
+  fSubmit:'Enviar', formPending:'Formulari pendent de connectar. Mentre tant, escriu-nos per WhatsApp o truca\'ns.',
+  faqH:'Preguntes freqüents',
+  q1:'On és?', a1:'A C/ Cantàbria, 33, 08020 Barcelona, segons la fitxa de Sant Martí Eix Comercial.',
+  q2:'Com contacto?', a2:'Per telèfon (93 673 98 05), per correu (yourbeautycornersl@gmail.com) o a Instagram @your_beauty_corner_s.l.',
+  q3:'Què venen?', a3:'Es presenten com a parafarmàcia, perfumeria i drogueria, amb cistelles de regal i detalls per a la llar.',
+  q4:'Tenen botiga en línia?', a4:'Sí: ybc.sumupstore.com, amb categories com perfums, maquillatge, corporal, llar, bebè i drogueria.',
+  q5:'Puc demanar consell sobre un producte?', a5:'Per a qualsevol dubte de salut, consulta un farmacèutic o un metge.',
+  q6:'Quina relació té amb el club?', a6:'És col·laboradora del CB Grup Barna. El detall de l\'acord està pendent de confirmar.',
+  fPartner:'Your Beauty Corner és comerç col·laborador del CB Grup Barna.',
+  fHealth:'Informació general sobre productes. Per a dubtes de salut, consulta un farmacèutic o un metge.',
+  fNames:'També conegut com «El Rincón De Jenni» a Instagram i a la botiga en línia.',
+  fLegal:'Pàgina de prova · Pendent de confirmar dades del comerç abans de publicar.'
+},
+es: {
+  kicker:'Parafarmacia · Perfumería · Droguería · Sant Martí',
+  prodH:'Productos destacados', prodA:'Disponibles hoy en la tienda, con foto y precio del 2 de diciembre de 2026. Haz clic para verlos en la tienda online.',
+  sub:'Parafarmacia, perfumería y droguería de barrio',
+  h1:'Tu parafarmacia, perfumería y droguería en Sant Martí',
+  lead:'Cestas de regalo, cosmética, perfumes y detalles para el hogar, en C/ Cantàbria, 33. Compra en la tienda o escríbenos por WhatsApp.',
+  ctaWa:'Escríbenos por WhatsApp', ctaMap:'Cómo llegar', ctaCall:'Llamar', mapBtn:'Abrir el mapa',
+  band:'Comercio colaborador del CB Grup Barna',
+  catH:'Qué encuentras', catA:'En la tienda online hay perfumes, maquillaje, cosmética corporal y facial, capilar, hogar, bebé y droguería. Mostramos las categorías con productos disponibles y con foto.',
+  c1t:'Perfumes', c1p:'Fragancias de mujer, hombre y unisex.',
+  c2t:'Maquillaje y labiales', c2p:'Maquillaje, labiales y esmaltes.',
+  c3t:'Corporal', c3p:'Cuidado del cuerpo, geles, cremas y productos de baño.',
+  c4t:'Hogar y droguería', c4p:'Productos para la casa y de droguería.',
+  c5t:'Bebé', c5p:'Productos para bebé disponibles hoy.',
+  c6t:'Parafarmacia', c6p:'Productos de parafarmacia. Para dudas de salud, consulta a un farmacéutico o a un médico.',
+  go:'Ver en la tienda →',
+  priceNote:'Precios de la tienda online, datos del 2 de diciembre de 2026. Desde 1,50 €. Disponibilidad y precios pueden cambiar.',
+  bkH:'Cestas de regalo', bkP:'Pídenos una cesta para Navidad o para cualquier fecha. Te enviamos contenido y precio actualizados por WhatsApp.', bkBtn:'Pregunta por una cesta',
+  whyH:'Por qué en el barrio',
+  w1t:'Cerca de casa', w1p:'C/ Cantàbria, 33, en el barrio de Sant Martí.',
+  w2t:'Trato directo', w2p:'Te atendemos en la tienda, por WhatsApp o por teléfono.',
+  w3t:'Apoyas al club', w3p:'Un comercio del barrio que colabora con el CB Grup Barna.',
+  visitH:'Cómo llegar', visitA:'Estamos en C/ Cantàbria, 33, 08020 Barcelona. Puedes llamarnos, escribirnos o venir a la tienda.',
+  lAddr:'Dirección', lPhone:'Teléfono', lHours:'Horario', hoursPending:'Pendiente de confirmar con el comercio', lWeb:'Tienda online', lIg:'Instagram', lMail:'Correo',
+  formH:'Escríbenos', formA:'Déjanos tu nombre y cómo contactarte, y te respondemos. Solo usamos tus datos para responder a tu consulta.',
+  fName:'Nombre', fContact:'Teléfono o correo', fWhat:'¿Qué buscas?', optPick:'Elige una opción', optPerf:'Perfumes', optMake:'Maquillaje', optPara:'Parafarmacia', optBasket:'Cesta de regalo', optOther:'Otra cosa',
+  fConsent:'Acepto que Your Beauty Corner me contacte para responder mi consulta.',
+  fSubmit:'Enviar', formPending:'Formulario pendiente de conectar. Mientras tanto, escríbenos por WhatsApp o llámanos.',
+  faqH:'Preguntas frecuentes',
+  q1:'¿Dónde está?', a1:'En C/ Cantàbria, 33, 08020 Barcelona, según la ficha de Sant Martí Eix Comercial.',
+  q2:'¿Cómo contacto?', a2:'Por teléfono (93 673 98 05), por correo (yourbeautycornersl@gmail.com) o en Instagram @your_beauty_corner_s.l.',
+  q3:'¿Qué venden?', a3:'Se presentan como parafarmacia, perfumería y droguería, con cestas de regalo y detalles para el hogar.',
+  q4:'¿Tienen tienda online?', a4:'Sí: ybc.sumupstore.com, con categorías como perfumes, maquillaje, corporal, hogar, bebé y droguería.',
+  q5:'¿Puedo pedir consejo sobre un producto?', a5:'Para cualquier duda de salud, consulta a un farmacéutico o a un médico.',
+  q6:'¿Qué relación tiene con el club?', a6:'Es colaboradora del CB Grup Barna. El detalle del acuerdo está pendiente de confirmar.',
+  fPartner:'Your Beauty Corner es comercio colaborador del CB Grup Barna.',
+  fHealth:'Información general sobre productos. Para dudas de salud, consulta a un farmacéutico o a un médico.',
+  fNames:'También conocido como «El Rincón De Jenni» en Instagram y en la tienda online.',
+  fLegal:'Página de prueba · Pendiente de confirmar datos del comercio antes de publicar.'
+},
+en: {
+  kicker:'Parapharmacy · Perfumery · Drugstore · Sant Martí',
+  prodH:'Featured products', prodA:'Available today in the shop, with photo and price as of 2 December 2026. Click to see them in the online shop.',
+  sub:'Neighbourhood parapharmacy, perfumery and drugstore',
+  h1:'Your neighbourhood parapharmacy, perfumery and drugstore in Sant Martí',
+  lead:'Gift baskets, skincare, perfume and home items, at C/ Cantàbria, 33. Visit the shop or message us on WhatsApp.',
+  ctaWa:'Message us on WhatsApp', ctaMap:'How to get here', ctaCall:'Call', mapBtn:'Open the map',
+  band:'Partner shop of CB Grup Barna',
+  catH:'What you can find', catA:'The online shop has perfume, makeup, body and facial care, hair care, home, baby and drugstore products. We show only the categories with products available and with a photo.',
+  c1t:'Perfume', c1p:'Women\'s, men\'s and unisex fragrances.',
+  c2t:'Makeup and lipstick', c2p:'Makeup, lipstick and nail polish.',
+  c3t:'Body care', c3p:'Body care, gels, creams and bath products.',
+  c4t:'Home and drugstore', c4p:'Products for the home and drugstore items.',
+  c5t:'Baby', c5p:'Baby products available today.',
+  c6t:'Parapharmacy', c6p:'Parapharmacy products. For health questions, ask a pharmacist or a doctor.',
+  go:'See in the shop →',
+  priceNote:'Online shop prices, data from 2 December 2026. From €1.50. Availability and prices may change.',
+  bkH:'Gift baskets', bkP:'Ask us for a basket for Christmas or any other date. We send you the current contents and price by WhatsApp.', bkBtn:'Ask about a basket',
+  whyH:'Why the neighbourhood',
+  w1t:'Close to home', w1p:'C/ Cantàbria, 33, in the Sant Martí neighbourhood.',
+  w2t:'Personal service', w2p:'We help you in the shop, on WhatsApp or by phone.',
+  w3t:'You support the club', w3p:'A neighbourhood shop that works with CB Grup Barna.',
+  visitH:'How to get here', visitA:'We are at C/ Cantàbria, 33, 08020 Barcelona. You can call us, message us or visit the shop.',
+  lAddr:'Address', lPhone:'Phone', lHours:'Opening hours', hoursPending:'To be confirmed with the shop', lWeb:'Online shop', lIg:'Instagram', lMail:'Email',
+  formH:'Contact us', formA:'Leave your name and how to reach you, and we will reply. We only use your details to answer your enquiry.',
+  fName:'Name', fContact:'Phone or email', fWhat:'What are you looking for?', optPick:'Choose an option', optPerf:'Perfume', optMake:'Makeup', optPara:'Parapharmacy', optBasket:'Gift basket', optOther:'Something else',
+  fConsent:'I agree that Your Beauty Corner may contact me to answer my enquiry.',
+  fSubmit:'Send', formPending:'Form pending connection. In the meantime, message us on WhatsApp or call us.',
+  faqH:'Frequently asked questions',
+  q1:'Where is it?', a1:'At C/ Cantàbria, 33, 08020 Barcelona, according to the Sant Martí Eix Comercial listing.',
+  q2:'How do I get in touch?', a2:'By phone (93 673 98 05), by email (yourbeautycornersl@gmail.com) or on Instagram @your_beauty_corner_s.l.',
+  q3:'What do they sell?', a3:'They describe themselves as a parapharmacy, perfumery and drugstore, with gift baskets and home items.',
+  q4:'Do they have an online shop?', a4:'Yes: ybc.sumupstore.com, with categories such as perfume, makeup, body, home, baby and drugstore.',
+  q5:'Can I ask for advice on a product?', a5:'For any health question, ask a pharmacist or a doctor.',
+  q6:'How is it linked to the club?', a6:'It is a partner of CB Grup Barna. The details of the agreement are still to be confirmed.',
+  fPartner:'Your Beauty Corner is a partner shop of CB Grup Barna.',
+  fHealth:'General product information. For health questions, ask a pharmacist or a doctor.',
+  fNames:'Also known as «El Rincón De Jenni» on Instagram and in the online shop.',
+  fLegal:'Test page · Shop details to be confirmed before publishing.'
+}
+};
+
+/* ===== IDIOMA ===== */
+let LANG = 'ca';
+function setLang(l){
+  if(!T[l]) l = 'ca';
+  LANG = l;
+  const t = T[l];
+  document.documentElement.lang = l;
+  document.querySelectorAll('[data-t]').forEach(el=>{
+    const k = el.dataset.t;
+    if(t[k] !== undefined) el.textContent = t[k];
+  });
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.lang===l));
+  const titles = {
+    ca:'Parafarmàcia i perfumeria a Sant Martí | Your Beauty Corner',
+    es:'Parafarmacia y perfumería en Sant Martí | Your Beauty Corner',
+    en:'Parapharmacy and perfumery in Sant Martí, Barcelona | Your Beauty Corner'
+  };
+  document.title = titles[l];
+  const descs = {
+    ca:'Parafarmàcia, perfumeria i drogueria a C/ Cantàbria, 33 (Sant Martí, Barcelona). Cestes de regal, botiga en línia i WhatsApp.',
+    es:'Parafarmacia, perfumería y droguería en C/ Cantàbria, 33 (Sant Martí, Barcelona). Cestas de regalo, tienda online y WhatsApp.',
+    en:'Parapharmacy, perfumery and drugstore at C/ Cantàbria, 33 (Sant Martí, Barcelona). Gift baskets, online shop and WhatsApp.'
+  };
+  document.querySelector('meta[name="description"]').setAttribute('content', descs[l]);
+  // Enllaços WhatsApp amb el missatge en l'idioma triat
+  const waUrl = 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(WA_MSG[l]);
+  document.querySelectorAll('[data-wa]').forEach(a=>a.setAttribute('href', waUrl));
+  const hrefEl = document.querySelector('[data-t-href]');
+  if(hrefEl) hrefEl.setAttribute('href', waUrl);
+  if(window.prodReady) updateProdUI();
+  // Lang a la URL sense recarregar
+  const u = new URL(location.href);
+  if(l==='ca') u.searchParams.delete('lang'); else u.searchParams.set('lang', l);
+  history.replaceState(null,'',u);
+}
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+setLang(new URLSearchParams(location.search).get('lang') || 'ca');
+
+/* ===== FORMULARI ===== */
+const form = document.getElementById('leadForm');
+const btn = document.getElementById('leadBtn');
+const msg = document.getElementById('formMsg');
+function validate(){
+  // Botó actiu només quan hi ha nom, contacte, opció i consentiment
+  const ok = form.last_name.value.trim() && form.phone.value.trim() && form.what.value && form.consent.checked;
+  btn.disabled = !(ok && CONFIG.sfOid);
+}
+form.addEventListener('input', validate);
+form.addEventListener('change', validate);
+if(CONFIG.sfOid){ document.getElementById('sfOid').value = CONFIG.sfOid; }
+form.addEventListener('submit', e=>{
+  if(!CONFIG.sfOid || form.website.value){ e.preventDefault(); return; }
+  if(!form.checkValidity()){ e.preventDefault(); return; }
+  // Web-to-Lead envia la pàgina amb POST natural
+  if(window.umami) umami.track('lead_submit',{partner:'your-beauty-corner'});
+});
+
+/* ===== CATÀLEG: tots els disponibles amb foto, de 24 en 24 ===== */
+const PROD_ALL = (window.PRODUCTES_RAW || '').trim().split('\n').filter(Boolean).map(l => {
+  const [slug, name, price, img] = l.split('|');
+  return {slug, name, price, img};
+});
+const PROD_PAGE = 24;
+let prodShown = 0;
+const PROD_TXT = {
+  ca:{more:'Veure més productes', cnt:'Mostrant {a} de {b} productes disponibles amb foto'},
+  es:{more:'Ver más productos', cnt:'Mostrando {a} de {b} productos disponibles con foto'},
+  en:{more:'See more products', cnt:'Showing {a} of {b} available products with photo'}
+};
+const escHtml = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+function prodCard(p){
+  const li = document.createElement('li');
+  li.innerHTML = '<a class="prod" href="https://ybc.sumupstore.com/product/' + p.slug + '" target="_blank" rel="noopener" data-kpi="shop_click" data-shop="producte">'
+    + '<img src="https://images.sumup.com/' + p.img + '" alt="' + escHtml(p.name) + '" loading="lazy">'
+    + '<span class="pn">' + escHtml(p.name) + '</span><span class="pp">' + p.price + ' €</span></a>';
+  return li;
+}
+function prodRender(){
+  const g = document.getElementById('prodGrid');
+  if(!g || !PROD_ALL.length) return;
+  if(prodShown === 0) g.innerHTML = '';
+  const next = PROD_ALL.slice(prodShown, prodShown + PROD_PAGE);
+  next.forEach(p => g.appendChild(prodCard(p)));
+  prodShown += next.length;
+  updateProdUI();
+}
+function updateProdUI(){
+  const t = PROD_TXT[LANG] || PROD_TXT.ca;
+  const cnt = document.getElementById('prodCount');
+  const btn = document.getElementById('prodMore');
+  if(!cnt || !btn) return;
+  cnt.textContent = t.cnt.replace('{a}', prodShown).replace('{b}', PROD_ALL.length);
+  btn.textContent = t.more;
+  btn.hidden = prodShown >= PROD_ALL.length;
+}
+document.getElementById('prodMore') && document.getElementById('prodMore').addEventListener('click', prodRender);
+prodRender();
+window.prodReady = true;
+
+/* ===== KPIs (Umami, quan existeixi el website-id) ===== */
+document.addEventListener('click', e=>{
+  const el = e.target.closest('[data-kpi]');
+  if(!el || !window.umami) return;
+  const q = new URLSearchParams(location.search);
+  umami.track(el.dataset.kpi, {partner:'your-beauty-corner', lang:LANG, src:q.get('utm_source')||'directe'});
+});
+</script>
+
+</body>
+</html>

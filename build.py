@@ -187,6 +187,35 @@ T = {
 
 LANG_NAMES = {"ca": "CA", "es": "ES", "en": "EN", "zh": "中文"}
 
+# Algunes marques que acompanyen el club (logos d'arxiu de marca / web oficial).
+# (nom, fitxer a assets/marques/, dark: logo blanc que va sobre fons fosc)
+MARQUES = [
+    ("Editorial Mediterrània", "editorial-mediterrania.png", False),
+    ("Acuarela Discos", "acuarela-discos.png", False),
+    ("Kasba Music", "kasba-music.svg", False),
+    ("Fisaude", "fisaude.png", False),
+    ("Kamiiso", "kamiiso.png", False),
+    ("Armony", "armony.png", True),
+    ("FARDI", "fardi.png", True),
+    ("Duomo Ediciones", "duomo-ediciones.png", False),
+    ("BLUETTI", "bluetti.jpg", False),
+    ("Frutitas", "frutitas.webp", False),
+    ("Aloud Music", "aloud-music.jpg", False),
+    ("Four Points", "four-points.jpg", False),
+    ("Stikets", "stikets.png", False),
+    ("Clínica Podològica M.O.", "clinica-podologica-mo.jpg", False),
+    ("Keepgoing", "keepgoing.png", False),
+    ("Todotrofeo", "todotrofeo.webp", False),
+    ("Sorio / MySorio", "sorio.jpg", False),
+]
+
+LOGOS_H = {
+    "ca": "Algunes marques que acompanyen el club",
+    "es": "Algunas marcas que acompañan al club",
+    "en": "Some of the brands that support the club",
+    "zh": "支持俱乐部的部分品牌",
+}
+
 CSS = """
   :root{--roig:#E31E24;--negre:#0A0A0C;--blanc:#FFFFFF;--gris:#6B6F76;--paper:#F4F4F2;
     --display:"Bebas Neue","Noto Sans SC","Arial Narrow",sans-serif;
@@ -252,6 +281,13 @@ CSS = """
   @media (max-width:800px){.renov{grid-template-columns:1fr}}
   footer{background:var(--blanc);color:var(--gris);font-size:12px;padding:28px 0;border-top:1px solid #e3e3df}
   footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  .logos-h{margin-top:56px}
+  .logos{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px}
+  .logos li{background:var(--blanc);border:1px solid #e3e3df;height:96px;display:flex;align-items:center;justify-content:center;padding:14px}
+  .logos li.dk{background:var(--negre);border-color:var(--negre)}
+  .logos img{max-height:64px;max-width:100%;width:auto;height:auto;object-fit:contain}
+  @media (min-width:640px){.logos{grid-template-columns:repeat(3,1fr)}}
+  @media (min-width:960px){.logos{grid-template-columns:repeat(4,1fr)}}
   @media (max-width:800px){
     .groups{grid-template-columns:1fr}
     .perks{grid-template-columns:1fr}
@@ -333,6 +369,10 @@ def render(lang):
         f'        <details{" open" if i == 0 else ""}><summary>{e(q)}</summary><p>{e(a)}</p></details>'
         for i, (q, a) in enumerate(t["faq"])
     )
+    def logo_item(name, file, dark):
+        cls = ' class="dk"' if dark else ""
+        return f'      <li{cls}><img src="/assets/marques/{file}" alt="{e(name)}" loading="lazy"></li>'
+    logos_html = "\n".join(logo_item(*m) for m in MARQUES)
     return f"""<!DOCTYPE html>
 <html lang="{HTML_LANG[lang]}">
 <head>
@@ -402,6 +442,10 @@ def render(lang):
         <p>{e(t["collab_p"])}</p>
       </article>
     </div>
+    <p class="eyebrow logos-h">{e(LOGOS_H[lang])}</p>
+    <ul class="logos">
+{logos_html}
+    </ul>
   </div>
 </section>
 

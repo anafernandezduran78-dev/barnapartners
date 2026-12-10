@@ -171,6 +171,13 @@
   @media (max-width:800px){.renov{grid-template-columns:1fr}}
   footer{background:var(--blanc);color:var(--gris);font-size:12px;padding:28px 0;border-top:1px solid #e3e3df}
   footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  .logos-h{margin-top:56px}
+  .logos{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px}
+  .logos li{background:var(--blanc);border:1px solid #e3e3df;height:96px;display:flex;align-items:center;justify-content:center;padding:14px}
+  .logos li.dk{background:var(--negre);border-color:var(--negre)}
+  .logos img{max-height:64px;max-width:100%;width:auto;height:auto;object-fit:contain}
+  @media (min-width:640px){.logos{grid-template-columns:repeat(3,1fr)}}
+  @media (min-width:960px){.logos{grid-template-columns:repeat(4,1fr)}}
   @media (max-width:800px){
     .groups{grid-template-columns:1fr}
     .perks{grid-template-columns:1fr}
@@ -225,6 +232,26 @@
         <p>Marcas que aportan productos, servicios, descuentos, entradas o premios para sorteos. Intercambio en especie, sin patrocinio económico.</p>
       </article>
     </div>
+    <p class="eyebrow logos-h">Algunas marcas que acompañan al club</p>
+    <ul class="logos">
+      <li><img src="/assets/marques/editorial-mediterrania.png" alt="Editorial Mediterrània" loading="lazy"></li>
+      <li><img src="/assets/marques/acuarela-discos.png" alt="Acuarela Discos" loading="lazy"></li>
+      <li><img src="/assets/marques/kasba-music.svg" alt="Kasba Music" loading="lazy"></li>
+      <li><img src="/assets/marques/fisaude.png" alt="Fisaude" loading="lazy"></li>
+      <li><img src="/assets/marques/kamiiso.png" alt="Kamiiso" loading="lazy"></li>
+      <li class="dk"><img src="/assets/marques/armony.png" alt="Armony" loading="lazy"></li>
+      <li class="dk"><img src="/assets/marques/fardi.png" alt="FARDI" loading="lazy"></li>
+      <li><img src="/assets/marques/duomo-ediciones.png" alt="Duomo Ediciones" loading="lazy"></li>
+      <li><img src="/assets/marques/bluetti.jpg" alt="BLUETTI" loading="lazy"></li>
+      <li><img src="/assets/marques/frutitas.webp" alt="Frutitas" loading="lazy"></li>
+      <li><img src="/assets/marques/aloud-music.jpg" alt="Aloud Music" loading="lazy"></li>
+      <li><img src="/assets/marques/four-points.jpg" alt="Four Points" loading="lazy"></li>
+      <li><img src="/assets/marques/stikets.png" alt="Stikets" loading="lazy"></li>
+      <li><img src="/assets/marques/clinica-podologica-mo.jpg" alt="Clínica Podològica M.O." loading="lazy"></li>
+      <li><img src="/assets/marques/keepgoing.png" alt="Keepgoing" loading="lazy"></li>
+      <li><img src="/assets/marques/todotrofeo.webp" alt="Todotrofeo" loading="lazy"></li>
+      <li><img src="/assets/marques/sorio.jpg" alt="Sorio / MySorio" loading="lazy"></li>
+    </ul>
   </div>
 </section>
 
