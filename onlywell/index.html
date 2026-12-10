@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- ESBORRANY: noindex fins que Onlywell revisi els textos i l'Ana doni l'OK -->
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <title>Onlywell cinta esportiva · Col·laborador CB Grup Barna</title>
 <meta name="description" content="Onlywell Sports Medicine fabrica cinta de kinesiologia, embenats cohesius i tape rígid a Shenzhen. Ha donat cinta esportiva al CB Grup Barna.">
 <link rel="canonical" href="https://cbgrupbarna.com/partnersonlywell/">
@@ -426,7 +426,7 @@ footer a{color:#fff}
 window.DONACIO = { rotlles: 4 };   // ⚠️ actualitzar quan arribi el nou enviament
 window.GOOGLE_PLACE_ID = '';       // Onlywell no té fitxa de Google a Espanya → buit
 window.LEADS_CONFIG = {
-  endpoint: ''  // ⚠️ buit = mode demostració. Posar-hi l'app web d'Apps Script (com ZAMST) quan estigui creada
+  endpoint: 'https://clubdebasquetgrupbarna.my.site.com/services/apexrest/partnerlead/submit'  // Salesforce (cbgb2): crea el lead i envia correu a Ana i a Onlywell
 };
 window.CONTACTE = {
   whatsapp: '34698425153',          // WhatsApp del club
@@ -817,7 +817,7 @@ function payload(){
 function send(){
   const E=window.LEADS_CONFIG.endpoint;
   if(!E){ $('demoNote').style.display='block'; console.info('[demo]',Object.fromEntries(payload())); return Promise.resolve({ok:true}); }
-  return fetch(E,{method:'POST',body:payload()}).then(r=>r.json());
+  return fetch(E,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(payload()))}).then(r=>r.json());
 }
 function check(el){const f=el.closest('.field'); let ok=el.type==='checkbox'?el.checked:el.checkValidity()&&(el.required?el.value.trim()!=='':true); if(f) f.classList.toggle('invalid',!ok); return ok;}
 form.addEventListener('submit',e=>{
