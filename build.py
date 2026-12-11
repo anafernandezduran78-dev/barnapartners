@@ -209,6 +209,14 @@ MARQUES = [
     ("Onlywell", "onlywell.webp", False, "/onlywell/"),
 ]
 
+# Xarxes socials dels partners (només els verificats al projecte).
+SOCIAL = [
+    ("Your Beauty Corner", "https://www.instagram.com/your_beauty_corner_s.l/"),
+    ("Nova Farmàcia Clot", "https://www.instagram.com/novafarmaciaclot/"),
+    ("Time Chamber", "https://www.instagram.com/timechamber_es/"),
+]
+SOC_H = {"ca": "Xarxes dels partners", "es": "Redes de los partners", "en": "Partners on social media", "zh": "合作伙伴的社交媒体"}
+
 # Partners del club (partners.json, 33). Logos a assets/partners/.
 PARTNERS = [
     ("Aquamiga", "aquamiga.png", False, None),
@@ -319,6 +327,9 @@ CSS = """
   .logos img{max-height:64px;max-width:100%;width:auto;height:auto;object-fit:contain}
   @media (min-width:640px){.logos{grid-template-columns:repeat(3,1fr)}}
   @media (min-width:960px){.logos{grid-template-columns:repeat(4,1fr)}}
+  .socials{list-style:none;display:grid;gap:8px;margin-top:16px}
+  .socials li{background:var(--blanc);border:1px solid #e3e3df;padding:12px 16px}
+  .socials a{color:var(--roig);font-weight:700;text-decoration:none}
   .ybc{margin-top:28px;background:var(--blanc);border-top:6px solid var(--roig);padding:32px}
   .ybc h3{font-size:36px;margin:6px 0 10px}
   .ybc .btns{margin:18px 0}
@@ -455,6 +466,8 @@ def render(lang):
             img = f'<a href="{href}">{img}</a>'
         return f'      <li{cls}>{img}</li>'
     partners_html = "\n".join(partner_item(*m) for m in sorted(PARTNERS, key=lambda m: m[3] is None))
+    socials_html = "\n".join(
+        f'      <li><b>{e(n)}</b> <a href="{e(u)}" target="_blank" rel="noopener">Instagram</a></li>' for n, u in SOCIAL)
     logos_html = "\n".join(logo_item(*m) for m in sorted(MARQUES, key=lambda m: len(m) < 4 or m[3] is None))
     return f"""<!DOCTYPE html>
 <html lang="{HTML_LANG[lang]}">
@@ -529,7 +542,11 @@ def render(lang):
     <ul class="logos">
 {partners_html}
     </ul>
-{ybc_card(lang)}    <p class="eyebrow logos-h">{e(t["collab_h"])}</p>
+{ybc_card(lang)}    <p class="eyebrow logos-h">{e(SOC_H[lang])}</p>
+    <ul class="socials">
+{socials_html}
+    </ul>
+    <p class="eyebrow logos-h">{e(t["collab_h"])}</p>
     <ul class="logos">
 {logos_html}
     </ul>
