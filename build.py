@@ -319,6 +319,16 @@ CSS = """
   .logos img{max-height:64px;max-width:100%;width:auto;height:auto;object-fit:contain}
   @media (min-width:640px){.logos{grid-template-columns:repeat(3,1fr)}}
   @media (min-width:960px){.logos{grid-template-columns:repeat(4,1fr)}}
+  .ybc{margin-top:28px;background:var(--blanc);border-top:6px solid var(--roig);padding:32px}
+  .ybc h3{font-size:36px;margin:6px 0 10px}
+  .ybc .btns{margin:18px 0}
+  .ybc .btn{margin-right:8px}
+  .ybc .note{font-size:13px;color:var(--gris)}
+  .ybc-grid{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
+  .ybc-grid a{display:block;text-decoration:none;color:var(--negre);font-size:13px}
+  .ybc-grid img{width:100%;aspect-ratio:1/1;object-fit:contain;background:#fff;border:1px solid #e3e3df}
+  .ybc-grid b{color:var(--roig)}
+  @media (min-width:640px){.ybc-grid{grid-template-columns:repeat(4,1fr)}}
   @media (max-width:800px){
     .groups{grid-template-columns:1fr}
     .perks{grid-template-columns:1fr}
@@ -384,6 +394,38 @@ def hreflang_links():
         lines.append(f'<link rel="alternate" hreflang="{HTML_LANG[code]}" href="{page_url(code)}">')
     lines.append(f'<link rel="alternate" hreflang="x-default" href="{page_url("ca")}">')
     return "\n".join(lines)
+
+
+YBC_TXT = {
+    "ca": ("Partner destacat", "Your Beauty Corner", "Parafarmàcia, perfumeria i drogueria a Sant Martí (C/ Cantàbria, 33). Cestes de regal i productes de la botiga en línia. Els socis tenen descomptes especials en compra.", "{n} productes disponibles amb foto a la botiga", "Fitxa del partner", "Veure la botiga"),
+    "es": ("Partner destacado", "Your Beauty Corner", "Parafarmacia, perfumería y droguería en Sant Martí (C/ Cantàbria, 33). Cestas de regalo y productos de la tienda online. Los socios tienen descuentos especiales en compra.", "{n} productos disponibles con foto en la tienda", "Ficha del partner", "Ver la tienda"),
+    "en": ("Featured partner", "Your Beauty Corner", "Pharmacy, perfumery and drugstore in Sant Martí (C/ Cantàbria, 33). Gift baskets and products from the online shop. Partners get special discounts on purchases.", "{n} available products with photo in the shop", "Partner profile", "Visit the shop"),
+    "zh": ("精选合作伙伴", "Your Beauty Corner", "位于圣马蒂的药房、香水与日用品店（Cantàbria 街 33 号）。礼品篮及网店产品。合作伙伴享有专属购买折扣。", "店内 {n} 件有图商品", "合作伙伴页面", "访问店铺"),
+}
+
+
+def ybc_card(lang):
+    raw = (ROOT / "your-beauty-corner/assets/productes.js").read_text(encoding="utf-8")
+    rows = [l.split("|") for l in raw.split("`")[1].splitlines() if l.strip()]
+    label, name, desc, count, cta1, cta2 = YBC_TXT[lang]
+    esc = html.escape
+    lis = "\n".join(
+        f'        <li><a href="https://ybc.sumupstore.com/product/{esc(slug)}" target="_blank" rel="noopener">'
+        f'<img src="https://images.sumup.com/{esc(img)}" alt="{esc(pn)}" loading="lazy">'
+        f'<span>{esc(pn)}</span> <b>{esc(pr)} €</b></a></li>'
+        for slug, pn, pr, img in rows[:8]
+    )
+    return f"""    <article class="ybc">
+      <p class="eyebrow">{esc(label)}</p>
+      <h3>{esc(name)}</h3>
+      <p>{esc(desc)}</p>
+      <p class="btns"><a class="btn primary" href="/your-beauty-corner/">{esc(cta1)}</a> <a class="btn ghost" href="https://ybc.sumupstore.com" target="_blank" rel="noopener">{esc(cta2)}</a></p>
+      <p class="note">{esc(count.format(n=len(rows)))}</p>
+      <ul class="ybc-grid">
+{lis}
+      </ul>
+    </article>
+"""
 
 
 def render(lang):
@@ -487,7 +529,7 @@ def render(lang):
     <ul class="logos">
 {partners_html}
     </ul>
-    <p class="eyebrow logos-h">{e(t["collab_h"])}</p>
+{ybc_card(lang)}    <p class="eyebrow logos-h">{e(t["collab_h"])}</p>
     <ul class="logos">
 {logos_html}
     </ul>
@@ -585,6 +627,7 @@ def main():
         )
         alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{page_url("ca")}"/>'
         sitemap.append(f"  <url><loc>{page_url(c)}</loc><changefreq>monthly</changefreq>{alts}</url>")
+    sitemap.append("  <url><loc>https://barnapartners.eu/your-beauty-corner/</loc><changefreq>monthly</changefreq></url>")
     sitemap.append("</urlset>")
     write(ROOT / "sitemap.xml", "\n".join(sitemap) + "\n")
 
@@ -624,6 +667,7 @@ Sitemap: https://barnapartners.eu/sitemap.xml
 - [Partners i colaboradores (ES)]({page_url("es")})
 - [Partners and collaborators (EN)]({page_url("en")})
 - [合作伙伴与合作方 (ZH)]({page_url("zh")})
+- [Your Beauty Corner (CA)](https://barnapartners.eu/your-beauty-corner/): parafarmàcia i perfumeria a Sant Martí, partner del club, amb productes de la botiga en línia.
 
 ## Dades verificables
 - Nom: CB Grup Barna
