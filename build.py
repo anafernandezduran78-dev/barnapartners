@@ -207,6 +207,8 @@ MARQUES = [
     ("Keepgoing", "keepgoing.png", False),
     ("Todotrofeo", "todotrofeo.webp", False),
     ("Onlywell", "onlywell.webp", False, "/onlywell/"),
+    ("Bayeco", "bayeco.jpg", False),
+    ("Quely", "quely.png", False),
 ]
 
 # Xarxes socials dels partners (només els verificats al projecte).
@@ -220,10 +222,10 @@ SOC_H = {"ca": "Xarxes dels partners", "es": "Redes de los partners", "en": "Par
 # Partners del club (partners.json, 33). Logos a assets/partners/.
 PARTNERS = [
     ("Aquamiga", "aquamiga.png", False, None),
-    ("OSHEE", "catalog/oshee.svg", False, None),
+    ("OSHEE", "catalog/oshee.png", False, None),
     ("Eix Clot", "eix-clot.png", False, None),
     ("Eix Comercial Sant Martí", "eix-comercial-sant-marti.png", False, None),
-    ("Encants Glòries", "catalog/encants-glories.svg", False, None),
+    ("Encants Glòries", "catalog/encants-glories.png", False, None),
     ("Fundació Mullor", "fundacio-mullor.png", False, None),
     ("Romeo Abogados", "romeo-abogados.png", False, None),
     ("Westfield Glòries", "westfield-glories.png", False, None),
@@ -232,7 +234,7 @@ PARTNERS = [
     ("GBK · Globasket", "gbk-globabasket.png", False, None),
     ("Panteres Grogues", "panteres-grogues.png", False, None),
     ("Time Chamber", "time-chamber.png", False, None),
-    ("Wilson", "catalog/wilson.svg", False, None),
+    ("Wilson", "catalog/wilson.png", False, None),
     ("Today School", "catalog/today-school.png", False, None),
     ("ESEI", "catalog/esei.png", False, None),
     ("Melosa", "melosa-hamburgueseria.png", False, None),
@@ -241,16 +243,16 @@ PARTNERS = [
     ("Manual Colors", "manual-colors.png", False, None),
     ("Armand Òptics", "armand-optics.png", False, None),
     ("Clínica Bac de Roda", "clinica-dental-bac-de-roda.png", False, None),
-    ("Compex", "catalog/compex.svg", False, None),
+    ("Compex", "catalog/compex.png", False, None),
     ("Elite Bags / Bags Up", "catalog/elite-bags.png", False, None),
     ("Nova Farmàcia Clot", "catalog/nova-farmacia-clot.png", False, None),
-    ("EUNO Display", "catalog/euno-display.svg", False, None),
+    ("EUNO Display", "catalog/euno-display.png", False, None),
     ("Foto Jané", "foto-jane.png", False, None),
     ("Instax Fujifilm", "instax-fujifilm.png", False, None),
-    ("Roamix", "catalog/roamix.svg", False, None),
+    ("Roamix", "catalog/roamix.png", False, None),
     ("Zoho", "catalog/zoho.png", False, None),
-    ("Salesforce", "catalog/salesforce.svg", False, None),
-    ("Claude", "catalog/anthropic.svg", False, None),
+    ("Salesforce", "catalog/salesforce.png", False, None),
+    ("Claude", "catalog/anthropic.png", False, None),
     ("GBK Teamswear", "catalog/gbk-teamswear.png", False, None),
 ]
 
@@ -280,6 +282,10 @@ CSS = """
   .hero h1{font-size:clamp(64px,11vw,144px);margin:16px 0 24px;position:relative}
   .hero h1 em{font-style:normal;color:var(--roig)}
   .hero p.lead{font-size:clamp(17px,2vw,20px);max-width:600px;opacity:.85;position:relative}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;position:relative}
+  .hero-media{margin:0;position:relative}
+  .hero-media video{width:100%;height:auto;display:block;filter:drop-shadow(0 30px 40px rgba(16,16,14,.25))}
+  @media(max-width:860px){.hero-grid{grid-template-columns:1fr}.hero-media{order:-1;max-width:440px;margin:0 auto}}
   .btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:36px;position:relative}
   .btn{display:inline-block;padding:16px 28px;font-weight:800;font-size:14px;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;border:2px solid var(--roig)}
   .btn.primary{background:var(--roig);color:var(--blanc)}
@@ -509,14 +515,21 @@ def render(lang):
 
 <main>
 <section class="hero">
-  <div class="wrap">
-    <p class="eyebrow">{e(t["eyebrow"])}</p>
-    <h1>{t["h1"]}</h1>
-    <p class="lead">{e(t["lead"])}</p>
-    <div class="btns">
-      <a class="btn primary" href="#marques">{e(t["btn1"])}</a>
-      <a class="btn ghost" href="#contacte">{e(t["btn2"])}</a>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">{e(t["eyebrow"])}</p>
+      <h1>{t["h1"]}</h1>
+      <p class="lead">{e(t["lead"])}</p>
+      <div class="btns">
+        <a class="btn primary" href="#marques">{e(t["btn1"])}</a>
+        <a class="btn ghost" href="#contacte">{e(t["btn2"])}</a>
+      </div>
     </div>
+    <figure class="hero-media" aria-hidden="true">
+      <video autoplay muted loop playsinline preload="auto" poster="/assets/video/pelota-explosionada-poster.webp">
+        <source src="/assets/video/pelota-explosionada.webm" type="video/webm">
+      </video>
+    </figure>
   </div>
 </section>
 

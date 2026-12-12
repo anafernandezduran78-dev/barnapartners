@@ -131,6 +131,10 @@
   .hero h1{font-size:clamp(64px,11vw,144px);margin:16px 0 24px;position:relative}
   .hero h1 em{font-style:normal;color:var(--roig)}
   .hero p.lead{font-size:clamp(17px,2vw,20px);max-width:600px;opacity:.85;position:relative}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;position:relative}
+  .hero-media{margin:0;position:relative}
+  .hero-media video{width:100%;height:auto;display:block;filter:drop-shadow(0 30px 40px rgba(16,16,14,.25))}
+  @media(max-width:860px){.hero-grid{grid-template-columns:1fr}.hero-media{order:-1;max-width:440px;margin:0 auto}}
   .btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:36px;position:relative}
   .btn{display:inline-block;padding:16px 28px;font-weight:800;font-size:14px;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;border:2px solid var(--roig)}
   .btn.primary{background:var(--roig);color:var(--blanc)}
@@ -216,14 +220,21 @@
 
 <main>
 <section class="hero">
-  <div class="wrap">
-    <p class="eyebrow">合作伙伴与合作方 · Ser Barna</p>
-    <h1>是谁让<br><em>Barna</em><br>成为可能</h1>
-    <p class="lead">这些企业与品牌支持克洛特与圣马蒂篮球俱乐部。合作伙伴提供资金支持；合作方则提供产品、服务与奖品。他们都与俱乐部的家庭保持直接联系。</p>
-    <div class="btns">
-      <a class="btn primary" href="#marques">查看品牌</a>
-      <a class="btn ghost" href="#contacte">想成为合作伙伴？</a>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">合作伙伴与合作方 · Ser Barna</p>
+      <h1>是谁让<br><em>Barna</em><br>成为可能</h1>
+      <p class="lead">这些企业与品牌支持克洛特与圣马蒂篮球俱乐部。合作伙伴提供资金支持；合作方则提供产品、服务与奖品。他们都与俱乐部的家庭保持直接联系。</p>
+      <div class="btns">
+        <a class="btn primary" href="#marques">查看品牌</a>
+        <a class="btn ghost" href="#contacte">想成为合作伙伴？</a>
+      </div>
     </div>
+    <figure class="hero-media" aria-hidden="true">
+      <video autoplay muted loop playsinline preload="auto" poster="/assets/video/pelota-explosionada-poster.webp">
+        <source src="/assets/video/pelota-explosionada.webm" type="video/webm">
+      </video>
+    </figure>
   </div>
 </section>
 
@@ -249,10 +260,10 @@
     <ul class="logos">
       <li><a href="/your-beauty-corner/"><img src="/assets/partners/catalog/your-beauty-corner.png" alt="Your Beauty Corner" loading="lazy"></a></li>
       <li><img src="/assets/partners/aquamiga.png" alt="Aquamiga" loading="lazy"></li>
-      <li><img src="/assets/partners/catalog/oshee.svg" alt="OSHEE" loading="lazy"></li>
+      <li><img src="/assets/partners/catalog/oshee.png" alt="OSHEE" loading="lazy"></li>
       <li><img src="/assets/partners/eix-clot.png" alt="Eix Clot" loading="lazy"></li>
       <li><img src="/assets/partners/eix-comercial-sant-marti.png" alt="Eix Comercial Sant Martí" loading="lazy"></li>
-      <li><img src="/assets/partners/catalog/encants-glories.svg" alt="Encants Glòries" loading="lazy"></li>
+      <li><img src="/assets/partners/catalog/encants-glories.png" alt="Encants Glòries" loading="lazy"></li>
       <li><img src="/assets/partners/fundacio-mullor.png" alt="Fundació Mullor" loading="lazy"></li>
       <li><img src="/assets/partners/romeo-abogados.png" alt="Romeo Abogados" loading="lazy"></li>
       <li><img src="/assets/partners/westfield-glories.png" alt="Westfield Glòries" loading="lazy"></li>
@@ -260,7 +271,7 @@
       <li><img src="/assets/partners/gbk-globabasket.png" alt="GBK · Globasket" loading="lazy"></li>
       <li><img src="/assets/partners/panteres-grogues.png" alt="Panteres Grogues" loading="lazy"></li>
       <li><img src="/assets/partners/time-chamber.png" alt="Time Chamber" loading="lazy"></li>
-      <li><img src="/assets/partners/catalog/wilson.svg" alt="Wilson" loading="lazy"></li>
+      <li><img src="/assets/partners/catalog/wilson.png" alt="Wilson" loading="lazy"></li>
       <li><img src="/assets/partners/catalog/today-school.png" alt="Today School" loading="lazy"></li>
       <li><img src="/assets/partners/catalog/esei.png" alt="ESEI" loading="lazy"></li>
       <li><img src="/assets/partners/melosa-hamburgueseria.png" alt="Melosa" loading="lazy"></li>
@@ -269,16 +280,16 @@
       <li><img src="/assets/partners/manual-colors.png" alt="Manual Colors" loading="lazy"></li>
       <li><img src="/assets/partners/armand-optics.png" alt="Armand Òptics" loading="lazy"></li>
       <li><img src="/assets/partners/clinica-dental-bac-de-roda.png" alt="Clínica Bac de Roda" loading="lazy"></li>
-      <li><img src="/assets/partners/catalog/compex.svg" alt="Compex" loading="lazy"></li>
+      <li><img src="/assets/partners/catalog/compex.png" alt="Compex" loading="lazy"></li>
       <li><img src="/assets/partners/catalog/elite-bags.png" alt="Elite Bags / Bags Up" loading="lazy"></li>
       <li><img src="/assets/partners/catalog/nova-farmacia-clot.png" alt="Nova Farmàcia Clot" loading="lazy"></li>
-      <li><img src="/assets/partners/catalog/euno-display.svg" alt="EUNO Display" loading="lazy"></li>
+      <li><img src="/assets/partners/catalog/euno-display.png" alt="EUNO Display" loading="lazy"></li>
       <li><img src="/assets/partners/foto-jane.png" alt="Foto Jané" loading="lazy"></li>
       <li><img src="/assets/partners/instax-fujifilm.png" alt="Instax Fujifilm" loading="lazy"></li>
-      <li><img src="/assets/partners/catalog/roamix.svg" alt="Roamix" loading="lazy"></li>
+      <li><img src="/assets/partners/catalog/roamix.png" alt="Roamix" loading="lazy"></li>
       <li><img src="/assets/partners/catalog/zoho.png" alt="Zoho" loading="lazy"></li>
-      <li><img src="/assets/partners/catalog/salesforce.svg" alt="Salesforce" loading="lazy"></li>
-      <li><img src="/assets/partners/catalog/anthropic.svg" alt="Claude" loading="lazy"></li>
+      <li><img src="/assets/partners/catalog/salesforce.png" alt="Salesforce" loading="lazy"></li>
+      <li><img src="/assets/partners/catalog/anthropic.png" alt="Claude" loading="lazy"></li>
       <li><img src="/assets/partners/catalog/gbk-teamswear.png" alt="GBK Teamswear" loading="lazy"></li>
     </ul>
     <article class="ybc">
@@ -323,6 +334,8 @@
       <li><img src="/assets/marques/clinica-podologica-mo.jpg" alt="Clínica Podològica M.O." loading="lazy"></li>
       <li><img src="/assets/marques/keepgoing.png" alt="Keepgoing" loading="lazy"></li>
       <li><img src="/assets/marques/todotrofeo.webp" alt="Todotrofeo" loading="lazy"></li>
+      <li><img src="/assets/marques/bayeco.jpg" alt="Bayeco" loading="lazy"></li>
+      <li><img src="/assets/marques/quely.png" alt="Quely" loading="lazy"></li>
     </ul>
   </div>
 </section>
