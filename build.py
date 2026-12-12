@@ -282,10 +282,10 @@ CSS = """
   .hero h1{font-size:clamp(64px,11vw,144px);margin:16px 0 24px;position:relative}
   .hero h1 em{font-style:normal;color:var(--roig)}
   .hero p.lead{font-size:clamp(17px,2vw,20px);max-width:600px;opacity:.85;position:relative}
-  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;position:relative}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center;position:relative}
   .hero-media{margin:0;position:relative}
-  .hero-media video{width:100%;height:auto;display:block;filter:drop-shadow(0 30px 40px rgba(16,16,14,.25))}
-  @media(max-width:860px){.hero-grid{grid-template-columns:1fr}.hero-media{order:-1;max-width:440px;margin:0 auto}}
+  .hero-media video{width:165%;max-width:none;height:auto;display:block;margin-right:-52%;filter:drop-shadow(0 30px 40px rgba(16,16,14,.25))}
+  @media(max-width:860px){.hero-grid{grid-template-columns:1fr}.hero-media{order:-1;max-width:440px;margin:0 auto}.hero-media video{width:100%;margin-right:0}}
   .btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:36px;position:relative}
   .btn{display:inline-block;padding:16px 28px;font-weight:800;font-size:14px;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;border:2px solid var(--roig)}
   .btn.primary{background:var(--roig);color:var(--blanc)}
