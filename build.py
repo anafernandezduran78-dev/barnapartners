@@ -490,7 +490,9 @@ def render(lang):
 <meta property="og:title" content="{e(t["title"])}">
 <meta property="og:description" content="{e(t["description"])}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{BASE}/assets/escut-club.png">
+<meta property="og:image" content="{BASE}/assets/og-partners.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:locale" content="{OG_LOCALE[lang]}">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="/assets/escut-club.png" type="image/png">
