@@ -243,7 +243,7 @@ PARTNERS = [
     ("Enlaza", "catalog/enlaza.png", False, None),
     ("Manual Colors", "manual-colors.png", False, None),
     ("Armand Òptics", "armand-optics.png", False, None),
-    ("Clínica Bac de Roda", "clinica-dental-bac-de-roda.png", False, None),
+    ("Clínica Bac de Roda", "clinica-dental-bac-de-roda.png", False, "/bac-de-roda/"),
     ("Compex", "catalog/compex.png", False, None),
     ("Elite Bags / Bags Up", "catalog/elite-bags.png", False, None),
     ("Nova Farmàcia Clot", "catalog/nova-farmacia-clot.png", False, None),
@@ -667,6 +667,8 @@ def main():
         alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{page_url("ca")}"/>'
         sitemap.append(f"  <url><loc>{page_url(c)}</loc><changefreq>monthly</changefreq>{alts}</url>")
     sitemap.append("  <url><loc>https://barnapartners.eu/your-beauty-corner/</loc><changefreq>monthly</changefreq></url>")
+    sitemap.append("  <url><loc>https://barnapartners.eu/bac-de-roda/</loc><changefreq>monthly</changefreq></url>")
+    sitemap.append("  <url><loc>https://barnapartners.eu/onlywell/</loc></url>")
     sitemap.append("</urlset>")
     write(ROOT / "sitemap.xml", "\n".join(sitemap) + "\n")
 
@@ -707,6 +709,7 @@ Sitemap: https://barnapartners.eu/sitemap.xml
 - [Partners and collaborators (EN)]({page_url("en")})
 - [合作伙伴与合作方 (ZH)]({page_url("zh")})
 - [Your Beauty Corner (CA)](https://barnapartners.eu/your-beauty-corner/): parafarmàcia i perfumeria a Sant Martí, partner del club, amb productes de la botiga en línia.
+- [Clínica Dental Bac de Roda (CA)](https://barnapartners.eu/bac-de-roda/): clínica dental de barri a Sant Martí, col·laboradora del club.
 
 ## Dades verificables
 - Nom: CB Grup Barna
