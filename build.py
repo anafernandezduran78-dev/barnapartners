@@ -217,11 +217,12 @@ SOCIAL = [
     ("Nova Farmàcia Clot", "https://www.instagram.com/novafarmaciaclot/"),
     ("Time Chamber", "https://www.instagram.com/timechamber_es/"),
 ]
+LANDINGS_H = {"ca": "Landings dels partners", "es": "Landings de los partners", "en": "Partner landings", "zh": "合作伙伴落地页"}
 SOC_H = {"ca": "Xarxes dels partners", "es": "Redes de los partners", "en": "Partners on social media", "zh": "合作伙伴的社交媒体"}
 
 # Partners del club (partners.json, 33). Logos a assets/partners/.
 PARTNERS = [
-    ("Aquamiga", "aquamiga.png", False, None),
+    ("Aquamiga", "aquamiga.png", False, "https://anafernandezduran78-dev.github.io/partnersaquamiga/"),
     ("OSHEE", "catalog/oshee.png", False, None),
     ("Eix Clot", "eix-clot.png", False, None),
     ("Eix Comercial Sant Martí", "eix-comercial-sant-marti.png", False, None),
@@ -472,6 +473,8 @@ def render(lang):
             img = f'<a href="{href}">{img}</a>'
         return f'      <li{cls}>{img}</li>'
     partners_html = "\n".join(partner_item(*m) for m in sorted(PARTNERS, key=lambda m: m[3] is None))
+    landings_menu = "\n".join(
+        f'      <a class="btn ghost" href="{e(m[3])}">{e(m[0])}</a>' for m in PARTNERS + MARQUES if len(m) > 3 and m[3])
     socials_html = "\n".join(
         f'      <li><b>{e(n)}</b> <a href="{e(u)}" target="_blank" rel="noopener">Instagram</a></li>' for n, u in SOCIAL)
     logos_html = "\n".join(logo_item(*m) for m in sorted(MARQUES, key=lambda m: len(m) < 4 or m[3] is None))
@@ -557,6 +560,10 @@ def render(lang):
     <ul class="logos">
 {partners_html}
     </ul>
+    <p class="eyebrow logos-h">{e(LANDINGS_H[lang])}</p>
+    <p class="btns landings-menu">
+{landings_menu}
+    </p>
 {ybc_card(lang)}    <p class="eyebrow logos-h">{e(SOC_H[lang])}</p>
     <ul class="socials">
 {socials_html}
