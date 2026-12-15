@@ -531,8 +531,9 @@ def render(lang):
       </div>
     </div>
     <figure class="hero-media" aria-hidden="true">
-      <video autoplay muted loop playsinline preload="auto" poster="/assets/video/pelota-explosionada-poster.webp">
-        <source src="/assets/video/pelota-explosionada.webm" type="video/webm">
+      <video autoplay muted loop playsinline preload="auto" poster="/assets/video/pelota-wilson-barna-poster.webp">
+        <source src="/assets/video/pelota-wilson-barna.webm" type="video/webm">
+        <source src="/assets/video/pelota-wilson-barna.mp4" type="video/mp4">
       </video>
     </figure>
   </div>
