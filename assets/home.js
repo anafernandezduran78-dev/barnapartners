@@ -1,4 +1,4 @@
-/* Home de barnapartners.eu: cercador de marques i dominó del hero.
+/* Home de barnapartners.eu: cercador de marques i escenes de la portada.
    Sense aquest fitxer la pàgina es llegeix igual: totes les marques són a l'HTML. */
 (() => {
   "use strict";
@@ -12,8 +12,7 @@
   addEventListener("load", () => setTimeout(() => document.documentElement.classList.add("llest"), 300));
 
   if ($(".filtres")) cercador();
-  if ($(".mov .cascada")) domino($(".cascada"));
-  video($(".hero-media video"));
+  if ($(".mov .tir")) portada();
 
   /* ---------- Cercador ---------- */
   function cercador() {
@@ -144,77 +143,75 @@
     if (estat.q || estat.sector || estat.tipus) aplica(false);
   }
 
-  /* ---------- Dominó ---------- */
-  function domino(caixa) {
-    const ENTRADA = 15, TOTAL = 143;     // la pilota cau (15 fotogrames) i tomba el dominó (128)
-    // Fotograma del dominó a partir del qual cada partner és el que es llegeix millor, en l'ordre de PARTNERS.
-    const TORNS = [14, 23, 26, 28, 32, 34, 37, 40, 43, 45, 48, 50, 52, 58, 60, 62, 66, 68, 71, 73, 75, 80, 82, 84, 88,
-      91, 93, 96, 98, 100, 105, 107, 109].map(v => v + ENTRADA - .5);
-    const FINAL = ENTRADA + 117;
-    // El joc «m» és el retall central per a mòbil, amb un fotograma de cada dos.
-    const JOCS = { d: { pas: 1, x: 0, w: 1 }, m: { pas: 2, x: .33, w: .54 } };
-    const VEINS = 8;                     // fotogrames descodificats a banda i banda
-    const TEXT = .8;                     // a partir d'aquí el fotograma sempre és buit: hi va el text
+  /* ---------- Portada ---------- */
+  function portada() {
+    const N = 122, FW = 1600, FH = 900;
+    // Centre i radi de la pilota a cada fotograma (en fraccions de la imatge), per a les guspires.
+    const CAMI = [[0.4472,0.2725,0.0378],[0.448,0.2668,0.0378],[0.4493,0.2582,0.0379],[0.4509,0.2467,0.038],[0.4529,0.2337,0.038],[0.455,0.2236,0.0381],[0.457,0.22,0.0379],[0.4589,0.2246,0.0376],[0.4606,0.2373,0.0372],[0.4622,0.2566,0.0366],[0.4635,0.28,0.0359],[0.4648,0.3048,0.0351],[0.466,0.3282,0.0344],[0.4673,0.3478,0.0337],[0.4688,0.3619,0.0332],[0.4703,0.3694,0.0329],[0.472,0.3697,0.0327],[0.4739,0.3633,0.0328],[0.476,0.3514,0.033],[0.4781,0.3365,0.0334],[0.4803,0.3221,0.0339],[0.4824,0.309,0.0344],[0.4844,0.2973,0.0349],[0.4865,0.2874,0.0355],[0.4885,0.2792,0.0361],[0.4905,0.2729,0.0367],[0.4925,0.2687,0.0374],[0.4946,0.2667,0.0381],[0.4967,0.2669,0.0389],[0.4989,0.2695,0.0397],[0.5012,0.2745,0.0406],[0.5035,0.2817,0.0416],[0.5062,0.2888,0.0426],[0.5093,0.2943,0.0439],[0.5129,0.2968,0.0454],[0.5171,0.2958,0.0472],[0.5222,0.2912,0.0492],[0.528,0.283,0.0516],[0.5347,0.2719,0.0541],[0.5422,0.2589,0.0569],[0.5506,0.2452,0.0599],[0.5596,0.2325,0.0629],[0.569,0.2227,0.066],[0.5788,0.2177,0.0691],[0.5885,0.2192,0.072],[0.598,0.2285,0.0746],[0.6068,0.2461,0.077],[0.6148,0.2717,0.0791],[0.6218,0.3036,0.0808],[0.6277,0.3392,0.0822],[0.6326,0.3747,0.0835],[0.629,0.3882,0.084],[0.6256,0.4009,0.0845],[0.6223,0.4129,0.0851],[0.6191,0.4241,0.0857],[0.616,0.4347,0.0864],[0.6128,0.4447,0.0872],[0.6095,0.4542,0.088],[0.606,0.4631,0.089],[0.6022,0.4717,0.0901],[0.5981,0.4799,0.0913],[0.5937,0.4879,0.0927],[0.5889,0.4956,0.0942],[0.5839,0.5032,0.0959],[0.5786,0.5107,0.0977],[0.5729,0.518,0.0997],[0.567,0.5254,0.1018],[0.5609,0.5329,0.1041],[0.5545,0.5404,0.1065],[0.548,0.5482,0.1091],[0.5413,0.5561,0.1118],[0.5345,0.5643,0.1146],[0.5276,0.5728,0.1174],[0.5207,0.5817,0.1204],[0.514,0.591,0.1233],[0.5073,0.6006,0.1263],[0.501,0.6107,0.1292],[0.4949,0.6213,0.1319],[0.4893,0.6322,0.1346],[0.4841,0.6436,0.137],[0.4795,0.6553,0.1392],[0.4755,0.6673,0.1411],[0.4721,0.6795,0.1427],[0.4694,0.692,0.144],[0.4673,0.7046,0.1451],[0.4657,0.7173,0.1458],[0.4646,0.73,0.1463],[0.4639,0.7427,0.1467],[0.4633,0.7554,0.1469],[0.4628,0.7681,0.1472],[0.4623,0.781,0.1474],[0.4619,0.7939,0.1477],[0.4614,0.8068,0.1479],[0.461,0.8199,0.1482],[0.4605,0.833,0.1484],[0.4601,0.8463,0.1487],[0.4597,0.8597,0.1489],[0.4593,0.8731,0.1492],[0.4589,0.8868,0.1494],[0.4586,0.9005,0.1497],[0.4582,0.9144,0.15],[0.4579,0.9284,0.1502],[0.4575,0.9426,0.1505],[0.4572,0.9569,0.1508],[0.4569,0.9714,0.1511],[0.4566,0.9861,0.1514],[0.4563,1.0009,0.1516],[0.456,1.016,0.1519],[0.4557,1.0312,0.1522],[0.4554,1.0466,0.1525],[0.4551,1.0622,0.1528],[0.4548,1.0781,0.1531],[0.4546,1.0941,0.1534],[0.4543,1.1104,0.1537],[0.454,1.1269,0.1541],[0.4538,1.1436,0.1544],[0.4535,1.1605,0.1547],[0.4533,1.1777,0.155],[0.4531,1.1952,0.1554],[0.4528,1.2129,0.1557],[0.4526,1.2308,0.1561],[0.4524,1.2491,0.1564]];
+    // On queda la mà de la jugadora quan la càmera es mou (mateixes unitats).
+    const MANS = [[0.4472,0.2725,0.0378],[0.4472,0.2725,0.0378],[0.4472,0.2725,0.0378],[0.4472,0.2725,0.0378],[0.4471,0.2735,0.0377],[0.4468,0.2797,0.0376],[0.446,0.2941,0.0374],[0.4449,0.3178,0.037],[0.4433,0.3502,0.0364],[0.4414,0.3891,0.0356],[0.4391,0.4318,0.0348],[0.4367,0.4752,0.034],[0.4341,0.5168,0.0331],[0.4315,0.5541,0.0324],[0.4287,0.5857,0.0318],[0.4258,0.6108,0.0313],[0.4228,0.6292,0.031],[0.4195,0.6416,0.0309],[0.4159,0.649,0.031],[0.412,0.6535,0.0311],[0.4078,0.6578,0.0313],[0.4033,0.6624,0.0315],[0.3984,0.6674,0.0317],[0.3933,0.6726,0.0319],[0.3878,0.6782,0.0322],[0.3821,0.6841,0.0324],[0.3761,0.6903,0.0327],[0.3698,0.6967,0.033],[0.3633,0.7034,0.0332],[0.3566,0.7104,0.0335],[0.3497,0.7175,0.0338],[0.3427,0.7245,0.0341],[0.3354,0.7297,0.0345],[0.3278,0.7318,0.035],[0.32,0.7298,0.0355],[0.3118,0.7228,0.0362],[0.3033,0.7105,0.037],[0.2946,0.6927,0.0379],[0.2856,0.6694,0.0389],[0.2766,0.6411,0.0399],[0.2676,0.6087,0.041]];
+    const hero = $(".hero"), tir = $(".tir"), pla = $(".pla", tir), bola = $(".bola", tir), llum = $(".guspires", tir);
+    const jug = $(".jug", tir), pilota = $(".pilota", tir), fons = $(".fons", tir), text = $(".tir-text", tir);
+    const equip = $(".equip"), tira = $(".tira"), fitxes = $$(".fitxa", tira);
+    const barri = $(".barri"), album = $$(".album figure", barri), mon = $(".mon"), llista = $(".ciutats", mon), ciutats = $$("li", llista);
+    album.forEach(f => f.v = +getComputedStyle(f).getPropertyValue("--v") || 1);
+    const peu = $(".peu"), num = $("b i", peu), nom = $(".nom", peu), noms = hero.dataset.noms.split("|");
+    const escenes = $$("[data-escena]", hero);
+    const cb = bola.getContext("2d"), cl = llum.getContext("2d");
+    const suau = (v, a, b) => { v = entre((v - a) / (b - a), 0, 1); return v * v * (3 - 2 * v); };
+    const mescla = (a, b, t) => a + (b - a) * t;
+    let W, H, dpr, dret, joc = "", ara = 0, temps = 0, peticio = 0, visible = true, actual = -1, darrer = "";
+    let rx = 0, ry = 0, vx = 0, vy = 0;                 // punter: paral·laxi suau
+    let torn = 0, blobs = [], mapes = new Map(), oberts = new Set();
 
-    const escena = $(".escena", caixa), tela = $("canvas", escena), llenc = tela.getContext("2d");
-    const num = $(".cau-n b", escena), nom = $(".cau-nom", escena), sector = $(".cau-s", escena);
-    const partners = $$(".fitxes li[data-i]").sort((a, b) => a.dataset.i - b.dataset.i)
-      .map(li => [$("b", li).textContent, $(".sector", li)?.textContent || ""]);
-    const dret = matchMedia("(max-aspect-ratio: 23/20)");
-
-    let W, H, ample, alt, ox, oy, dpr, joc, n;
-    let blobs = [], mapes = new Map(), oberts = new Set(), torn = 0;
-    let ara = -1, abans = 0, partner = -1, peticio = 0, visible = false, darrer = "";
+    jug.hidden = pilota.hidden = false;
 
     function mida() {
-      W = escena.clientWidth; H = escena.clientHeight;
+      W = pla.clientWidth; H = pla.clientHeight; dret = W < H;
       dpr = Math.min(devicePixelRatio || 1, 2);
-      tela.width = Math.round(W * dpr); tela.height = Math.round(H * dpr);
-      llenc.imageSmoothingQuality = "high";
-      let vista;
-      if (dret.matches) {                // vertical: escena a baix, text a dalt
-        ample = Math.max(H * .68 * 1.6, W * 1.02); alt = ample / 1.6;
-        vista = W / ample;
-        ox = -entre(.6 - vista / 2, 0, 1 - vista) * ample; oy = H - alt;
-      } else {                           // horitzontal: escena a l'esquerra, text a la dreta
-        alt = H; ample = H * 1.6; vista = 1; oy = 0;
-        const corre = entre((ample * TEXT + 354 - W) / ample, 0, .26);
-        ox = -corre * ample;
-        escena.style.setProperty("--tx", Math.round((TEXT - corre) * ample) + "px");
-      }
-      const nou = vista <= .5 ? "m" : "d";
+      for (const c of [bola, llum]) { const k = c === llum ? 1 : dpr; c.width = Math.round(W * k); c.height = Math.round(H * k); }
+      cb.imageSmoothingQuality = "high";
+      const nou = dret && W < 700 ? "m" : "d";
       if (nou !== joc) { joc = nou; carrega(); }
-      darrer = "";
-      demana();
+      darrer = ""; demana();
     }
 
-    // De gruixut a fi: amb pocs fotogrames ja es mou, i es va omplint.
-    function carrega() {
-      const meu = ++torn, carpeta = joc;
-      n = Math.ceil(TOTAL / JOCS[joc].pas);
-      mapes.forEach(m => m.close());
-      blobs = []; mapes = new Map(); oberts = new Set();
-      const cua = new Set([0, n - 1]);
-      for (const k of [16, 8, 4, 2, 1]) for (let i = 0; i < n; i += k) cua.add(i);
+    // On cau la imatge 16:9 dins la pantalla. Vertical: segueix la pilota i la cistella.
+    function vista(f) {
+      if (!dret) {
+        const s = Math.max(W / FW, H / FH);
+        return { s, x: (W - FW * s) * suau(f, 2, 40), y: (H - FH * s) * .5 };   // d'entrada, a l'esquerra: la pilota no trepitja el títol
+      }
+      const t = suau(f, 40, 88), i = suau(f, 0, 14), w = Math.min(W, H * .56) / mescla(.46, .60, t), s = w / FW;
+      return { s, x: W / 2 - mescla(mescla(.60, .62, i), .47, t) * w, y: H * mescla(mescla(.69, .62, i), .70, t) - FH * s * .5 };
+    }
+
+    /* Fotogrames: primer un de cada vuit, després la resta. */
+    async function carrega() {
+      const meu = ++torn;
+      mapes.forEach(m => m.close()); blobs = []; mapes = new Map(); oberts = new Set();
+      const cua = new Set([0]);
+      for (const k of [16, 8, 4, 2, 1]) for (let i = 0; i < N; i += k) cua.add(i);
+      const inici = performance.now();
+      let pes = 0;
       const fil = async () => {
         for (const i of cua) {
+          if (meu !== torn) return;
           cua.delete(i);
+          if (i % 2 && pes > 3e5 && pes / (performance.now() - inici) < 250) continue;   // menys de 2 Mb/s: la meitat
           try {
-            const r = await fetch(`/assets/hero/${carpeta}/${String(i).padStart(3, "0")}.webp`);
-            const b = r.ok && await r.blob();
+            const r = await fetch(`/assets/hero/${joc}/${String(i).padStart(3, "0")}.webp`), b = r.ok && await r.blob();
             if (meu !== torn) return;
-            if (b) { blobs[i] = b; demana(); }
-          } catch { /* sense aquest fotograma es pinta el més proper */ }
+            if (b) { blobs[i] = b; pes += b.size; demana(); }
+          } catch { /* es pinta el més proper */ }
         }
       };
-      for (let k = 0; k < 6; k++) fil();
+      await Promise.all(Array.from({ length: 6 }, fil));
     }
-
     const proper = (i, hi) => {
-      for (let d = 0; d < n; d++) { if (hi(i - d)) return i - d; if (hi(i + d)) return i + d; }
+      for (let d = 0; d < N; d++) { if (hi(i - d)) return i - d; if (hi(i + d)) return i + d; }
       return -1;
     };
-
     function obre(i) {
       if (!blobs[i] || mapes.has(i) || oberts.has(i)) return;
       const meu = torn;
@@ -224,79 +221,134 @@
         oberts.delete(i); mapes.set(i, m); demana();
       }, () => { oberts.delete(i); blobs[i] = null; });
     }
-
     function fotograma(i) {
       const p = proper(i, k => blobs[k]);
       if (p < 0) return null;
       obre(p);
-      for (let d = 1; d <= VEINS; d++) { obre(i + d); obre(i - d); }
+      for (let d = 1; d <= 7 && oberts.size < 10; d++) { obre(i + d); obre(i - d); }
       const k = proper(i, q => mapes.has(q));
-      for (const [q, m] of mapes) if (q !== k && q !== p && Math.abs(q - i) > VEINS + 3) { m.close(); mapes.delete(q); }
+      for (const [q, m] of mapes) if (q !== k && q !== p && Math.abs(q - i) > 11) { m.close(); mapes.delete(q); }
       return k < 0 ? null : [k, mapes.get(k)];
     }
 
-    function pinta(y) {
-      const f = fotograma(entre(Math.round(ara / JOCS[joc].pas), 0, n - 1));
-      if (!f) return;
-      const tanca = dret.matches ? 0 : entre((ara - ENTRADA - 104) / 22, 0, 1);
-      const x = ox - .12 * ample * tanca * tanca * (3 - 2 * tanca);
-      const vora = dret.matches ? 1 : entre(-y / (H * .3), 0, 1);  // el pal no es talla en sec mentre l'escena entra
-      const clau = [f[0], x.toFixed(1), vora.toFixed(2)].join();
-      if (clau === darrer) return;
-      darrer = clau;
-      llenc.setTransform(dpr, 0, 0, dpr, 0, 0);
-      llenc.clearRect(0, 0, W, H);
-      llenc.drawImage(f[1], x + JOCS[joc].x * ample, oy, JOCS[joc].w * ample, alt);
-      if (vora) {
-        const g = llenc.createLinearGradient(0, oy, 0, oy + alt * .16);
-        g.addColorStop(0, `rgba(0,0,0,${vora})`); g.addColorStop(1, "transparent");
-        llenc.globalCompositeOperation = "destination-out";
-        llenc.fillStyle = g; llenc.fillRect(0, oy, W, alt * .16 + 1);
-        llenc.globalCompositeOperation = "source-over";
+    /* Guspires que deixa la pilota i pols a l'aire. */
+    const punt = (r, g, b) => {
+      const c = document.createElement("canvas"); c.width = c.height = 32;
+      const x = c.getContext("2d"), d = x.createRadialGradient(16, 16, 0, 16, 16, 16);
+      d.addColorStop(0, "#fff"); d.addColorStop(.18, `rgba(${r},${g},${b},.95)`); d.addColorStop(.5, `rgba(${r},${g},${b},.22)`); d.addColorStop(1, `rgba(${r},${g},${b},0)`);
+      x.fillStyle = d; x.fillRect(0, 0, 32, 32); return c;
+    };
+    const tints = [punt(255, 176, 120), punt(236, 60, 48), punt(255, 226, 200)];
+    const G = Array.from({ length: innerWidth < 700 ? 60 : 130 }, () => ({ v: 1, d: 0 }));
+    const pols = Array.from({ length: innerWidth < 700 ? 22 : 46 }, () => ({ x: Math.random(), y: Math.random(), z: .3 + Math.random() ** 3 * 1.6, f: Math.random() * 6 }));
+    let antic = null;
+    function guspires(dt, V, f) {
+      cl.clearRect(0, 0, W, H);
+      cl.globalCompositeOperation = "lighter";
+      const i = entre(f, 0, N - 1), a = CAMI[Math.floor(i)], b = CAMI[Math.min(N - 1, Math.floor(i) + 1)], q = i % 1;
+      const w = FW * V.s, h = FH * V.s, bx = V.x + mescla(a[0], b[0], q) * w, by = V.y + mescla(a[1], b[1], q) * h, br = mescla(a[2], b[2], q) * w;
+      const mx = antic ? bx - antic[0] : 0, my = antic ? by - antic[1] : 0, corre = Math.hypot(mx, my);
+      antic = [bx, by];
+      const viu = 1 - suau(f, 50, 62), quiet_ = f < 1;
+      let neixen = viu * (quiet_ ? dt * .035 : dt * .02 + Math.min(12, corre * .5));
+      for (const p of G) {
+        if (p.v >= 1) {
+          if (neixen < Math.random()) { neixen > 0 && (neixen -= .02); continue; }
+          neixen--;
+          // En repòs l'estela baixa cap a l'esquerra, com si la pilota acabés d'arribar.
+          const an = quiet_ ? 2.2 + Math.random() * 1.5 : Math.atan2(-my, -mx) + (Math.random() - .5) * 2.2;
+          const r = br * (.86 + Math.random() * .16), k = quiet_ ? .02 + Math.random() * .09 : .01 + Math.random() * .04;
+          Object.assign(p, { v: 0, d: 900 + Math.random() * 2200, x: bx + Math.cos(an) * r, y: by + Math.sin(an) * r, a: Math.cos(an) * k * V.s - (quiet_ ? .03 : 0), b: Math.sin(an) * k * V.s, m: (.7 + Math.random() ** 4 * 5) * (dret ? .8 : 1.1), t: Math.random() * 3 | 0 });
+        }
+        p.v += dt / p.d; p.x += p.a * dt; p.y += p.b * dt; p.b += .000012 * dt; p.a *= 1 - .0006 * dt;
+        if (p.v >= 1) continue;
+        cl.globalAlpha = Math.sin(Math.PI * Math.min(1, p.v * 1.05) ** .6) * (.75 + .25 * Math.sin(temps * .012 + p.d));
+        const s = p.m * 4; cl.drawImage(tints[p.t], p.x - s / 2, p.y - s / 2, s, s);
       }
+      for (const p of pols) {
+        p.x += dt * .0000075 * p.z; p.y -= dt * .000005 * p.z;
+        if (p.x > 1.05) p.x = -.05; if (p.y < -.05) p.y = 1.05;
+        cl.globalAlpha = (.10 + .12 * Math.sin(temps * .0007 + p.f) ** 2) * (p.z > 1.2 ? .5 : 1);
+        const s = 5 * p.z ** 2 + 3; cl.drawImage(tints[2], (p.x + rx * .02 * p.z) * W, (p.y - f * .004 * p.z + 2) % 1.1 * H, s, s);
+      }
+      cl.globalAlpha = 1; cl.globalCompositeOperation = "source-over";
     }
 
-    function text() {
-      let q = TORNS.findIndex(v => v > ara);
-      if (q < 0) q = TORNS.length;
-      escena.dataset.fase = ara >= FINAL ? "final" : q ? "cau" : "";
-      if (q === partner) return;
-      partner = q;
-      num.textContent = String(q).padStart(2, "0");
-      if (q) [nom.textContent, sector.textContent] = partners[q - 1];
+    function pinta(V, f) {
+      const g = fotograma(entre(Math.round(f), 0, N - 1));
+      if (!g) return;
+      const clau = [g[0], V.x.toFixed(1), V.y.toFixed(1), V.s.toFixed(4)].join();
+      if (clau === darrer) return;
+      darrer = clau;
+      const w = FW * V.s, h = FH * V.s;
+      cb.setTransform(dpr, 0, 0, dpr, 0, 0);
+      cb.clearRect(0, 0, W, H);
+      cb.drawImage(g[1], V.x, V.y, w, h);
+      if (V.y > 0) {                                     // vertical: el tauler s'esvaeix en lloc de tallar-se
+        cb.globalCompositeOperation = "destination-out";
+        for (const [y0, y1] of [[V.y, V.y + h * .16], [V.y + h, V.y + h * .86]]) {
+          const d = cb.createLinearGradient(0, y0, 0, y1); d.addColorStop(0, "#000"); d.addColorStop(1, "transparent");
+          cb.fillStyle = d; cb.fillRect(0, Math.min(y0, y1) - 1, W, Math.abs(y1 - y0) + 1);
+        }
+        cb.globalCompositeOperation = "source-over";
+      }
     }
 
     function pas(t) {
       peticio = 0;
-      const y = -caixa.getBoundingClientRect().top, volta = caixa.offsetHeight - H;
-      const terra = .15 * H, escut = volta - .45 * H;
-      const vol = entre(y < terra
-        ? ENTRADA * (y + .4 * H) / (terra + .4 * H)
-        : ENTRADA + (TOTAL - 1 - ENTRADA) * (y - terra) / (escut - terra), 0, TOTAL - 1);
-      if (ara < 0) ara = vol;
-      const falta = vol - ara, dt = Math.min(64, t - abans || 16);
-      abans = t;
-      ara = Math.abs(falta) < .04 ? vol : ara + falta * (1 - Math.exp(-dt / 70));
-      pinta(y); text();
-      if (ara !== vol) demana();
-    }
-
-    const demana = () => { if (visible && joc && !peticio) peticio = requestAnimationFrame(pas); };
-
-    new IntersectionObserver(([ev]) => {
-      visible = ev.isIntersecting;
-      if (!visible) ara = -1;
+      const dt = Math.min(50, t - temps || 16); temps = t;
+      const r = tir.getBoundingClientRect(), volta = r.height - H, y = entre(-r.top / volta, 0, 1);
+      if (r.bottom > 0) {
+        const vol = y * (N - 1);
+        ara = Math.abs(vol - ara) < .02 ? vol : ara + (vol - ara) * (1 - Math.exp(-dt / 90));
+        rx += (vx - rx) * .05; ry += (vy - ry) * .05;
+        const V = vista(ara), s0 = suau(ara, 0, 22);
+        V.x += -rx * 10 + Math.sin(t * .0005) * 3; V.y += -ry * 6 + Math.sin(t * .0007) * 3;
+        fons.style.transform = `translate(${(rx * 8 - ara * .12).toFixed(2)}px,${(ry * 5 + suau(ara, 8, 34) * 40 - suau(ara, 30, 60) * 40).toFixed(2)}px) scale(${(1 + suau(ara, 0, 95) * .22).toFixed(4)})`;
+        // La jugadora es queda on ha saltat: la càmera segueix la pilota i ella surt per sota.
+        const m0 = Math.min(MANS.length - 2, Math.floor(ara)), mq = entre(ara - m0, 0, 1), ma = i => mescla(MANS[m0][i], MANS[m0 + 1][i], mq);
+        const k = ma(2) * FW * V.s / 114, lloc = `translate(${(V.x + ma(0) * FW * V.s - 120 * k).toFixed(1)}px,${(V.y + ma(1) * FH * V.s - 117 * k).toFixed(1)}px) scale(${k.toFixed(4)})`;
+        jug.style.transform = pilota.style.transform = lloc;
+        jug.style.opacity = 1 - suau(ara, 24, 36);
+        pilota.style.opacity = 1 - suau(ara, .4, 2.6);        // la pilota de la foto dona pas a la que vola
+        const o = 1 - suau(ara, 3, 15);
+        text.style.opacity = o; text.style.transform = `translateY(${(-suau(ara, 1, 18) * 90).toFixed(1)}px)`;
+        text.style.visibility = o ? "" : "hidden";
+        pinta(V, ara); guspires(dt, V, ara);
+      }
+      const e = equip.getBoundingClientRect();
+      if (e.top < H && e.bottom > 0) {
+        const q = entre(-e.top / (e.height - H), 0, 1), llarg = tira.scrollWidth - W;
+        tira.style.transform = `translateX(${(-q * llarg - entre(e.top / H, 0, 1) * -W * .35).toFixed(1)}px)`;
+        for (const f of fitxes) {
+          const c = f.getBoundingClientRect(), d = (c.left + c.width / 2 - W / 2) / W;
+          if (Math.abs(d) < 1.2) { f.style.setProperty("--n", (-d * W * .16).toFixed(1) + "px"); f.style.setProperty("--j", (d * W * .10).toFixed(1) + "px"); }
+        }
+      }
+      const b = barri.getBoundingClientRect();
+      if (b.top < H && b.bottom > 0) {
+        const q = entre(-b.top / (b.height - H), 0, 1);
+        for (const f of album) f.style.transform = `translateY(${(-q * 2.42 * H * f.v).toFixed(1)}px)`;
+      }
+      const m = mon.getBoundingClientRect();
+      if (m.top < H && m.bottom > 0) {
+        const q = entre(-m.top / (m.height - H), 0, 1) * (ciutats.length - 1), i = Math.floor(q), k = suau(q - i, .25, .85);
+        const y = c => ciutats[Math.min(ciutats.length - 1, c)].offsetTop - ciutats[0].offsetTop;
+        llista.style.transform = `translateY(${(-mescla(y(i), y(i + 1), k)).toFixed(1)}px)`;
+        ciutats.forEach((c, o) => c.classList.toggle("ara", o === i + (k > .5)));
+      }
+      let n = 0;
+      escenes.forEach((s, i) => { if (s.getBoundingClientRect().top < H * .5) n = i; });
+      const sr = escenes[n].getBoundingClientRect();
+      peu.style.setProperty("--q", entre(-sr.top / Math.max(1, sr.height - H), 0, 1).toFixed(4));
+      if (n !== actual) { actual = n; num.textContent = "0" + (n + 1); nom.textContent = noms[n]; peu.className = "peu " + escenes[n].dataset.escena; }
       demana();
-    }, { rootMargin: "10% 0px" }).observe(caixa);
-    addEventListener("scroll", demana, { passive: true });
-    const engega = () => { mida(); new ResizeObserver(mida).observe(escena); };
-    if (document.readyState === "complete") engega(); else addEventListener("load", engega);
-  }
+    }
+    const demana = () => { if (visible && W && !peticio && !document.hidden) peticio = requestAnimationFrame(pas); };
 
-  /* ---------- Vídeo de la pilota ---------- */
-  function video(v) {
-    if (!v) return;
-    if (quiet.matches) { v.autoplay = false; v.pause(); v.currentTime = 0; return; }
-    new IntersectionObserver(([ev]) => ev.isIntersecting ? v.play().catch(() => {}) : v.pause()).observe(v);
+    if (matchMedia("(hover:hover)").matches) addEventListener("pointermove", e => { vx = e.clientX / innerWidth * 2 - 1; vy = e.clientY / innerHeight * 2 - 1; }, { passive: true });
+    new IntersectionObserver(([ev]) => { visible = ev.isIntersecting; demana(); }).observe(hero);
+    document.addEventListener("visibilitychange", demana);
+    new ResizeObserver(mida).observe(pla);
   }
 })();

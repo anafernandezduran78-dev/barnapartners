@@ -28,7 +28,7 @@ T = {
         "title": "Partners i col·laboradors | CB Grup Barna",
         "description": "Qui acompanya el CB Grup Barna: 33 partners i 54 col·laboradors del club de bàsquet del Clot i Sant Martí, Barcelona, i els avantatges per a les famílies.",
         "eyebrow": "Partners i col·laboradors · Ser Barna",
-        "h1": 'Qui fa<br><em>possible</em><br>el Barna',
+        "h1": 'Qui fa<br>possible<br><em>el Barna</em>',
         "lead": "Empreses i marques que acompanyen el club de bàsquet del Clot i Sant Martí. Els partners hi aporten suport econòmic; els col·laboradors, producte, serveis i premis. Totes tenen un vincle directe amb les famílies del club.",
         "btn1": "Veure les marques",
         "btn2": "Vols ser partner?",
@@ -69,7 +69,7 @@ T = {
         "title": "Partners y colaboradores | CB Grup Barna",
         "description": "Quién acompaña al CB Grup Barna: 33 partners y 54 colaboradores del club de baloncesto del Clot y Sant Martí, Barcelona, y las ventajas para las familias.",
         "eyebrow": "Partners y colaboradores · Ser Barna",
-        "h1": 'Quién hace<br><em>posible</em><br>el Barna',
+        "h1": 'Quién hace<br>posible<br><em>el Barna</em>',
         "lead": "Empresas y marcas que acompañan al club de baloncesto del Clot y Sant Martí. Los partners aportan apoyo económico; los colaboradores, producto, servicios y premios. Todos tienen un vínculo directo con las familias del club.",
         "btn1": "Ver las marcas",
         "btn2": "¿Quieres ser partner?",
@@ -110,7 +110,7 @@ T = {
         "title": "Partners and collaborators | CB Grup Barna",
         "description": "Who supports CB Grup Barna: 33 partners and 54 collaborators of the Clot and Sant Martí basketball club in Barcelona, and the perks for club families.",
         "eyebrow": "Partners and collaborators · Ser Barna",
-        "h1": 'Who makes<br><em>it possible</em><br>for Barna',
+        "h1": 'Who makes<br>it possible<br><em>for Barna</em>',
         "lead": "Companies and brands that support the Clot and Sant Martí basketball club. Partners contribute financial support; collaborators contribute products, services and prizes. All of them have a direct link with the club's families.",
         "btn1": "See the brands",
         "btn2": "Want to become a partner?",
@@ -330,29 +330,68 @@ FITXES = {
     "Quely": ("menjar", "galetes galletas crackers biscuits menjar comida food 饼干"),
 }
 
-# Textos del cercador i del dominó del hero.
+# Textos del cercador.
 CERCA = {
     "ca": {"h2": "Troba<br>una marca", "label": "Nom, sector o servei", "ph": "Dentista, òptica",
            "sectors": "Filtra per sector", "tots": "Tots", "tipus": "Tipus de vincle",
            "una": "marca", "moltes": "marques", "buit": "Cap marca coincideix amb la cerca.", "neteja": "Esborra els filtres",
-           "fitxa": "Veure la fitxa",
-           "alt": "Fitxes de dominó amb els logos dels partners cauen en cadena per una escala de cargol vermella."},
+           "fitxa": "Veure la fitxa"},
     "es": {"h2": "Encuentra<br>una marca", "label": "Nombre, sector o servicio", "ph": "Dentista, óptica",
            "sectors": "Filtra por sector", "tots": "Todos", "tipus": "Tipo de vínculo",
            "una": "marca", "moltes": "marcas", "buit": "Ninguna marca coincide con la búsqueda.", "neteja": "Borrar los filtros",
-           "fitxa": "Ver la ficha",
-           "alt": "Fichas de dominó con los logos de los partners caen en cadena por una escalera de caracol roja."},
+           "fitxa": "Ver la ficha"},
     "en": {"h2": "Find<br>a brand", "label": "Name, sector or service", "ph": "Dentist, optician",
            "sectors": "Filter by sector", "tots": "All", "tipus": "Type of support",
            "una": "brand", "moltes": "brands", "buit": "No brand matches your search.", "neteja": "Clear the filters",
-           "fitxa": "See the profile",
-           "alt": "Domino tiles with the partners' logos fall one after another down a red spiral staircase."},
+           "fitxa": "See the profile"},
     "zh": {"h2": "查找品牌", "label": "名称、行业或服务", "ph": "牙医、眼镜",
            "sectors": "按行业筛选", "tots": "全部", "tipus": "合作形式",
            "una": "个品牌", "moltes": "个品牌", "buit": "没有符合条件的品牌。", "neteja": "清除筛选",
-           "fitxa": "查看页面",
-           "alt": "印有合作伙伴标志的多米诺骨牌沿着红色螺旋楼梯依次倒下。"},
+           "fitxa": "查看页面"},
 }
+
+
+# Portada: quatre escenes que avancen amb el scroll (tir, equip, barri, partners).
+ESCENES = {
+    "ca": {"noms": ["L'essència del Barna", "L'equip", "El barri", "Els partners"], "baixa": "Baixa",
+           "alt": "Una jugadora del Grup Barna, amb el número 2, salta i tira a cistella.",
+           "equip": "I això és<br>el que fan<br><em>possible</em>", "num": "Número {}",
+           "barri": "El Clot,<br><em>Sant Martí</em>",
+           "mon": "Del Clot<br><em>al món</em>", "mon_p": "Botigues de tota la vida i marques d'arreu del món, al costat del mateix club."},
+    "es": {"noms": ["La esencia del Barna", "El equipo", "El barrio", "Los partners"], "baixa": "Baja",
+           "alt": "Una jugadora del Grup Barna, con el número 2, salta y tira a canasta.",
+           "equip": "Y esto es<br>lo que hacen<br><em>posible</em>", "num": "Número {}",
+           "barri": "El Clot,<br><em>Sant Martí</em>",
+           "mon": "Del Clot<br><em>al mundo</em>", "mon_p": "Tiendas de toda la vida y marcas de todo el mundo, al lado del mismo club."},
+    "en": {"noms": ["The essence of Barna", "The team", "The neighbourhood", "The partners"], "baixa": "Scroll",
+           "alt": "A Grup Barna player wearing number 2 takes a jump shot.",
+           "equip": "And this is<br>what they make<br><em>possible</em>", "num": "Number {}",
+           "barri": "El Clot,<br><em>Sant Martí</em>",
+           "mon": "From El Clot<br><em>to the world</em>", "mon_p": "Long-standing local shops and brands from around the world, behind the same club."},
+    "zh": {"noms": ["Barna 的精神", "球队", "街区", "合作伙伴"], "baixa": "向下滚动",
+           "alt": "身穿 2 号球衣的 Grup Barna 女球员跳起投篮。",
+           "equip": "这就是他们<br>共同成就的<br><em>一切</em>", "num": "{} 号",
+           "barri": "克洛特，<br><em>圣马蒂</em>",
+           "mon": "从克洛特<br><em>走向世界</em>", "mon_p": "街坊老店与世界各地的品牌，共同支持同一家俱乐部。"},
+}
+# Seu de cada marca (o de la seva empresa matriu) i distància en línia recta des del Clot, en km.
+MON = [
+    ({"ca": "Cracòvia", "es": "Cracovia", "en": "Kraków", "zh": "克拉科夫"}, 1670, ["OSHEE"]),
+    ({"ca": "Chicago", "es": "Chicago", "en": "Chicago", "zh": "芝加哥"}, 7080, ["Wilson"]),
+    ({"ca": "Chennai", "es": "Chennai", "en": "Chennai", "zh": "金奈"}, 8060, ["Zoho"]),
+    ({"ca": "San Francisco", "es": "San Francisco", "en": "San Francisco", "zh": "旧金山"}, 9570, ["Salesforce", "Claude"]),
+    ({"ca": "Shenzhen", "es": "Shenzhen", "en": "Shenzhen", "zh": "深圳"}, 10040, ["BLUETTI", "Onlywell"]),
+    ({"ca": "Tòquio", "es": "Tokio", "en": "Tokyo", "zh": "东京"}, 10410, ["Instax Fujifilm"]),
+]
+# Fotos del barri: fitxer, mida, lloc, autoria, llicència i pàgina d'origen (el crèdit és obligatori).
+BARRI = [
+    ("arcada", 1024, 768, "Parc del Clot", "Oh-Barcelona.com", "BY 2.0", "https://www.flickr.com/photos/oh-barcelona/7368194754/"),
+    ("xemeneia", 900, 1345, "Parc del Clot", "Toni Serra", "BY-SA 4.0", "https://api.panoramax.xyz/api/collections/6e702976-580b-419c-8fb3-cf7bd364e6f8/items/e0a536ba-ede9-46eb-a685-33e1dd92a467"),
+    ("farinera", 1024, 683, "La Farinera del Clot", "Forgemind ArchiMedia", "BY 2.0", "https://www.flickr.com/photos/eager/11404403643/"),
+    ("rellotge", 1024, 768, "Parc del Clot", "Oh-Barcelona.com", "BY 2.0", "https://www.flickr.com/photos/oh-barcelona/7368186044/"),
+    ("budesca", 1280, 960, "J. Budesca, el Clot", "Toni Serra", "BY-SA 4.0", "https://api.panoramax.xyz/api/collections/6e702976-580b-419c-8fb3-cf7bd364e6f8/items/36861ba9-27c0-4e80-80de-4def8d75b179"),
+]
+JUGADORS = [("44", 888, 2188), ("13", 1468, 2191), ("2", 712, 2055), ("14", 900, 1293), ("9", 821, 1344)]
 
 
 CSS = """
@@ -375,50 +414,122 @@ CSS = """
   .lang{font-size:13px;font-weight:600;letter-spacing:1px;display:flex;gap:4px}
   .lang a{text-decoration:none;opacity:.6;padding:4px 8px}
   .lang a[aria-current="true"]{opacity:1;color:var(--roig)}
-  .hero{background:var(--paper);color:var(--negre)}
-  .obertura{padding:72px 0 96px;position:relative;overflow:hidden}
-  .obertura::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:var(--roig);opacity:.10}
-  .hero h1{font-size:clamp(64px,11vw,144px);margin:16px 0 24px;position:relative}
-  .hero h1 em{font-style:normal;color:var(--roig)}
-  .hero p.lead{font-size:clamp(17px,2vw,20px);max-width:600px;opacity:.85;position:relative}
-  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center;position:relative}
-  .hero-media{margin:0;position:relative}
-  .hero-media video{width:165%;max-width:none;height:auto;display:block;margin-right:-52%;filter:drop-shadow(0 30px 40px rgba(16,16,14,.25))}
-  @media(max-width:860px){.hero-grid{grid-template-columns:1fr}.hero-media{order:-1;max-width:440px;margin:0 auto}.hero-media video{width:100%;margin-right:0}}
-  /* Dominó: per defecte, imatge fixa; amb .mov (JS i moviment permès) el scroll mou l'escena */
-  .escena{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;align-items:center;max-width:1440px;overflow:hidden}
-  .quieta{width:100%;height:auto;-webkit-mask-image:linear-gradient(transparent,#000 16%);mask-image:linear-gradient(transparent,#000 16%)}
-  .escena canvas,.cau{display:none}
-  .final p,.cau p{font-weight:600;font-size:17px;line-height:1.3}
-  .final b,.cau b{font-family:var(--display);font-weight:400;font-size:clamp(72px,15vh,152px);line-height:.86}
-  .final{padding:24px}
-  .final p{margin-bottom:14px}
-  .final b{display:block}
-  .final .btn{margin-top:14px}
-  .mov .cascada{height:540vh}
-  .mov .escena{display:block;position:sticky;top:0;height:100vh;max-width:none}
-  .mov .quieta{display:none}
-  .mov .escena canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
-  .mov .cau,.mov .final{display:block;position:absolute;left:var(--tx,70%);right:24px;top:50%;padding:0;opacity:0;visibility:hidden;
-    transform:translateY(calc(-50% + 16px));transition:opacity .24s ease-out,transform .24s ease-out,visibility 0s .24s}
-  .mov [data-fase=cau] .cau,.mov [data-fase=final] .final{opacity:1;visibility:visible;transform:translateY(-50%);transition-delay:0s}
-  .cau p.cau-n{font-family:var(--display);font-weight:400;font-size:clamp(28px,5vh,48px);line-height:1;color:var(--gris);font-variant-numeric:tabular-nums}
-  .cau-n b{display:inline-block;color:var(--negre);margin-right:.06em}
-  .cau p.cau-nom{font-family:var(--display);font-weight:400;font-size:clamp(34px,6.4vh,64px);line-height:.95;margin-top:2px;min-height:1.9em;text-wrap:balance}
-  .cau p.cau-s{color:var(--roig);font-weight:800;font-size:14px;margin-top:14px;min-height:1.3em}
-  :lang(zh) .cau p.cau-nom{line-height:1.15}
-  @media (max-aspect-ratio:23/20){
-    .escena{grid-template-columns:1fr;gap:0}
-    .quieta{aspect-ratio:5/6;object-fit:cover;object-position:62% 50%}
-    .mov .cascada{height:440vh}
-    .mov .cau,.mov .final{left:24px;top:max(20px,3.5vh);transform:translateY(16px)}
-    .mov [data-fase=cau] .cau,.mov [data-fase=final] .final{transform:none}
-    .final{display:grid;grid-template-columns:auto auto 1fr;column-gap:28px}
-    .mov .final{display:grid}
-    .final .btn{grid-column:1/-1;justify-self:start;margin-top:0}
-    .final b,.cau b{font-size:clamp(64px,11vh,112px)}
-    .cau p.cau-s{margin-top:8px}
-    .cau p.cau-nom{min-height:0}
+  /* Portada. Sense JS o amb moviment reduït, cada escena és una imatge fixa; amb .mov les mou el scroll */
+  .hero{background:#0b090a;color:#fff}
+  .casa header{position:absolute;left:0;right:0;top:0;z-index:20;background:none;border:0;color:#fff}
+  .casa header .wrap{max-width:none;padding-inline:clamp(20px,4vw,64px)}
+  .casa .lang a{opacity:.8}.casa .lang a[aria-current="true"]{color:#fff;opacity:1;box-shadow:inset 0 -2px var(--roig)}
+  .pla{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden}
+  .pla>*{position:absolute}
+  .fons{inset:-4%;width:108%;height:108%;max-width:none;object-fit:cover;object-position:70% 50%}
+  .jug{left:0;top:0;max-width:none;transform-origin:0 0}.jug[hidden]{display:none}
+  .tir canvas,.tir .fixa{inset:0;width:100%;height:100%}
+  .tir .fixa{object-fit:cover;object-position:0 50%}
+  .tir .guspires{pointer-events:none}
+  .vel{inset:0;background:linear-gradient(90deg,rgba(8,6,7,.82),rgba(8,6,7,.35) 38%,transparent 58%),linear-gradient(0deg,rgba(8,6,7,.85),transparent 30%)}
+  .tir-text{left:clamp(20px,4vw,64px);bottom:clamp(92px,13vh,140px);max-width:min(46vw,680px);will-change:transform,opacity}
+  .tir-text .eyebrow{color:#fff}.tir-text .eyebrow::before{content:"";display:block;width:56px;height:4px;background:var(--roig);margin-bottom:16px}
+  .hero h1,.hero h2{font-size:clamp(64px,min(10vw,16.5vh),180px);line-height:.86;margin:14px 0 20px}
+  .hero h1 em,.hero h2 em{font-style:normal;color:var(--roig)}
+  .hero p.lead{font-size:clamp(16px,1.3vw,19px);max-width:430px;color:#e8e4e0}
+  .hero .btns{margin-top:26px}
+  .hero .btn.ghost{color:#fff;border-color:#fff}
+  .peu{position:sticky;bottom:0;z-index:10;height:0}
+  .peu>div{position:absolute;left:clamp(20px,4vw,64px);right:clamp(20px,4vw,64px);bottom:24px;display:none;align-items:center;gap:20px;font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#fff}
+  .mov .peu>div{display:flex}
+  .peu b{font-family:var(--display);font-weight:400;font-size:26px;letter-spacing:.04em;font-variant-numeric:tabular-nums;white-space:nowrap}.peu b i{font-style:normal;color:var(--roig)}
+  .peu .regla{flex:1;height:12px;background:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 12px);opacity:.9;position:relative;-webkit-mask:linear-gradient(#000,#000);mask:linear-gradient(#000,#000)}
+  .peu .regla::after{content:"";position:absolute;inset:0;background:var(--roig);transform-origin:0 50%;transform:scaleX(var(--q,0));clip-path:inset(9px 0 0)}
+  .peu .baixa::after{content:"";display:inline-block;width:8px;height:8px;border-right:2px solid var(--roig);border-bottom:2px solid var(--roig);transform:rotate(45deg);margin:0 0 3px 10px}
+  /* Equip */
+  .equip{background:#0b090a radial-gradient(60% 70% at 60% 55%,#3a0d10,transparent)}
+  .tira{display:flex;height:100%;overflow-x:auto;left:0;top:0;width:100%}
+  .titol,.fitxa{position:relative;flex:none;height:100%}
+  .titol{width:min(92vw,900px);display:flex;flex-direction:column;justify-content:center;padding-left:clamp(20px,4vw,64px)}
+  .fitxa{width:clamp(320px,78vh,900px)}
+  .fitxa .xifra{position:absolute;left:50%;top:46%;font-family:var(--display);font-size:clamp(300px,84vh,1000px);line-height:.8;color:var(--roig);transform:translate(calc(-50% + var(--n,0px)),-50%);white-space:nowrap}
+  .fitxa img{position:absolute;left:50%;bottom:-3%;height:88%;width:auto;max-width:none;transform:translateX(calc(-50% + var(--j,0px)))}
+  .fitxa img[src$="/13.webp"]{-webkit-mask:linear-gradient(90deg,transparent,#000 16%);mask:linear-gradient(90deg,transparent,#000 16%)}
+  .mov .equip{height:480vh}
+  .mov .tir{height:520vh}
+  .mov .tir .pla,.mov .equip .pla{position:sticky;top:0}
+  .mov .tira{overflow:visible;width:max-content;will-change:transform}
+  .mov .tir .fixa{display:none}
+  .tir canvas{display:none}.mov .tir canvas{display:block}
+  /* Barri */
+  .barri{background:var(--paper);color:#050505}
+  .barri .pla{height:auto;padding:clamp(90px,12vh,140px) clamp(20px,4vw,64px)}
+  .barri .pla>*{position:relative}
+  .barri h2{font-size:clamp(84px,min(21vw,40vh),400px)}
+  .album{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px;align-items:start}
+  .album img{display:block;width:100%;height:auto}
+  .album figcaption{display:flex;flex-wrap:wrap;gap:2px 12px;justify-content:space-between;font-size:12px;padding-top:8px;font-weight:700}
+  .album figcaption a{font-weight:500;color:#5a5552}
+  .mov .barri{height:430vh}
+  .mov .barri .pla{position:sticky;top:0;height:100vh;height:100svh;padding-block:0}
+  .mov .barri .pla>*{position:absolute}
+  .mov .barri .rotul{inset:0 clamp(20px,4vw,64px);display:flex;flex-direction:column;justify-content:center}
+  .mov .album{display:block;inset:0}
+  .mov .album figure{position:absolute;left:var(--x);top:var(--y);width:var(--w);will-change:transform}
+  .mov .album figcaption{background:var(--paper);padding:8px 0 0 0}
+  .album figure:nth-child(1){--x:4%;--y:70vh;--w:46vw;--v:1}
+  .album figure:nth-child(2){--x:66%;--y:100vh;--w:25vw;--v:1.16}
+  .album figure:nth-child(3){--x:14%;--y:168vh;--w:42vw;--v:1.02}
+  .album figure:nth-child(4){--x:56%;--y:222vh;--w:39vw;--v:1.12}
+  .album figure:nth-child(5){--x:8%;--y:262vh;--w:40vw;--v:1}
+  /* Del Clot al món */
+  .mon{background:var(--roig);color:#fff}
+  .mon .pla{height:auto;padding:clamp(90px,12vh,140px) clamp(20px,4vw,64px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,90px)}
+  .mon .pla>*{position:relative}
+  .hero .mon h2 em{color:#050505}
+  .mon h2{font-size:clamp(64px,min(10.5vw,22vh),210px)}
+  .mon .eyebrow,.hero .mon p.lead{color:#fff}.barri .eyebrow{color:#050505}
+  .ciutats{list-style:none;margin:0;padding:0}
+  .ciutats li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 24px;min-height:26vh;border-top:2px solid rgba(255,255,255,.55);padding:14px 0}
+  .ciutats .ciutat{font-family:var(--display);font-size:clamp(46px,min(6.6vw,13vh),130px);line-height:.88;text-transform:uppercase}
+  .ciutats .km{display:block;font-weight:800;font-size:14px;letter-spacing:.06em;margin-top:8px;font-variant-numeric:tabular-nums}
+  .ciutats .logos{display:flex;gap:10px}
+  .ciutats .logos span{background:#fff;width:clamp(120px,11.5vw,190px);aspect-ratio:3/2;display:grid;place-items:center;padding:14px}
+  .ciutats .logos img{max-width:100%;max-height:100%;object-fit:contain;min-height:0}
+  .mov .mon{height:480vh}
+  .mov .mon .pla{position:sticky;top:0;height:100vh;height:100svh;padding-block:0;align-items:center;grid-template-rows:100%}
+  .mov .mon .rotul{padding-bottom:60px}
+  .mov .ciutats{align-self:start;padding-top:37vh;will-change:transform}
+  .mov .ciutats li>*{transition:opacity .35s,transform .5s cubic-bezier(.2,.7,.2,1);opacity:.4}
+  .mov .ciutats li .logos{opacity:0;transform:translateX(30px)}
+  .mov .ciutats li.ara>*{opacity:1;transform:none}
+  .peu.clar>div,.peu.roig>div{left:0;right:0;bottom:0;padding:14px clamp(20px,4vw,64px) 18px;background:var(--paper)}.peu.roig>div{background:var(--roig)}
+  .peu.clar>div{color:#050505}.peu.roig b i,.peu.roig .baixa::after{color:#050505;border-color:#050505}.peu.roig .regla::after{background:#050505}
+  @media (max-aspect-ratio:1/1){
+    .tir-text{top:112px;bottom:78px;max-width:none;right:20px;display:flex;flex-direction:column}
+    .tir-text .eyebrow{letter-spacing:.1em;font-size:11px;margin-bottom:0}.tir-text .eyebrow::before{margin-bottom:12px}
+    .hero .tir-text .lead{margin:0 0 auto;font-size:15px;max-width:34ch}
+    .hero h1,.hero h2{font-size:clamp(60px,min(20vw,11.4vh),150px);margin:10px 0 12px}
+    .hero .tir-text .btns{margin-top:16px;gap:10px;flex-wrap:nowrap}
+    .tir-text .btn{padding:15px 8px;font-size:12px;letter-spacing:.03em;flex:1;text-align:center;justify-content:center}
+    .vel{background:linear-gradient(180deg,rgba(8,6,7,.86),rgba(8,6,7,.55) 34%,transparent 52%),linear-gradient(0deg,rgba(8,6,7,.96) 12%,rgba(8,6,7,.8) 24%,transparent 40%)}
+    .tir .fixa{inset:38% 0 0;height:62%;object-position:66% 50%;-webkit-mask:linear-gradient(transparent,#000 14%);mask:linear-gradient(transparent,#000 14%)}
+    .titol{width:80vw}.mov .titol{width:96vw}
+    .fitxa{width:min(104vw,60vh)}.fitxa .xifra{font-size:min(112vw,70vh)}.fitxa img{height:auto;max-height:80%;bottom:6%}
+    .peu .regla{display:none}.peu>div{justify-content:space-between;font-size:11px;letter-spacing:.06em;white-space:nowrap}
+    .barri h2{font-size:27vw}
+    .album figure:nth-child(1){--x:5%;--y:66vh;--w:82vw}
+    .album figure:nth-child(2){--x:42%;--y:112vh;--w:53vw;--v:1.06}
+    .album figure:nth-child(3){--x:5%;--y:168vh;--w:78vw}
+    .album figure:nth-child(4){--x:17%;--y:216vh;--w:78vw;--v:1.04}
+    .album figure:nth-child(5){--x:5%;--y:262vh;--w:80vw}
+    .mon .pla,.mov .mon .pla{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;align-content:start}
+    .mov .mon .rotul{padding:28px 0 18px;background:var(--roig);z-index:2}
+    .mon h2{font-size:19vw}.mon .lead{display:none}
+    .mov .ciutats{padding-top:9vh}
+    .ciutats li{grid-template-columns:minmax(0,1fr);min-height:36vh;align-content:center}
+    .ciutats .ciutat{font-size:min(19vw,12vh)}.ciutats .logos span{width:36vw}
+  }
+  @media (max-height:520px) and (min-aspect-ratio:1/1){
+    .pla{min-height:0}.casa header img{height:44px;width:auto}
+    .tir-text{bottom:58px}.tir-text .eyebrow,.tir-text .lead,.mon .lead{display:none}
+    .hero h1{font-size:19vh;margin:0 0 10px}.hero .tir-text .btns{margin-top:0;flex-wrap:nowrap}.tir-text .btn{padding:11px 14px;font-size:12px;white-space:nowrap}
+    .hero .mon h2{font-size:min(8vw,20vh)}.peu>div{bottom:14px}
   }
   .btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:36px;position:relative}
   .btn{display:inline-block;padding:16px 28px;font-weight:800;font-size:14px;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;border:2px solid var(--roig)}
@@ -426,7 +537,7 @@ CSS = """
   .btn.ghost{color:var(--negre);border-color:var(--negre)}
   section{padding:88px 0}
   section.paper{background:var(--paper)}
-  section.hero{padding:0}
+  section.hero,.hero section{padding:0}
   section.vincles{padding-top:0;display:flow-root}
   .head{margin-bottom:48px}
   .head h2{font-size:clamp(44px,6vw,76px);margin-top:10px}
@@ -463,7 +574,7 @@ CSS = """
   footer{background:var(--blanc);color:var(--gris);font-size:12px;padding:28px 0;border-top:1px solid #e3e3df}
   footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   .logos-h{margin-top:56px}
-  /* Cercador de marques: cada marca és una fitxa de dominó */
+  /* Cercador de marques: cada marca és una rajola */
   .ocult{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   .filtres{display:none}
   .js .filtres{display:grid;gap:20px;margin-bottom:28px}
@@ -512,7 +623,7 @@ CSS = """
   @media (min-width:960px){.xip{padding:13px 10px}.fitxes{grid-template-columns:repeat(6,minmax(0,1fr))}}
   @media (prefers-reduced-motion:no-preference){
     @media (hover:hover){.fitxes li:hover .rajola{transform:rotateX(-15deg)}.fitxes a:active .rajola{transform:rotateX(-15deg) scale(.97)}}
-    /* Les fitxes que el dominó ha tombat es tornen a aixecar quan entren a la pantalla */
+    /* Les fitxes s'aixequen quan entren a la pantalla */
     @supports (animation-timeline:view()){
       .rajola{animation:aixeca linear both;animation-timeline:view();animation-range:entry 0% cover 24%}
       .fitxes li:nth-child(3n+2) .rajola{animation-range:entry 12% cover 27%}
@@ -539,12 +650,11 @@ CSS = """
     .perks{grid-template-columns:1fr}
     .perk{border-right:0;border-bottom:2px solid var(--negre)}
     .perk:last-child{border-bottom:0}
-    .obertura{padding:48px 0 64px}
   }
 """
 
 
-# Abans de pintar res: .js mostra els filtres i .mov activa el dominó amb el scroll.
+# Abans de pintar res: .js mostra els filtres i .mov activa les escenes amb el scroll.
 JS_INICI = """(function(d,c){d.className="js"+(matchMedia("(prefers-reduced-motion:reduce)").matches||c&&c.saveData||!window.createImageBitmap?"":" mov")})(document.documentElement,navigator.connection)"""
 
 def page_url(lang):
@@ -707,25 +817,73 @@ def cercador(lang):
 """
 
 
-def cascada(lang):
-    """Escena del dominó: el scroll la fa avançar. Sense JS o amb moviment reduït, una imatge fixa."""
-    t, e = T[lang], html.escape
-    return f"""<div class="cascada">
-    <div class="escena">
-      <img class="quieta" src="/assets/hero/quieta.webp" alt="{e(CERCA[lang]["alt"])}" width="1280" height="800" loading="lazy">
-      <canvas aria-hidden="true"></canvas>
-      <div class="cau" aria-hidden="true">
-        <p class="cau-n"><b>00</b>/{len(PARTNERS)}</p>
-        <p class="cau-s"></p>
-        <p class="cau-nom"></p>
+def portada(lang):
+    """Les escenes de la portada. home.js les mou amb el scroll."""
+    t, x, e = T[lang], ESCENES[lang], html.escape
+    fi = "。" if lang == "zh" else "."
+    lead = t["lead"].split(fi)[0] + fi
+    jugadors = "\n".join(
+        f'''        <figure class="fitxa"><span class="xifra" aria-hidden="true">{n}</span><img src="/assets/hero/jug/{n}.webp" alt="{e(x["num"].format(n))}" width="{w}" height="{h}" loading="lazy"></figure>'''
+        for n, w, h in JUGADORS)
+    fotos = "\n".join(
+        f'''        <figure><img src="/assets/hero/barri/{f}.webp" alt="{e(lloc)}" width="{w}" height="{h}" loading="lazy"><figcaption>{e(lloc)}<a href="{u}" rel="noopener">{e(aut)}, CC {lic}</a></figcaption></figure>'''
+        for f, w, h, lloc, aut, lic, u in BARRI)
+    logo = {m[0]: m[1] for m in PARTNERS}, {m[0]: m[1] for m in MARQUES}
+    def img(m):
+        d, f = ("partners", logo[0][m]) if m in logo[0] else ("marques", logo[1][m])
+        return f'<span><img src="/assets/{d}/{f}" alt="{e(m)}" loading="lazy"></span>'
+    sep = "," if lang in ("en", "zh") else "."
+    ciutats = "\n".join(
+        f'''        <li><div><span class="ciutat">{e(c[lang])}</span><span class="km">{f"{k:,}".replace(",", sep)} km</span></div><div class="logos">{"".join(img(m) for m in ms)}</div></li>'''
+        for c, k, ms in MON)
+    noms = e("|".join(x["noms"]))
+    return f"""<section class="hero" data-noms="{noms}">
+  <section class="tir" data-escena>
+    <div class="pla">
+      <img class="fons" src="/assets/hero/fons.webp" alt="" fetchpriority="high">
+      <img class="jug" src="/assets/hero/jug/tir.webp" alt="" hidden>
+      <img class="fixa" src="/assets/hero/quieta.webp" alt="{e(x["alt"])}" width="1600" height="900">
+      <div class="vel"></div>
+      <div class="tir-text">
+        <p class="eyebrow">{e(t["eyebrow"])}</p>
+        <h1>{t["h1"]}</h1>
+        <p class="lead">{e(lead)}</p>
+        <div class="btns">
+          <a class="btn primary" href="#marques">{e(t["btn1"])}</a>
+          <a class="btn ghost" href="#contacte">{e(t["btn2"])}</a>
+        </div>
       </div>
-      <div class="final">
-        <p><b>33</b> {e(t["partners_h"])}</p>
-        <p><b>54</b> {e(t["collab_h"])}</p>
-        <a class="btn primary" href="#marques">{e(t["btn1"])}</a>
+      <canvas class="bola" aria-hidden="true"></canvas>
+      <canvas class="guspires" aria-hidden="true"></canvas>
+      <img class="jug pilota" src="/assets/hero/jug/pilota.webp" alt="" hidden>
+    </div>
+  </section>
+  <section class="equip" data-escena>
+    <div class="pla">
+      <div class="tira">
+        <div class="titol"><p class="eyebrow">{e(x["noms"][1])}</p><h2>{x["equip"]}</h2></div>
+{jugadors}
       </div>
     </div>
-  </div>
+  </section>
+  <section class="barri" data-escena="clar">
+    <div class="pla">
+      <div class="rotul"><p class="eyebrow">{e(x["noms"][2])}</p><h2>{x["barri"]}</h2></div>
+      <div class="album">
+{fotos}
+      </div>
+    </div>
+  </section>
+  <section class="mon" data-escena="roig">
+    <div class="pla">
+      <div class="rotul"><p class="eyebrow">{e(x["noms"][3])}</p><h2>{x["mon"]}</h2><p class="lead">{e(x["mon_p"])}</p></div>
+      <ul class="ciutats">
+{ciutats}
+      </ul>
+    </div>
+  </section>
+  <div class="peu" aria-hidden="true"><div><b><i>01</i> / 04</b><span class="nom">{e(x["noms"][0])}</span><span class="regla"></span><span class="baixa">{e(x["baixa"])}</span></div></div>
+</section>
 """
 
 
@@ -778,7 +936,7 @@ def render(lang):
 <script>{JS_INICI}</script>
 <script src="/assets/home.js" defer></script>
 </head>
-<body>
+<body class="casa">
 
 <header>
   <div class="wrap top">
@@ -790,26 +948,7 @@ def render(lang):
 </header>
 
 <main>
-<section class="hero">
-  <div class="obertura"><div class="wrap hero-grid">
-    <div class="hero-copy">
-      <p class="eyebrow">{e(t["eyebrow"])}</p>
-      <h1>{t["h1"]}</h1>
-      <p class="lead">{e(t["lead"])}</p>
-      <div class="btns">
-        <a class="btn primary" href="#marques">{e(t["btn1"])}</a>
-        <a class="btn ghost" href="#contacte">{e(t["btn2"])}</a>
-      </div>
-    </div>
-    <figure class="hero-media" aria-hidden="true">
-      <video width="1280" height="704" autoplay muted loop playsinline preload="auto" poster="/assets/video/pelota-wilson-barna-poster.webp">
-        <source src="/assets/video/pelota-wilson-barna.webm" type="video/webm">
-        <source src="/assets/video/pelota-wilson-barna.mp4" type="video/mp4">
-      </video>
-    </figure>
-  </div></div>
-  {cascada(lang)}</section>
-
+{portada(lang)}
 {cercador(lang)}
 <section class="paper vincles">
   <div class="wrap">
