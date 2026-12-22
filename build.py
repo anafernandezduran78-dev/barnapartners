@@ -11,12 +11,15 @@ i el seu sector a FITXES perquè surti al filtre.
 Ús: python3 build.py   (regenera index.html, es/, en/, zh/, robots.txt,
 sitemap.xml i llms.txt)
 """
+import datetime
 import json
+import urllib.parse
 import pathlib
 import html
 import unicodedata
 
 BASE = "https://barnapartners.eu"
+AVUI = datetime.date.today().isoformat()
 ROOT = pathlib.Path(__file__).parent
 LANGS = ["ca", "es", "en", "zh"]
 PATHS = {"ca": "/", "es": "/es/", "en": "/en/", "zh": "/zh/"}
@@ -385,16 +388,19 @@ MON = [
 ]
 # Fotos del barri: fitxer, mida, lloc, autoria, llicència i pàgina d'origen (el crèdit és obligatori).
 BARRI = [
-    ("arcada", 1024, 768, "Parc del Clot", "Oh-Barcelona.com", "BY 2.0", "https://www.flickr.com/photos/oh-barcelona/7368194754/"),
-    ("xemeneia", 900, 1345, "Parc del Clot", "Toni Serra", "BY-SA 4.0", "https://api.panoramax.xyz/api/collections/6e702976-580b-419c-8fb3-cf7bd364e6f8/items/e0a536ba-ede9-46eb-a685-33e1dd92a467"),
-    ("farinera", 1024, 683, "La Farinera del Clot", "Forgemind ArchiMedia", "BY 2.0", "https://www.flickr.com/photos/eager/11404403643/"),
-    ("rellotge", 1024, 768, "Parc del Clot", "Oh-Barcelona.com", "BY 2.0", "https://www.flickr.com/photos/oh-barcelona/7368186044/"),
-    ("budesca", 1280, 960, "J. Budesca, el Clot", "Toni Serra", "BY-SA 4.0", "https://api.panoramax.xyz/api/collections/6e702976-580b-419c-8fb3-cf7bd364e6f8/items/36861ba9-27c0-4e80-80de-4def8d75b179"),
+    ("arcada", 1800, 1350, "Parc del Clot", "Oh-Barcelona.com", "BY 2.0", "https://www.flickr.com/photos/oh-barcelona/7368194754/"),
+    ("xemeneia", 1472, 2200, "Parc del Clot", "Toni Serra", "BY-SA 4.0", "https://api.panoramax.xyz/api/collections/6e702976-580b-419c-8fb3-cf7bd364e6f8/items/e0a536ba-ede9-46eb-a685-33e1dd92a467"),
+    ("farinera", 1800, 1201, "La Farinera del Clot", "Forgemind ArchiMedia", "BY 2.0", "https://www.flickr.com/photos/eager/11404403643/"),
+    ("rellotge", 1800, 1350, "Parc del Clot", "Oh-Barcelona.com", "BY 2.0", "https://www.flickr.com/photos/oh-barcelona/7368186044/"),
+    ("budesca", 2200, 1650, "J. Budesca, el Clot", "Toni Serra", "BY-SA 4.0", "https://api.panoramax.xyz/api/collections/6e702976-580b-419c-8fb3-cf7bd364e6f8/items/36861ba9-27c0-4e80-80de-4def8d75b179"),
 ]
-JUGADORS = [("44", 888, 2188), ("13", 1468, 2191), ("2", 712, 2055), ("14", 900, 1293), ("9", 821, 1344)]
+JUGADORS = [("44", 977, 2407), ("13", 1615, 2410), ("2", 819, 2363), ("14", 1530, 2198), ("9", 1396, 2285)]
 
 
 CSS = """
+  @font-face{font-family:"Bebas Neue";src:url(/assets/fonts/bebas.woff2) format("woff2");font-display:swap}
+  @font-face{font-family:"Montserrat";src:url(/assets/fonts/montserrat.woff2) format("woff2");font-weight:400 800;font-display:swap}
+  @view-transition{navigation:auto}
   :root{--roig:#E31E24;--negre:#0A0A0C;--blanc:#FFFFFF;--gris:#6B6F76;--paper:#F4F4F2;
     --display:"Bebas Neue","Noto Sans SC","Arial Narrow",sans-serif;
     --text:"Montserrat","Noto Sans SC",system-ui,sans-serif}
@@ -524,6 +530,16 @@ CSS = """
     .mov .ciutats{padding-top:9vh}
     .ciutats li{grid-template-columns:minmax(0,1fr);min-height:36vh;align-content:center}
     .ciutats .ciutat{font-size:min(19vw,12vh)}.ciutats .logos span{width:36vw}
+  }
+  /* Tauleta vertical */
+  @media (min-width:700px) and (max-aspect-ratio:1/1){
+    .tir-text{top:132px;bottom:104px;left:40px;right:40px}.hero h1{font-size:min(20vw,9.2vh)}
+    .casa header .wrap{padding-inline:40px}
+    .tir-text .eyebrow{font-size:14px}.hero .tir-text .lead{font-size:20px}
+    .tir-text .btn{font-size:15px;padding:20px 12px;max-width:320px}
+    .peu>div{font-size:13px}.album figcaption{font-size:14px}.ciutats .km{font-size:17px}
+    .barri h2{font-size:24vw}
+    .ciutats .logos span{width:26vw}
   }
   @media (max-height:520px) and (min-aspect-ratio:1/1){
     .pla{min-height:0}.casa header img{height:44px;width:auto}
@@ -657,6 +673,43 @@ CSS = """
 # Abans de pintar res: .js mostra els filtres i .mov activa les escenes amb el scroll.
 JS_INICI = """(function(d,c){d.className="js"+(matchMedia("(prefers-reduced-motion:reduce)").matches||c&&c.saveData||!window.createImageBitmap?"":" mov")})(document.documentElement,navigator.connection)"""
 
+# Les lletres xineses pesen molt: només les demana la pàgina en xinès, sense aturar-la.
+LLETRA_ZH = """<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+"""
+
+# Les pàgines internes s'obren a l'instant: el navegador les prepara quan s'hi acosta el punter o el dit.
+REGLES = json.dumps({"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/assets/*"}}]}, "eagerness": "moderate"}]})
+
+
+def marques_sector(lang):
+    """[(sector, [marques])] amb les dades de FITXES."""
+    noms = list(dict.fromkeys(m[0] for m in PARTNERS + MARQUES))
+    return [(v[lang], [n for n in noms if k in FITXES.get(n, ("", ""))[0].split()]) for k, v in SECTORS.items()]
+
+
+FAQ_MES = {
+    "ca": [("On és el CB Grup Barna?", "El CB Grup Barna és un club de bàsquet del Clot i Sant Martí, a Barcelona, fundat el 1965."),
+           ("De quins sectors són les marques que acompanyen el club?", "Hi ha marques d'aquests sectors: {s}. Al cercador d'aquesta pàgina es poden filtrar per sector."),
+           ("Com trobo una marca concreta?", "Escriu al cercador el nom, el sector o el servei que busques, per exemple «dentista» o «òptica», i la llista es filtra a l'instant.")],
+    "es": [("¿Dónde está el CB Grup Barna?", "El CB Grup Barna es un club de baloncesto del Clot y Sant Martí, en Barcelona, fundado en 1965."),
+           ("¿De qué sectores son las marcas que acompañan al club?", "Hay marcas de estos sectores: {s}. En el buscador de esta página se pueden filtrar por sector."),
+           ("¿Cómo encuentro una marca concreta?", "Escribe en el buscador el nombre, el sector o el servicio que buscas, por ejemplo «dentista» u «óptica», y la lista se filtra al instante.")],
+    "en": [("Where is CB Grup Barna?", "CB Grup Barna is a basketball club from El Clot and Sant Martí, in Barcelona, founded in 1965."),
+           ("Which sectors do the club's brands come from?", "The brands come from these sectors: {s}. You can filter them by sector in the search on this page."),
+           ("How do I find a particular brand?", "Type the name, sector or service you need in the search box, for example “dentist” or “optician”, and the list filters instantly.")],
+    "zh": [("CB Grup Barna 在哪里？", "CB Grup Barna 是巴塞罗那 El Clot 和 Sant Martí 的篮球俱乐部，成立于 1965 年。"),
+           ("支持俱乐部的品牌来自哪些行业？", "品牌涵盖{s}。可在本页的搜索工具中按行业筛选。"),
+           ("如何找到某个品牌？", "在搜索框中输入名称、行业或服务，列表会立即筛选。")],
+}
+
+
+def preguntes(lang):
+    s = [v[lang] if lang == "zh" else v[lang].lower() for v in SECTORS.values()]
+    s = "、".join(s) if lang == "zh" else ", ".join(s)
+    return T[lang]["faq"] + [(q, a.replace("{s}", s)) for q, a in FAQ_MES[lang]]
+
+
 def page_url(lang):
     return BASE + PATHS[lang]
 
@@ -669,7 +722,7 @@ def jsonld(lang):
             "name": q,
             "acceptedAnswer": {"@type": "Answer", "text": a},
         }
-        for q, a in t["faq"]
+        for q, a in preguntes(lang)
     ]
     graph = [
         {
@@ -695,12 +748,29 @@ def jsonld(lang):
             "description": t["description"],
             "inLanguage": HTML_LANG[lang],
             "isPartOf": {"@type": "WebSite", "@id": BASE + "/#website", "url": BASE + "/", "name": "CB Grup Barna · Partners"},
+            "dateModified": AVUI,
+            "primaryImageOfPage": {"@type": "ImageObject", "url": BASE + "/assets/og-portada.jpg", "width": 1200, "height": 630},
+            "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".tir-text", ".faq"]},
             "about": {"@id": BASE + "/#club"},
         },
         {
             "@type": "FAQPage",
             "@id": page_url(lang) + "#faq",
             "mainEntity": faq_entities,
+        },
+        {
+            "@type": "ItemList",
+            "@id": page_url(lang) + "#marques-llista",
+            "name": t["title"],
+            "itemListElement": [
+                {"@type": "ListItem", "position": i, "item": dict(
+                    {"@type": "Organization", "name": n, "logo": BASE + "/assets/" + urllib.parse.quote(f"{d}/{f}")},
+                    **({"url": BASE + u} if u and u.startswith("/") else {}),
+                    **({"knowsAbout": [SECTORS[k][lang] for k in FITXES[n][0].split()]} if FITXES.get(n, ("",))[0] else {}))}
+                for i, (n, d, f, u) in enumerate(
+                    {m[0]: (m[0], d, m[1], m[3] if len(m) > 3 else None)
+                     for d, l in (("marques", MARQUES), ("partners", PARTNERS)) for m in l}.values(), 1)
+            ],
         },
     ]
     return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=2)
@@ -842,7 +912,7 @@ def portada(lang):
     <div class="pla">
       <img class="fons" src="/assets/hero/fons.webp" alt="" fetchpriority="high">
       <img class="jug" src="/assets/hero/jug/tir.webp" alt="" hidden>
-      <img class="fixa" src="/assets/hero/quieta.webp" alt="{e(x["alt"])}" width="1600" height="900">
+      <img class="fixa" src="/assets/hero/quieta.webp" alt="{e(x["alt"])}" width="2560" height="1440">
       <div class="vel"></div>
       <div class="tir-text">
         <p class="eyebrow">{e(t["eyebrow"])}</p>
@@ -899,7 +969,7 @@ def render(lang):
     lang_nav = "\n".join(nav_item(c) for c in LANGS)
     faq_html = "\n".join(
         f'        <details{" open" if i == 0 else ""}><summary>{e(q)}</summary><p>{e(a)}</p></details>'
-        for i, (q, a) in enumerate(t["faq"])
+        for i, (q, a) in enumerate(preguntes(lang))
     )
     landings_menu = "\n".join(
         f'      <a class="btn ghost" href="{e(m[3])}">{e(m[0])}</a>' for m in PARTNERS + MARQUES if len(m) > 3 and m[3])
@@ -920,27 +990,29 @@ def render(lang):
 <meta property="og:title" content="{e(t["title"])}">
 <meta property="og:description" content="{e(t["description"])}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{BASE}/assets/og-partners.jpg">
+<meta property="og:image" content="{BASE}/assets/og-portada.jpg">
+<meta property="og:image:alt" content="{e(ESCENES[lang]["alt"])}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="{OG_LOCALE[lang]}">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/escut-club.png" type="image/png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;600;800&family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
-<script type="application/ld+json">
+<meta name="theme-color" content="#0b090a">
+<link rel="preload" href="/assets/fonts/bebas.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
+{LLETRA_ZH if lang == "zh" else ""}<script type="application/ld+json">
 {jsonld(lang)}
 </script>
 <style>{CSS}</style>
 <script>{JS_INICI}</script>
 <script src="/assets/home.js" defer></script>
+<script type="speculationrules">{REGLES}</script>
 </head>
 <body class="casa">
 
 <header>
   <div class="wrap top">
-    <a href="{PATHS[lang]}" aria-label="CB Grup Barna"><img class="logo" src="/assets/escut-club.png" alt="Escut del CB Grup Barna" width="88" height="117"></a>
+    <a href="{PATHS[lang]}" aria-label="CB Grup Barna"><img class="logo" src="/assets/escut-club.webp" alt="Escut del CB Grup Barna" width="88" height="117"></a>
     <nav class="lang" aria-label="{e(t["lang_label"])}">
 {lang_nav}
     </nav>
@@ -1068,7 +1140,7 @@ def main():
             f'<xhtml:link rel="alternate" hreflang="{HTML_LANG[x]}" href="{page_url(x)}"/>' for x in LANGS
         )
         alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{page_url("ca")}"/>'
-        sitemap.append(f"  <url><loc>{page_url(c)}</loc><changefreq>monthly</changefreq>{alts}</url>")
+        sitemap.append(f"  <url><loc>{page_url(c)}</loc><lastmod>{AVUI}</lastmod><changefreq>monthly</changefreq>{alts}</url>")
     sitemap.append("  <url><loc>https://barnapartners.eu/your-beauty-corner/</loc><changefreq>monthly</changefreq></url>")
     sitemap.append("  <url><loc>https://barnapartners.eu/bac-de-roda/</loc><changefreq>monthly</changefreq></url>")
     sitemap.append("  <url><loc>https://barnapartners.eu/onlywell/</loc></url>")
@@ -1123,6 +1195,8 @@ Sitemap: https://barnapartners.eu/sitemap.xml
 - Web principal del club: https://cbgrupbarna.com/
 - Instagram: https://www.instagram.com/cbgrupbarna/
 """
+    llms += "\n## Marques per sector\n" + "".join(f"- {s}: {', '.join(m)}\n" for s, m in marques_sector("ca") if m)
+    llms += "\n## Preguntes freqüents\n" + "".join(f"\n### {q}\n{a}\n" for q, a in preguntes("ca"))
     write(ROOT / "llms.txt", llms)
     print("OK:", ", ".join(urls))
 

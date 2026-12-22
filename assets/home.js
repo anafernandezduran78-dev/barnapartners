@@ -161,15 +161,16 @@
     const suau = (v, a, b) => { v = entre((v - a) / (b - a), 0, 1); return v * v * (3 - 2 * v); };
     const mescla = (a, b, t) => a + (b - a) * t;
     let W, H, dpr, dret, joc = "", ara = 0, temps = 0, peticio = 0, visible = true, actual = -1, darrer = "";
-    let rx = 0, ry = 0, vx = 0, vy = 0;                 // punter: paral·laxi suau
+    let abans = 0, rx = 0, ry = 0, vx = 0, vy = 0;                 // punter: paral·laxi suau
     let torn = 0, blobs = [], mapes = new Map(), oberts = new Set();
+    let nitid = null, buscant = -1, repos = 0, lent = false;          // el fotograma a 2560 que es posa quan el scroll s'atura
 
     jug.hidden = pilota.hidden = false;
 
     function mida() {
       W = pla.clientWidth; H = pla.clientHeight; dret = W < H;
       dpr = Math.min(devicePixelRatio || 1, 2);
-      for (const c of [bola, llum]) { const k = c === llum ? 1 : dpr; c.width = Math.round(W * k); c.height = Math.round(H * k); }
+      for (const c of [bola, llum]) { const k = c === llum ? (matchMedia("(pointer: coarse)").matches ? 1 : Math.min(dpr, 1.5)) : dpr; c.width = Math.round(W * k); c.height = Math.round(H * k); }
       cb.imageSmoothingQuality = "high";
       const nou = dret && W < 700 ? "m" : "d";
       if (nou !== joc) { joc = nou; carrega(); }
@@ -186,19 +187,26 @@
       return { s, x: W / 2 - mescla(mescla(.60, .62, i), .47, t) * w, y: H * mescla(mescla(.69, .62, i), .70, t) - FH * s * .5 };
     }
 
-    /* Fotogrames: primer un de cada vuit, després la resta. */
+    /* Fotogrames: primer un de cada vuit, perquè la pàgina obri de seguida; la resta, quan algú comença a baixar.
+       Al mòbil n'hi ha prou amb la meitat a partir del llançament. */
+    const baixa = new Promise(r => scrollY > 4 ? r() : ["scroll", "wheel", "touchmove", "keydown"].forEach(t => addEventListener(t, r, { once: true, passive: true })));
     async function carrega() {
       const meu = ++torn;
-      mapes.forEach(m => m.close()); blobs = []; mapes = new Map(); oberts = new Set();
+      mapes.forEach(m => m.close()); nitid?.m.close(); nitid = null; buscant = -1; blobs = []; mapes = new Map(); oberts = new Set();
       const cua = new Set([0]);
+      if (document.readyState !== "complete") await new Promise(r => addEventListener("load", r, { once: true }));
+      if (meu !== torn) return;
       for (const k of [16, 8, 4, 2, 1]) for (let i = 0; i < N; i += k) cua.add(i);
-      const inici = performance.now();
+      let inici = performance.now(), espera = false;
+      baixa.then(() => { if (!espera) { espera = true; inici = performance.now(); pes = 0; } });
       let pes = 0;
       const fil = async () => {
         for (const i of cua) {
           if (meu !== torn) return;
           cua.delete(i);
-          if (i % 2 && pes > 3e5 && pes / (performance.now() - inici) < 250) continue;   // menys de 2 Mb/s: la meitat
+          if (pes > 3e5) lent = navigator.connection?.saveData || pes / (performance.now() - inici) < 250;
+          if (i % 2 && (lent || joc === "m" && i > 16)) continue;
+          if (i % 8) await baixa;   // menys de 2 Mb/s: la meitat
           try {
             const r = await fetch(`/assets/hero/${joc}/${String(i).padStart(3, "0")}.webp`), b = r.ok && await r.blob();
             if (meu !== torn) return;
@@ -231,6 +239,19 @@
       return k < 0 ? null : [k, mapes.get(k)];
     }
 
+    /* Aturat: el mateix fotograma a 2560 px, si la pantalla l'aprofita. */
+    function afina(i, V, dt) {
+      repos = Math.abs(i - ara) < .5 && Math.abs(ara - abans) < .02 ? repos + dt : 0;
+      abans = ara;
+      if (lent || repos < 140 || nitid?.i === i || buscant === i || FW * V.s * dpr < (joc === "m" ? 1350 : 2050)) return;
+      const meu = torn;
+      buscant = i;
+      fetch(`/assets/hero/hd/${String(i).padStart(3, "0")}.webp`).then(r => r.ok ? r.blob() : Promise.reject()).then(createImageBitmap).then(m => {
+        if (meu !== torn || buscant !== i) return m.close();
+        nitid?.m.close(); nitid = { i, m }; buscant = -1; demana();
+      }, () => { /* es queda el fotograma normal */ });
+    }
+
     /* Guspires que deixa la pilota i pols a l'aire. */
     const punt = (r, g, b) => {
       const c = document.createElement("canvas"); c.width = c.height = 32;
@@ -243,6 +264,7 @@
     const pols = Array.from({ length: innerWidth < 700 ? 22 : 46 }, () => ({ x: Math.random(), y: Math.random(), z: .3 + Math.random() ** 3 * 1.6, f: Math.random() * 6 }));
     let antic = null;
     function guspires(dt, V, f) {
+      cl.setTransform(llum.width / W, 0, 0, llum.height / H, 0, 0);
       cl.clearRect(0, 0, W, H);
       cl.globalCompositeOperation = "lighter";
       const i = entre(f, 0, N - 1), a = CAMI[Math.floor(i)], b = CAMI[Math.min(N - 1, Math.floor(i) + 1)], q = i % 1;
@@ -274,8 +296,11 @@
       cl.globalAlpha = 1; cl.globalCompositeOperation = "source-over";
     }
 
-    function pinta(V, f) {
-      const g = fotograma(entre(Math.round(f), 0, N - 1));
+    function pinta(V, f, dt) {
+      const i = entre(Math.round(f), 0, N - 1);
+      let g = fotograma(i);
+      afina(i, V, dt);
+      if (nitid?.i === i) g = [i + "hd", nitid.m];
       if (!g) return;
       const clau = [g[0], V.x.toFixed(1), V.y.toFixed(1), V.s.toFixed(4)].join();
       if (clau === darrer) return;
@@ -314,7 +339,7 @@
         const o = 1 - suau(ara, 3, 15);
         text.style.opacity = o; text.style.transform = `translateY(${(-suau(ara, 1, 18) * 90).toFixed(1)}px)`;
         text.style.visibility = o ? "" : "hidden";
-        pinta(V, ara); guspires(dt, V, ara);
+        pinta(V, ara, dt); guspires(dt, V, ara);
       }
       const e = equip.getBoundingClientRect();
       if (e.top < H && e.bottom > 0) {
