@@ -250,7 +250,7 @@
       const mx = antic ? bx - antic[0] : 0, my = antic ? by - antic[1] : 0, corre = Math.hypot(mx, my);
       antic = [bx, by];
       const viu = 1 - suau(f, 50, 62), quiet_ = f < 1;
-      let neixen = viu * (quiet_ ? dt * .035 : dt * .02 + Math.min(12, corre * .5));
+      let neixen = viu * (quiet_ ? 0 : dt * .02 + Math.min(12, corre * .5));
       for (const p of G) {
         if (p.v >= 1) {
           if (neixen < Math.random()) { neixen > 0 && (neixen -= .02); continue; }
