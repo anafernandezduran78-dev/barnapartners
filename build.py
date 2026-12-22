@@ -3,6 +3,10 @@
 
 Cada idioma és un fitxer HTML complet amb el contingut al HTML servit
 (sense JS), hreflang, canonical, schema JSON-LD i FAQ visible.
+assets/home.js hi afegeix el cercador de marques i el dominó del hero.
+
+Per afegir una marca: el logotip a assets/ i una línia a PARTNERS o MARQUES,
+i el seu sector a FITXES perquè surti al filtre.
 
 Ús: python3 build.py   (regenera index.html, es/, en/, zh/, robots.txt,
 sitemap.xml i llms.txt)
@@ -10,6 +14,7 @@ sitemap.xml i llms.txt)
 import json
 import pathlib
 import html
+import unicodedata
 
 BASE = "https://barnapartners.eu"
 ROOT = pathlib.Path(__file__).parent
@@ -205,8 +210,8 @@ MARQUES = [
     ("Stikets", "stikets.png", False),
     ("Clínica Podològica M.O.", "clinica-podologica-mo.jpg", False),
     ("Keepgoing", "keepgoing.png", False),
-    ("Todotrofeo", "todotrofeo.webp", False),
-    ("Onlywell", "onlywell.webp", False, "/onlywell/"),
+    ("Todotrofeo", "todotrofeo.webp", True),
+    ("Onlywell", "onlywell.webp", True, "/onlywell/"),
     ("Bayeco", "bayeco.jpg", False),
     ("Quely", "quely.png", False),
 ]
@@ -240,11 +245,11 @@ PARTNERS = [
     ("ESEI", "catalog/esei.png", False, None),
     ("Melosa", "melosa-hamburgueseria.png", False, None),
     ("Ovella Negra", "ovella-negra.png", False, None),
-    ("Enlaza", "catalog/enlaza.png", False, None),
-    ("Manual Colors", "manual-colors.png", False, None),
+    ("Enlaza", "catalog/enlaza.png", False, "/partners/enlaza/"),
+    ("Manual Colors", "manual-colors.png", True, None),
     ("Armand Òptics", "armand-optics.png", False, None),
     ("Clínica Bac de Roda", "clinica-dental-bac-de-roda.png", False, "/bac-de-roda/"),
-    ("Compex", "catalog/compex.png", False, None),
+    ("Compex", "catalog/compex.png", True, None),
     ("Elite Bags / Bags Up", "catalog/elite-bags.png", False, None),
     ("Nova Farmàcia Clot", "catalog/nova-farmacia-clot.png", False, None),
     ("EUNO Display", "catalog/euno-display.png", False, None),
@@ -258,12 +263,104 @@ PARTNERS = [
 ]
 
 
+# ---------- Cercador de marques ----------
+# Sectors del filtre. L'ordre d'aquí és l'ordre dels botons.
+SECTORS = {
+    "esport": {"ca": "Esport", "es": "Deporte", "en": "Sport", "zh": "体育"},
+    "salut": {"ca": "Salut i bellesa", "es": "Salud y belleza", "en": "Health and beauty", "zh": "健康与美容"},
+    "menjar": {"ca": "Restauració i alimentació", "es": "Restauración y alimentación", "en": "Food and drink", "zh": "餐饮与食品"},
+    "educacio": {"ca": "Educació", "es": "Educación", "en": "Education", "zh": "教育"},
+    "cultura": {"ca": "Cultura i oci", "es": "Cultura y ocio", "en": "Culture and leisure", "zh": "文化与休闲"},
+    "comerc": {"ca": "Comerç i entitats", "es": "Comercio y entidades", "en": "Retail and associations", "zh": "商业与社团"},
+    "tecnologia": {"ca": "Tecnologia", "es": "Tecnología", "en": "Technology", "zh": "科技"},
+    "serveis": {"ca": "Serveis i llar", "es": "Servicios y hogar", "en": "Services and home", "zh": "服务与家居"},
+}
+
+# marca → (sectors, paraules de cerca). El primer sector és el que surt a la fitxa.
+# Sense entrada, la marca surt a «Tots» i es troba pel nom, però en cap sector.
+# Pendents de confirmar: Enlaza, Kamiiso, Armony, Frutitas.
+FITXES = {
+    "Aquamiga": ("serveis", "aigua agua water filtre filtro filter casa hogar home 净水"),
+    "OSHEE": ("menjar esport", "beguda bebida drink isotonica 饮料"),
+    "Eix Clot": ("comerc", "botigues tiendas shops barri barrio associacio comerciants 商店"),
+    "Eix Comercial Sant Martí": ("comerc", "botigues tiendas shops barri barrio associacio comerciants 商店"),
+    "Encants Glòries": ("comerc", "mercat mercado market dels encants 市场"),
+    "Fundació Mullor": ("comerc", "fundacio fundacion foundation social 基金会"),
+    "Romeo Abogados": ("serveis", "advocats abogados lawyers dret derecho legal 律师"),
+    "Westfield Glòries": ("comerc", "centre comercial centro comercial shopping botigues tiendas 商场"),
+    "Loteria Clot": ("comerc", "loteria lottery administracio 彩票"),
+    "Your Beauty Corner": ("salut", "parafarmacia perfumeria drogueria cosmetica perfumery beauty 美容 香水"),
+    "GBK · Globasket": ("esport", "basquet baloncesto basketball torneig torneo tournament 篮球 比赛"),
+    "Panteres Grogues": ("esport", "club lgtbi lgtbiq diversitat diversidad 俱乐部"),
+    "Time Chamber": ("esport", "basquet baloncesto basketball academia entrenament entrenamiento training 篮球 训练"),
+    "Wilson": ("esport", "basquet baloncesto basketball pilota balon ball material 篮球"),
+    "Today School": ("educacio", "angles ingles english idiomes idiomas academia escola escuela 英语"),
+    "ESEI": ("educacio", "escola negocis escuela negocios business school universitat 商学院"),
+    "Melosa": ("menjar", "hamburgueseria hamburgueses hamburguesas burger restaurant restaurante menjar comida food 汉堡 餐厅"),
+    "Ovella Negra": ("cultura menjar", "bar cerveseria cerveceria oci ocio leisure 酒吧 啤酒"),
+    "Manual Colors": ("serveis", "impressio impresion printing gran format lones lonas retolacio 印刷"),
+    "Armand Òptics": ("salut", "optica ulleres gafas glasses optician 眼镜 验光"),
+    "Clínica Bac de Roda": ("salut", "dentista dental dentist clinica 牙医 牙科"),
+    "Compex": ("salut esport", "electroestimulacio electroestimulacion recuperacio recuperacion 电刺激 恢复"),
+    "Elite Bags / Bags Up": ("salut", "bosses bolsas maletins maletines sanitari sanitario medical bags 医疗包"),
+    "Nova Farmàcia Clot": ("salut", "farmacia pharmacy 药房"),
+    "EUNO Display": ("tecnologia", "pantalles pantallas screens cartelleria digital 屏幕"),
+    "Foto Jané": ("serveis", "fotografia foto photo estudi estudio fotograf 摄影 照相"),
+    "Instax Fujifilm": ("tecnologia", "camera camara fotografia foto photo instantania 相机 摄影"),
+    "Roamix": ("tecnologia", "esim dades datos data viatge viaje travel mobil movil 旅行 流量"),
+    "Zoho": ("tecnologia", "software crm gestio gestion 软件"),
+    "Salesforce": ("tecnologia", "software crm gestio gestion 软件"),
+    "Claude": ("tecnologia", "ia ai intelligencia artificial inteligencia anthropic 人工智能"),
+    "GBK Teamswear": ("esport", "roba ropa equipacio equipacion samarreta camiseta kit 球衣 服装"),
+    "Editorial Mediterrània": ("cultura", "llibres libros books editorial 图书"),
+    "Acuarela Discos": ("cultura", "musica music discografica label discos 音乐"),
+    "Kasba Music": ("cultura", "musica music discografica label concerts conciertos 音乐"),
+    "Fisaude": ("salut esport", "fisioterapia fisio physiotherapy material medic medico 理疗"),
+    "FARDI": ("salut", "laboratori laboratorio farmaceutic farmaceutico pharma 制药"),
+    "Duomo Ediciones": ("cultura", "llibres libros books editorial 图书"),
+    "BLUETTI": ("tecnologia", "energia bateria battery solar portatil 电池 能源"),
+    "Aloud Music": ("cultura", "musica music discografica label 音乐"),
+    "Four Points": ("cultura", "hotel sheraton allotjament alojamiento 酒店"),
+    "Stikets": ("serveis", "etiquetes etiquetas labels roba ropa escola 标签"),
+    "Clínica Podològica M.O.": ("salut", "podologia podoleg podologo peus pies feet podiatry clinica 足科"),
+    "Keepgoing": ("esport menjar", "nutricio nutricion esportiva deportiva nutrition 运动营养"),
+    "Todotrofeo": ("esport", "trofeus trofeos trophies medalles medallas 奖杯"),
+    "Onlywell": ("esport salut", "tape cinta embenat vendaje 胶带"),
+    "Bayeco": ("serveis", "neteja limpieza cleaning 清洁"),
+    "Quely": ("menjar", "galetes galletas crackers biscuits menjar comida food 饼干"),
+}
+
+# Textos del cercador i del dominó del hero.
+CERCA = {
+    "ca": {"h2": "Troba<br>una marca", "label": "Nom, sector o servei", "ph": "Dentista, òptica",
+           "sectors": "Filtra per sector", "tots": "Tots", "tipus": "Tipus de vincle",
+           "una": "marca", "moltes": "marques", "buit": "Cap marca coincideix amb la cerca.", "neteja": "Esborra els filtres",
+           "fitxa": "Veure la fitxa",
+           "alt": "Fitxes de dominó amb els logos dels partners cauen en cadena per una escala de cargol vermella."},
+    "es": {"h2": "Encuentra<br>una marca", "label": "Nombre, sector o servicio", "ph": "Dentista, óptica",
+           "sectors": "Filtra por sector", "tots": "Todos", "tipus": "Tipo de vínculo",
+           "una": "marca", "moltes": "marcas", "buit": "Ninguna marca coincide con la búsqueda.", "neteja": "Borrar los filtros",
+           "fitxa": "Ver la ficha",
+           "alt": "Fichas de dominó con los logos de los partners caen en cadena por una escalera de caracol roja."},
+    "en": {"h2": "Find<br>a brand", "label": "Name, sector or service", "ph": "Dentist, optician",
+           "sectors": "Filter by sector", "tots": "All", "tipus": "Type of support",
+           "una": "brand", "moltes": "brands", "buit": "No brand matches your search.", "neteja": "Clear the filters",
+           "fitxa": "See the profile",
+           "alt": "Domino tiles with the partners' logos fall one after another down a red spiral staircase."},
+    "zh": {"h2": "查找品牌", "label": "名称、行业或服务", "ph": "牙医、眼镜",
+           "sectors": "按行业筛选", "tots": "全部", "tipus": "合作形式",
+           "una": "个品牌", "moltes": "个品牌", "buit": "没有符合条件的品牌。", "neteja": "清除筛选",
+           "fitxa": "查看页面",
+           "alt": "印有合作伙伴标志的多米诺骨牌沿着红色螺旋楼梯依次倒下。"},
+}
+
+
 CSS = """
   :root{--roig:#E31E24;--negre:#0A0A0C;--blanc:#FFFFFF;--gris:#6B6F76;--paper:#F4F4F2;
     --display:"Bebas Neue","Noto Sans SC","Arial Narrow",sans-serif;
     --text:"Montserrat","Noto Sans SC",system-ui,sans-serif}
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
+  html.llest{scroll-behavior:smooth}
   body{font-family:var(--text);color:var(--negre);background:var(--blanc);line-height:1.6;-webkit-font-smoothing:antialiased}
   img{max-width:100%;display:block}
   a{color:inherit}
@@ -273,13 +370,14 @@ CSS = """
   .eyebrow{font-family:var(--text);font-weight:800;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--roig)}
   :lang(zh) .eyebrow{letter-spacing:1px}
   header{background:var(--blanc);color:var(--negre);border-bottom:1px solid #e3e3df}
-  .top{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+  .top{display:flex;justify-content:space-between;align-items:center;padding-block:20px}
   .logo{height:88px;width:auto}
   .lang{font-size:13px;font-weight:600;letter-spacing:1px;display:flex;gap:4px}
   .lang a{text-decoration:none;opacity:.6;padding:4px 8px}
   .lang a[aria-current="true"]{opacity:1;color:var(--roig)}
-  .hero{background:var(--paper);color:var(--negre);padding:72px 0 96px;position:relative;overflow:hidden}
-  .hero::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:var(--roig);opacity:.10}
+  .hero{background:var(--paper);color:var(--negre)}
+  .obertura{padding:72px 0 96px;position:relative;overflow:hidden}
+  .obertura::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:var(--roig);opacity:.10}
   .hero h1{font-size:clamp(64px,11vw,144px);margin:16px 0 24px;position:relative}
   .hero h1 em{font-style:normal;color:var(--roig)}
   .hero p.lead{font-size:clamp(17px,2vw,20px);max-width:600px;opacity:.85;position:relative}
@@ -287,12 +385,49 @@ CSS = """
   .hero-media{margin:0;position:relative}
   .hero-media video{width:165%;max-width:none;height:auto;display:block;margin-right:-52%;filter:drop-shadow(0 30px 40px rgba(16,16,14,.25))}
   @media(max-width:860px){.hero-grid{grid-template-columns:1fr}.hero-media{order:-1;max-width:440px;margin:0 auto}.hero-media video{width:100%;margin-right:0}}
+  /* Dominó: per defecte, imatge fixa; amb .mov (JS i moviment permès) el scroll mou l'escena */
+  .escena{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;align-items:center;max-width:1440px;overflow:hidden}
+  .quieta{width:100%;height:auto;-webkit-mask-image:linear-gradient(transparent,#000 16%);mask-image:linear-gradient(transparent,#000 16%)}
+  .escena canvas,.cau{display:none}
+  .final p,.cau p{font-weight:600;font-size:17px;line-height:1.3}
+  .final b,.cau b{font-family:var(--display);font-weight:400;font-size:clamp(72px,15vh,152px);line-height:.86}
+  .final{padding:24px}
+  .final p{margin-bottom:14px}
+  .final b{display:block}
+  .final .btn{margin-top:14px}
+  .mov .cascada{height:540vh}
+  .mov .escena{display:block;position:sticky;top:0;height:100vh;max-width:none}
+  .mov .quieta{display:none}
+  .mov .escena canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
+  .mov .cau,.mov .final{display:block;position:absolute;left:var(--tx,70%);right:24px;top:50%;padding:0;opacity:0;visibility:hidden;
+    transform:translateY(calc(-50% + 16px));transition:opacity .24s ease-out,transform .24s ease-out,visibility 0s .24s}
+  .mov [data-fase=cau] .cau,.mov [data-fase=final] .final{opacity:1;visibility:visible;transform:translateY(-50%);transition-delay:0s}
+  .cau p.cau-n{font-family:var(--display);font-weight:400;font-size:clamp(28px,5vh,48px);line-height:1;color:var(--gris);font-variant-numeric:tabular-nums}
+  .cau-n b{display:inline-block;color:var(--negre);margin-right:.06em}
+  .cau p.cau-nom{font-family:var(--display);font-weight:400;font-size:clamp(34px,6.4vh,64px);line-height:.95;margin-top:2px;min-height:1.9em;text-wrap:balance}
+  .cau p.cau-s{color:var(--roig);font-weight:800;font-size:14px;margin-top:14px;min-height:1.3em}
+  :lang(zh) .cau p.cau-nom{line-height:1.15}
+  @media (max-aspect-ratio:23/20){
+    .escena{grid-template-columns:1fr;gap:0}
+    .quieta{aspect-ratio:5/6;object-fit:cover;object-position:62% 50%}
+    .mov .cascada{height:440vh}
+    .mov .cau,.mov .final{left:24px;top:max(20px,3.5vh);transform:translateY(16px)}
+    .mov [data-fase=cau] .cau,.mov [data-fase=final] .final{transform:none}
+    .final{display:grid;grid-template-columns:auto auto 1fr;column-gap:28px}
+    .mov .final{display:grid}
+    .final .btn{grid-column:1/-1;justify-self:start;margin-top:0}
+    .final b,.cau b{font-size:clamp(64px,11vh,112px)}
+    .cau p.cau-s{margin-top:8px}
+    .cau p.cau-nom{min-height:0}
+  }
   .btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:36px;position:relative}
   .btn{display:inline-block;padding:16px 28px;font-weight:800;font-size:14px;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;border:2px solid var(--roig)}
   .btn.primary{background:var(--roig);color:var(--blanc)}
   .btn.ghost{color:var(--negre);border-color:var(--negre)}
   section{padding:88px 0}
   section.paper{background:var(--paper)}
+  section.hero{padding:0}
+  section.vincles{padding-top:0;display:flow-root}
   .head{margin-bottom:48px}
   .head h2{font-size:clamp(44px,6vw,76px);margin-top:10px}
   .groups{display:grid;grid-template-columns:1fr 1fr;gap:24px}
@@ -318,8 +453,8 @@ CSS = """
   .contact{background:var(--paper);color:var(--negre)}
   .contact h2{font-size:clamp(56px,8vw,104px)}
   .contact p{max-width:560px;opacity:.85;margin:20px 0 32px}
-  .contact a.mail{font-family:var(--display);font-size:40px;color:var(--roig);text-decoration:none;border-bottom:3px solid var(--roig)}
-  :lang(zh) .contact a.mail{font-family:var(--text);font-size:28px}
+  .contact a.mail{font-family:var(--display);font-size:clamp(26px,7.6vw,40px);overflow-wrap:anywhere;color:var(--roig);text-decoration:none;border-bottom:3px solid var(--roig)}
+  :lang(zh) .contact a.mail{font-family:var(--text);font-size:clamp(17px,4.9vw,28px)}
   .renov{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:48px;align-items:center}
   .renov video{width:100%;max-width:360px;aspect-ratio:9/16;background:var(--negre);display:block}
   .renov h2{font-size:clamp(44px,6vw,76px);margin:10px 0 16px}
@@ -328,12 +463,64 @@ CSS = """
   footer{background:var(--blanc);color:var(--gris);font-size:12px;padding:28px 0;border-top:1px solid #e3e3df}
   footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   .logos-h{margin-top:56px}
-  .logos{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px}
-  .logos li{background:var(--blanc);border:1px solid #e3e3df;height:96px;display:flex;align-items:center;justify-content:center;padding:14px}
-  .logos li.dk{background:var(--negre);border-color:var(--negre)}
-  .logos img{max-height:64px;max-width:100%;width:auto;height:auto;object-fit:contain}
-  @media (min-width:640px){.logos{grid-template-columns:repeat(3,1fr)}}
-  @media (min-width:960px){.logos{grid-template-columns:repeat(4,1fr)}}
+  /* Cercador de marques: cada marca és una fitxa de dominó */
+  .ocult{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .filtres{display:none}
+  .js .filtres{display:grid;gap:20px;margin-bottom:28px}
+  .camp label{display:block;font-weight:600;font-size:15px;color:var(--gris)}
+  .camp input{-webkit-appearance:none;appearance:none;display:block;width:100%;font-family:var(--display);font-weight:400;font-size:clamp(32px,5vw,56px);line-height:1.1;letter-spacing:.5px;
+    color:var(--negre);background:none;border:0;border-bottom:3px solid var(--negre);border-radius:0;padding:8px 0;caret-color:var(--roig);outline:0;transition:border-color .16s ease-out}
+  .camp input::placeholder{color:#85888f;opacity:1}
+  .camp input:focus{border-color:var(--roig)}
+  .camp input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;width:36px;height:36px;cursor:pointer;
+    background:linear-gradient(45deg,transparent 46%,var(--negre) 46% 54%,transparent 54%),linear-gradient(-45deg,transparent 46%,var(--negre) 46% 54%,transparent 54%);background-size:22px 22px;background-position:center;background-repeat:no-repeat}
+  .xips{display:flex;flex-wrap:wrap;gap:8px}
+  .xip{font:600 13px/1.15 var(--text);padding:12px 11px;border:1px solid #cfcfc9;border-radius:0;background:var(--blanc);color:var(--negre);cursor:pointer;touch-action:manipulation;
+    transition:transform .12s ease-out,background-color .16s ease-out,border-color .16s ease-out,color .16s ease-out}
+  .xip[aria-pressed=true]{background:var(--roig);border-color:var(--roig);color:var(--blanc)}
+  .tipus .xip[aria-pressed=true]{background:var(--negre);border-color:var(--negre)}
+  .xip:active,.btn:active{transform:scale(.97)}
+  .btn{transition:transform .12s ease-out}
+  @media (hover:hover){.xip:hover{border-color:var(--negre)}}
+  :focus-visible{outline:3px solid var(--roig);outline-offset:3px}
+  .camp input:focus-visible{outline:0}
+  .barra{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+  .recompte{display:flex;align-items:center;gap:8px;font-weight:600;font-size:13px}
+  .marcador{display:flex;gap:3px;perspective:240px;font-family:var(--display);font-size:30px;line-height:1}
+  .marcador i{font-style:normal;min-width:1ch;text-align:center;padding:6px 5px 3px;color:var(--blanc);font-variant-numeric:tabular-nums;
+    background:linear-gradient(#232327 0 49%,#000 49% 51%,var(--negre) 51%)}
+  .fitxes{list-style:none;position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 12px}
+  .fitxes li{min-width:0;perspective:700px;font-size:13px;line-height:1.3}
+  .fitxes li[hidden]{display:none}
+  .fitxes a{display:block;color:inherit;text-decoration:none}
+  .fitxes b{display:block;margin-top:14px;font-weight:800;overflow-wrap:break-word}
+  .sector{display:block;margin-top:3px;font-size:12px;color:var(--gris)}
+  .veure{display:inline-block;margin-top:5px;font-weight:800;font-size:12px;border-bottom:2px solid var(--roig)}
+  .rajola{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:5/4;padding:12px;background:var(--blanc);transform-style:preserve-3d;transform-origin:50% 100%;
+    box-shadow:0 1px #dcd9d1,0 2px #d6d3ca,0 3px #d0cdc4,0 4px #cac7bd,0 18px 20px -12px rgba(16,14,10,.34);transition:transform .22s cubic-bezier(.2,.7,.3,1)}
+  .rajola::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:26px;background:#dedbd3;transform-origin:50% 100%;transform:rotateX(90deg)}
+  .rajola img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+  .dk .rajola{background:var(--negre);box-shadow:0 1px #26262a,0 2px #1e1e22,0 3px #17171a,0 4px #101013,0 18px 20px -12px rgba(16,14,10,.44)}
+  .dk .rajola::before{background:#2b2b30}
+  .fitxes a:active .rajola{transform:scale(.97)}
+  .fantasma{position:absolute;pointer-events:none;z-index:-1}
+  .buit{padding:24px 0 8px}
+  .buit p{font-weight:600;font-size:18px;margin-bottom:18px}
+  .buit .btn{background:none;font-family:var(--text);cursor:pointer;border-radius:0}
+  @media (min-width:640px){.js .filtres{gap:24px;margin-bottom:32px}.xip{font-size:14px;padding:13px}.recompte{font-size:17px;gap:12px}.marcador{font-size:44px}.marcador i{padding:7px 7px 3px}
+    .fitxes{grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 18px}.fitxes li{font-size:15px}.sector,.veure{font-size:13px}.rajola{padding:18px}}
+  @media (min-width:960px){.xip{padding:13px 10px}.fitxes{grid-template-columns:repeat(6,minmax(0,1fr))}}
+  @media (prefers-reduced-motion:no-preference){
+    @media (hover:hover){.fitxes li:hover .rajola{transform:rotateX(-15deg)}.fitxes a:active .rajola{transform:rotateX(-15deg) scale(.97)}}
+    /* Les fitxes que el dominó ha tombat es tornen a aixecar quan entren a la pantalla */
+    @supports (animation-timeline:view()){
+      .rajola{animation:aixeca linear both;animation-timeline:view();animation-range:entry 0% cover 24%}
+      .fitxes li:nth-child(3n+2) .rajola{animation-range:entry 12% cover 27%}
+      .fitxes li:nth-child(3n) .rajola{animation-range:entry 24% cover 30%}
+    }
+  }
+  @keyframes aixeca{from{rotate:x 70deg}to{rotate:x 0deg}}
+  @media (prefers-reduced-motion:reduce){html.llest{scroll-behavior:auto}*{transition:none!important}}
   .socials{list-style:none;display:grid;gap:8px;margin-top:16px}
   .socials li{background:var(--blanc);border:1px solid #e3e3df;padding:12px 16px}
   .socials a{color:var(--roig);font-weight:700;text-decoration:none}
@@ -352,10 +539,13 @@ CSS = """
     .perks{grid-template-columns:1fr}
     .perk{border-right:0;border-bottom:2px solid var(--negre)}
     .perk:last-child{border-bottom:0}
-    .hero{padding:48px 0 64px}
+    .obertura{padding:48px 0 64px}
   }
 """
 
+
+# Abans de pintar res: .js mostra els filtres i .mov activa el dominó amb el scroll.
+JS_INICI = """(function(d,c){d.className="js"+(matchMedia("(prefers-reduced-motion:reduce)").matches||c&&c.saveData||!window.createImageBitmap?"":" mov")})(document.documentElement,navigator.connection)"""
 
 def page_url(lang):
     return BASE + PATHS[lang]
@@ -446,6 +636,99 @@ def ybc_card(lang):
 """
 
 
+def norm(s):
+    """Text de cerca: minúscules, sense accents ni puntuació (la mateixa regla que a home.js)."""
+    s = unicodedata.normalize("NFD", s.lower())
+    s = "".join(c for c in s if not unicodedata.combining(c)).replace("·", "")
+    return " ".join("".join(c if c.isalnum() else " " for c in s).split())
+
+
+def cercador(lang):
+    """Totes les marques en una sola graella. Els filtres només surten amb JS (home.js)."""
+    t, c, e = T[lang], CERCA[lang], html.escape
+    fitxes = []
+    for tipus, carpeta, llista in (("partner", "partners", PARTNERS), ("collab", "marques", MARQUES)):
+        # Primer les marques amb pàgina pròpia, com fins ara.
+        for i, m in sorted(enumerate(llista), key=lambda x: len(x[1]) < 4 or x[1][3] is None):
+            nom, fitxer, fosc = m[:3]
+            href = m[3] if len(m) > 3 else None
+            claus, paraules = FITXES.get(nom, ("", ""))
+            claus = claus.split()
+            text = norm(" ".join([nom, paraules, t["partners_h" if tipus == "partner" else "collab_h"]]
+                                 + [SECTORS[k][x] for k in claus for x in LANGS]))
+            text = " ".join(dict.fromkeys(text.split()))
+            sector = f'<span class="sector">{e(SECTORS[claus[0]][lang])}</span>' if claus else ""
+            cos = (f'<span class="rajola"><img src="/assets/{carpeta}/{fitxer}" alt="" loading="lazy"></span>'
+                   f'<b>{e(nom)}</b>{sector}')
+            if href:
+                cos = f'<a href="{e(href)}">{cos}<span class="veure">{e(c["fitxa"])}</span></a>'
+            ordre = f' data-i="{i}"' if tipus == "partner" else ""
+            classe = ' class="dk"' if fosc else ""
+            fitxes.append(f'      <li{classe} data-t="{tipus}"{ordre}'
+                          f' data-s="{" ".join(claus)}" data-q="{e(text)}">{cos}</li>')
+    def xip(grup, valor, text, actiu=False):
+        return (f'<button type="button" class="xip" data-{grup}="{valor}" '
+                f'aria-pressed="{"true" if actiu else "false"}">{e(text)}</button>')
+    sectors = "\n          ".join([xip("sector", "", c["tots"], True)] + [xip("sector", k, v[lang]) for k, v in SECTORS.items()])
+    tipus = "\n          ".join([xip("tipus", "partner", t["partners_h"]), xip("tipus", "collab", t["collab_h"])])
+    total = len(PARTNERS) + len(MARQUES)
+    llista = "\n".join(fitxes)
+    return f"""<section id="marques" class="paper">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">{e(t["groups_eyebrow"])}</p>
+      <h2>{c["h2"]}</h2>
+    </div>
+    <form class="filtres" role="search">
+      <div class="camp">
+        <label for="cerca">{e(c["label"])}</label>
+        <input id="cerca" name="q" type="search" placeholder="{e(c["ph"])}" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search">
+      </div>
+      <div class="xips" role="group" aria-label="{e(c["sectors"])}">
+          {sectors}
+      </div>
+      <div class="barra">
+        <p class="recompte" aria-hidden="true"><span class="marcador">{total}</span> <span class="unitat">{e(c["moltes"])}</span></p>
+        <div class="xips tipus" role="group" aria-label="{e(c["tipus"])}">
+          {tipus}
+        </div>
+      </div>
+      <p class="ocult" role="status" data-una="{e(c["una"])}" data-moltes="{e(c["moltes"])}" data-buit="{e(c["buit"])}"></p>
+    </form>
+    <ul class="fitxes">
+{llista}
+    </ul>
+    <div class="buit" hidden>
+      <p>{e(c["buit"])}</p>
+      <button type="button" class="btn ghost">{e(c["neteja"])}</button>
+    </div>
+  </div>
+</section>
+"""
+
+
+def cascada(lang):
+    """Escena del dominó: el scroll la fa avançar. Sense JS o amb moviment reduït, una imatge fixa."""
+    t, e = T[lang], html.escape
+    return f"""<div class="cascada">
+    <div class="escena">
+      <img class="quieta" src="/assets/hero/quieta.webp" alt="{e(CERCA[lang]["alt"])}" width="1280" height="800" loading="lazy">
+      <canvas aria-hidden="true"></canvas>
+      <div class="cau" aria-hidden="true">
+        <p class="cau-n"><b>00</b>/{len(PARTNERS)}</p>
+        <p class="cau-s"></p>
+        <p class="cau-nom"></p>
+      </div>
+      <div class="final">
+        <p><b>33</b> {e(t["partners_h"])}</p>
+        <p><b>54</b> {e(t["collab_h"])}</p>
+        <a class="btn primary" href="#marques">{e(t["btn1"])}</a>
+      </div>
+    </div>
+  </div>
+"""
+
+
 def render(lang):
     t = T[lang]
     e = html.escape
@@ -460,24 +743,10 @@ def render(lang):
         f'        <details{" open" if i == 0 else ""}><summary>{e(q)}</summary><p>{e(a)}</p></details>'
         for i, (q, a) in enumerate(t["faq"])
     )
-    def logo_item(name, file, dark, href=None):
-        cls = ' class="dk"' if dark else ""
-        img = f'<img src="/assets/marques/{file}" alt="{e(name)}" loading="lazy">'
-        if href:
-            img = f'<a href="{href}">{img}</a>'
-        return f'      <li{cls}>{img}</li>'
-    def partner_item(name, file, dark, href=None):
-        cls = ' class="dk"' if dark else ""
-        img = f'<img src="/assets/partners/{file}" alt="{e(name)}" loading="lazy">'
-        if href:
-            img = f'<a href="{href}">{img}</a>'
-        return f'      <li{cls}>{img}</li>'
-    partners_html = "\n".join(partner_item(*m) for m in sorted(PARTNERS, key=lambda m: m[3] is None))
     landings_menu = "\n".join(
         f'      <a class="btn ghost" href="{e(m[3])}">{e(m[0])}</a>' for m in PARTNERS + MARQUES if len(m) > 3 and m[3])
     socials_html = "\n".join(
         f'      <li><b>{e(n)}</b> <a href="{e(u)}" target="_blank" rel="noopener">Instagram</a></li>' for n, u in SOCIAL)
-    logos_html = "\n".join(logo_item(*m) for m in sorted(MARQUES, key=lambda m: len(m) < 4 or m[3] is None))
     return f"""<!DOCTYPE html>
 <html lang="{HTML_LANG[lang]}">
 <head>
@@ -506,6 +775,8 @@ def render(lang):
 {jsonld(lang)}
 </script>
 <style>{CSS}</style>
+<script>{JS_INICI}</script>
+<script src="/assets/home.js" defer></script>
 </head>
 <body>
 
@@ -520,7 +791,7 @@ def render(lang):
 
 <main>
 <section class="hero">
-  <div class="wrap hero-grid">
+  <div class="obertura"><div class="wrap hero-grid">
     <div class="hero-copy">
       <p class="eyebrow">{e(t["eyebrow"])}</p>
       <h1>{t["h1"]}</h1>
@@ -531,18 +802,18 @@ def render(lang):
       </div>
     </div>
     <figure class="hero-media" aria-hidden="true">
-      <video autoplay muted loop playsinline preload="auto" poster="/assets/video/pelota-wilson-barna-poster.webp">
+      <video width="1280" height="704" autoplay muted loop playsinline preload="auto" poster="/assets/video/pelota-wilson-barna-poster.webp">
         <source src="/assets/video/pelota-wilson-barna.webm" type="video/webm">
         <source src="/assets/video/pelota-wilson-barna.mp4" type="video/mp4">
       </video>
     </figure>
-  </div>
-</section>
+  </div></div>
+  {cascada(lang)}</section>
 
-<section id="marques" class="paper">
+{cercador(lang)}
+<section class="paper vincles">
   <div class="wrap">
     <div class="head">
-      <p class="eyebrow">{e(t["groups_eyebrow"])}</p>
       <h2>{t["groups_h2"]}</h2>
     </div>
     <div class="groups">
@@ -557,10 +828,6 @@ def render(lang):
         <p>{e(t["collab_p"])}</p>
       </article>
     </div>
-    <p class="eyebrow logos-h">{e(t["partners_h"])}</p>
-    <ul class="logos">
-{partners_html}
-    </ul>
     <p class="eyebrow logos-h">{e(LANDINGS_H[lang])}</p>
     <p class="btns landings-menu">
 {landings_menu}
@@ -568,10 +835,6 @@ def render(lang):
 {ybc_card(lang)}    <p class="eyebrow logos-h">{e(SOC_H[lang])}</p>
     <ul class="socials">
 {socials_html}
-    </ul>
-    <p class="eyebrow logos-h">{e(t["collab_h"])}</p>
-    <ul class="logos">
-{logos_html}
     </ul>
   </div>
 </section>

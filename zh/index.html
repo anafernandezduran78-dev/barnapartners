@@ -113,7 +113,7 @@
     --display:"Bebas Neue","Noto Sans SC","Arial Narrow",sans-serif;
     --text:"Montserrat","Noto Sans SC",system-ui,sans-serif}
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
+  html.llest{scroll-behavior:smooth}
   body{font-family:var(--text);color:var(--negre);background:var(--blanc);line-height:1.6;-webkit-font-smoothing:antialiased}
   img{max-width:100%;display:block}
   a{color:inherit}
@@ -123,13 +123,14 @@
   .eyebrow{font-family:var(--text);font-weight:800;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--roig)}
   :lang(zh) .eyebrow{letter-spacing:1px}
   header{background:var(--blanc);color:var(--negre);border-bottom:1px solid #e3e3df}
-  .top{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+  .top{display:flex;justify-content:space-between;align-items:center;padding-block:20px}
   .logo{height:88px;width:auto}
   .lang{font-size:13px;font-weight:600;letter-spacing:1px;display:flex;gap:4px}
   .lang a{text-decoration:none;opacity:.6;padding:4px 8px}
   .lang a[aria-current="true"]{opacity:1;color:var(--roig)}
-  .hero{background:var(--paper);color:var(--negre);padding:72px 0 96px;position:relative;overflow:hidden}
-  .hero::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:var(--roig);opacity:.10}
+  .hero{background:var(--paper);color:var(--negre)}
+  .obertura{padding:72px 0 96px;position:relative;overflow:hidden}
+  .obertura::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:var(--roig);opacity:.10}
   .hero h1{font-size:clamp(64px,11vw,144px);margin:16px 0 24px;position:relative}
   .hero h1 em{font-style:normal;color:var(--roig)}
   .hero p.lead{font-size:clamp(17px,2vw,20px);max-width:600px;opacity:.85;position:relative}
@@ -137,12 +138,49 @@
   .hero-media{margin:0;position:relative}
   .hero-media video{width:165%;max-width:none;height:auto;display:block;margin-right:-52%;filter:drop-shadow(0 30px 40px rgba(16,16,14,.25))}
   @media(max-width:860px){.hero-grid{grid-template-columns:1fr}.hero-media{order:-1;max-width:440px;margin:0 auto}.hero-media video{width:100%;margin-right:0}}
+  /* Dominó: per defecte, imatge fixa; amb .mov (JS i moviment permès) el scroll mou l'escena */
+  .escena{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;align-items:center;max-width:1440px;overflow:hidden}
+  .quieta{width:100%;height:auto;-webkit-mask-image:linear-gradient(transparent,#000 16%);mask-image:linear-gradient(transparent,#000 16%)}
+  .escena canvas,.cau{display:none}
+  .final p,.cau p{font-weight:600;font-size:17px;line-height:1.3}
+  .final b,.cau b{font-family:var(--display);font-weight:400;font-size:clamp(72px,15vh,152px);line-height:.86}
+  .final{padding:24px}
+  .final p{margin-bottom:14px}
+  .final b{display:block}
+  .final .btn{margin-top:14px}
+  .mov .cascada{height:540vh}
+  .mov .escena{display:block;position:sticky;top:0;height:100vh;max-width:none}
+  .mov .quieta{display:none}
+  .mov .escena canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
+  .mov .cau,.mov .final{display:block;position:absolute;left:var(--tx,70%);right:24px;top:50%;padding:0;opacity:0;visibility:hidden;
+    transform:translateY(calc(-50% + 16px));transition:opacity .24s ease-out,transform .24s ease-out,visibility 0s .24s}
+  .mov [data-fase=cau] .cau,.mov [data-fase=final] .final{opacity:1;visibility:visible;transform:translateY(-50%);transition-delay:0s}
+  .cau p.cau-n{font-family:var(--display);font-weight:400;font-size:clamp(28px,5vh,48px);line-height:1;color:var(--gris);font-variant-numeric:tabular-nums}
+  .cau-n b{display:inline-block;color:var(--negre);margin-right:.06em}
+  .cau p.cau-nom{font-family:var(--display);font-weight:400;font-size:clamp(34px,6.4vh,64px);line-height:.95;margin-top:2px;min-height:1.9em;text-wrap:balance}
+  .cau p.cau-s{color:var(--roig);font-weight:800;font-size:14px;margin-top:14px;min-height:1.3em}
+  :lang(zh) .cau p.cau-nom{line-height:1.15}
+  @media (max-aspect-ratio:23/20){
+    .escena{grid-template-columns:1fr;gap:0}
+    .quieta{aspect-ratio:5/6;object-fit:cover;object-position:62% 50%}
+    .mov .cascada{height:440vh}
+    .mov .cau,.mov .final{left:24px;top:max(20px,3.5vh);transform:translateY(16px)}
+    .mov [data-fase=cau] .cau,.mov [data-fase=final] .final{transform:none}
+    .final{display:grid;grid-template-columns:auto auto 1fr;column-gap:28px}
+    .mov .final{display:grid}
+    .final .btn{grid-column:1/-1;justify-self:start;margin-top:0}
+    .final b,.cau b{font-size:clamp(64px,11vh,112px)}
+    .cau p.cau-s{margin-top:8px}
+    .cau p.cau-nom{min-height:0}
+  }
   .btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:36px;position:relative}
   .btn{display:inline-block;padding:16px 28px;font-weight:800;font-size:14px;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;border:2px solid var(--roig)}
   .btn.primary{background:var(--roig);color:var(--blanc)}
   .btn.ghost{color:var(--negre);border-color:var(--negre)}
   section{padding:88px 0}
   section.paper{background:var(--paper)}
+  section.hero{padding:0}
+  section.vincles{padding-top:0;display:flow-root}
   .head{margin-bottom:48px}
   .head h2{font-size:clamp(44px,6vw,76px);margin-top:10px}
   .groups{display:grid;grid-template-columns:1fr 1fr;gap:24px}
@@ -168,8 +206,8 @@
   .contact{background:var(--paper);color:var(--negre)}
   .contact h2{font-size:clamp(56px,8vw,104px)}
   .contact p{max-width:560px;opacity:.85;margin:20px 0 32px}
-  .contact a.mail{font-family:var(--display);font-size:40px;color:var(--roig);text-decoration:none;border-bottom:3px solid var(--roig)}
-  :lang(zh) .contact a.mail{font-family:var(--text);font-size:28px}
+  .contact a.mail{font-family:var(--display);font-size:clamp(26px,7.6vw,40px);overflow-wrap:anywhere;color:var(--roig);text-decoration:none;border-bottom:3px solid var(--roig)}
+  :lang(zh) .contact a.mail{font-family:var(--text);font-size:clamp(17px,4.9vw,28px)}
   .renov{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:48px;align-items:center}
   .renov video{width:100%;max-width:360px;aspect-ratio:9/16;background:var(--negre);display:block}
   .renov h2{font-size:clamp(44px,6vw,76px);margin:10px 0 16px}
@@ -178,12 +216,64 @@
   footer{background:var(--blanc);color:var(--gris);font-size:12px;padding:28px 0;border-top:1px solid #e3e3df}
   footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   .logos-h{margin-top:56px}
-  .logos{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px}
-  .logos li{background:var(--blanc);border:1px solid #e3e3df;height:96px;display:flex;align-items:center;justify-content:center;padding:14px}
-  .logos li.dk{background:var(--negre);border-color:var(--negre)}
-  .logos img{max-height:64px;max-width:100%;width:auto;height:auto;object-fit:contain}
-  @media (min-width:640px){.logos{grid-template-columns:repeat(3,1fr)}}
-  @media (min-width:960px){.logos{grid-template-columns:repeat(4,1fr)}}
+  /* Cercador de marques: cada marca és una fitxa de dominó */
+  .ocult{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .filtres{display:none}
+  .js .filtres{display:grid;gap:20px;margin-bottom:28px}
+  .camp label{display:block;font-weight:600;font-size:15px;color:var(--gris)}
+  .camp input{-webkit-appearance:none;appearance:none;display:block;width:100%;font-family:var(--display);font-weight:400;font-size:clamp(32px,5vw,56px);line-height:1.1;letter-spacing:.5px;
+    color:var(--negre);background:none;border:0;border-bottom:3px solid var(--negre);border-radius:0;padding:8px 0;caret-color:var(--roig);outline:0;transition:border-color .16s ease-out}
+  .camp input::placeholder{color:#85888f;opacity:1}
+  .camp input:focus{border-color:var(--roig)}
+  .camp input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;width:36px;height:36px;cursor:pointer;
+    background:linear-gradient(45deg,transparent 46%,var(--negre) 46% 54%,transparent 54%),linear-gradient(-45deg,transparent 46%,var(--negre) 46% 54%,transparent 54%);background-size:22px 22px;background-position:center;background-repeat:no-repeat}
+  .xips{display:flex;flex-wrap:wrap;gap:8px}
+  .xip{font:600 13px/1.15 var(--text);padding:12px 11px;border:1px solid #cfcfc9;border-radius:0;background:var(--blanc);color:var(--negre);cursor:pointer;touch-action:manipulation;
+    transition:transform .12s ease-out,background-color .16s ease-out,border-color .16s ease-out,color .16s ease-out}
+  .xip[aria-pressed=true]{background:var(--roig);border-color:var(--roig);color:var(--blanc)}
+  .tipus .xip[aria-pressed=true]{background:var(--negre);border-color:var(--negre)}
+  .xip:active,.btn:active{transform:scale(.97)}
+  .btn{transition:transform .12s ease-out}
+  @media (hover:hover){.xip:hover{border-color:var(--negre)}}
+  :focus-visible{outline:3px solid var(--roig);outline-offset:3px}
+  .camp input:focus-visible{outline:0}
+  .barra{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+  .recompte{display:flex;align-items:center;gap:8px;font-weight:600;font-size:13px}
+  .marcador{display:flex;gap:3px;perspective:240px;font-family:var(--display);font-size:30px;line-height:1}
+  .marcador i{font-style:normal;min-width:1ch;text-align:center;padding:6px 5px 3px;color:var(--blanc);font-variant-numeric:tabular-nums;
+    background:linear-gradient(#232327 0 49%,#000 49% 51%,var(--negre) 51%)}
+  .fitxes{list-style:none;position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 12px}
+  .fitxes li{min-width:0;perspective:700px;font-size:13px;line-height:1.3}
+  .fitxes li[hidden]{display:none}
+  .fitxes a{display:block;color:inherit;text-decoration:none}
+  .fitxes b{display:block;margin-top:14px;font-weight:800;overflow-wrap:break-word}
+  .sector{display:block;margin-top:3px;font-size:12px;color:var(--gris)}
+  .veure{display:inline-block;margin-top:5px;font-weight:800;font-size:12px;border-bottom:2px solid var(--roig)}
+  .rajola{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:5/4;padding:12px;background:var(--blanc);transform-style:preserve-3d;transform-origin:50% 100%;
+    box-shadow:0 1px #dcd9d1,0 2px #d6d3ca,0 3px #d0cdc4,0 4px #cac7bd,0 18px 20px -12px rgba(16,14,10,.34);transition:transform .22s cubic-bezier(.2,.7,.3,1)}
+  .rajola::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:26px;background:#dedbd3;transform-origin:50% 100%;transform:rotateX(90deg)}
+  .rajola img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+  .dk .rajola{background:var(--negre);box-shadow:0 1px #26262a,0 2px #1e1e22,0 3px #17171a,0 4px #101013,0 18px 20px -12px rgba(16,14,10,.44)}
+  .dk .rajola::before{background:#2b2b30}
+  .fitxes a:active .rajola{transform:scale(.97)}
+  .fantasma{position:absolute;pointer-events:none;z-index:-1}
+  .buit{padding:24px 0 8px}
+  .buit p{font-weight:600;font-size:18px;margin-bottom:18px}
+  .buit .btn{background:none;font-family:var(--text);cursor:pointer;border-radius:0}
+  @media (min-width:640px){.js .filtres{gap:24px;margin-bottom:32px}.xip{font-size:14px;padding:13px}.recompte{font-size:17px;gap:12px}.marcador{font-size:44px}.marcador i{padding:7px 7px 3px}
+    .fitxes{grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 18px}.fitxes li{font-size:15px}.sector,.veure{font-size:13px}.rajola{padding:18px}}
+  @media (min-width:960px){.xip{padding:13px 10px}.fitxes{grid-template-columns:repeat(6,minmax(0,1fr))}}
+  @media (prefers-reduced-motion:no-preference){
+    @media (hover:hover){.fitxes li:hover .rajola{transform:rotateX(-15deg)}.fitxes a:active .rajola{transform:rotateX(-15deg) scale(.97)}}
+    /* Les fitxes que el dominó ha tombat es tornen a aixecar quan entren a la pantalla */
+    @supports (animation-timeline:view()){
+      .rajola{animation:aixeca linear both;animation-timeline:view();animation-range:entry 0% cover 24%}
+      .fitxes li:nth-child(3n+2) .rajola{animation-range:entry 12% cover 27%}
+      .fitxes li:nth-child(3n) .rajola{animation-range:entry 24% cover 30%}
+    }
+  }
+  @keyframes aixeca{from{rotate:x 70deg}to{rotate:x 0deg}}
+  @media (prefers-reduced-motion:reduce){html.llest{scroll-behavior:auto}*{transition:none!important}}
   .socials{list-style:none;display:grid;gap:8px;margin-top:16px}
   .socials li{background:var(--blanc);border:1px solid #e3e3df;padding:12px 16px}
   .socials a{color:var(--roig);font-weight:700;text-decoration:none}
@@ -202,9 +292,11 @@
     .perks{grid-template-columns:1fr}
     .perk{border-right:0;border-bottom:2px solid var(--negre)}
     .perk:last-child{border-bottom:0}
-    .hero{padding:48px 0 64px}
+    .obertura{padding:48px 0 64px}
   }
 </style>
+<script>(function(d,c){d.className="js"+(matchMedia("(prefers-reduced-motion:reduce)").matches||c&&c.saveData||!window.createImageBitmap?"":" mov")})(document.documentElement,navigator.connection)</script>
+<script src="/assets/home.js" defer></script>
 </head>
 <body>
 
@@ -222,7 +314,7 @@
 
 <main>
 <section class="hero">
-  <div class="wrap hero-grid">
+  <div class="obertura"><div class="wrap hero-grid">
     <div class="hero-copy">
       <p class="eyebrow">合作伙伴与合作方 · Ser Barna</p>
       <h1>是谁让<br><em>Barna</em><br>成为可能</h1>
@@ -233,11 +325,27 @@
       </div>
     </div>
     <figure class="hero-media" aria-hidden="true">
-      <video autoplay muted loop playsinline preload="auto" poster="/assets/video/pelota-wilson-barna-poster.webp">
+      <video width="1280" height="704" autoplay muted loop playsinline preload="auto" poster="/assets/video/pelota-wilson-barna-poster.webp">
         <source src="/assets/video/pelota-wilson-barna.webm" type="video/webm">
         <source src="/assets/video/pelota-wilson-barna.mp4" type="video/mp4">
       </video>
     </figure>
+  </div></div>
+  <div class="cascada">
+    <div class="escena">
+      <img class="quieta" src="/assets/hero/quieta.webp" alt="印有合作伙伴标志的多米诺骨牌沿着红色螺旋楼梯依次倒下。" width="1280" height="800" loading="lazy">
+      <canvas aria-hidden="true"></canvas>
+      <div class="cau" aria-hidden="true">
+        <p class="cau-n"><b>00</b>/33</p>
+        <p class="cau-s"></p>
+        <p class="cau-nom"></p>
+      </div>
+      <div class="final">
+        <p><b>33</b> 合作伙伴</p>
+        <p><b>54</b> 合作方</p>
+        <a class="btn primary" href="#marques">查看品牌</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -245,6 +353,97 @@
   <div class="wrap">
     <div class="head">
       <p class="eyebrow">支持我们的人</p>
+      <h2>查找品牌</h2>
+    </div>
+    <form class="filtres" role="search">
+      <div class="camp">
+        <label for="cerca">名称、行业或服务</label>
+        <input id="cerca" name="q" type="search" placeholder="牙医、眼镜" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search">
+      </div>
+      <div class="xips" role="group" aria-label="按行业筛选">
+          <button type="button" class="xip" data-sector="" aria-pressed="true">全部</button>
+          <button type="button" class="xip" data-sector="esport" aria-pressed="false">体育</button>
+          <button type="button" class="xip" data-sector="salut" aria-pressed="false">健康与美容</button>
+          <button type="button" class="xip" data-sector="menjar" aria-pressed="false">餐饮与食品</button>
+          <button type="button" class="xip" data-sector="educacio" aria-pressed="false">教育</button>
+          <button type="button" class="xip" data-sector="cultura" aria-pressed="false">文化与休闲</button>
+          <button type="button" class="xip" data-sector="comerc" aria-pressed="false">商业与社团</button>
+          <button type="button" class="xip" data-sector="tecnologia" aria-pressed="false">科技</button>
+          <button type="button" class="xip" data-sector="serveis" aria-pressed="false">服务与家居</button>
+      </div>
+      <div class="barra">
+        <p class="recompte" aria-hidden="true"><span class="marcador">52</span> <span class="unitat">个品牌</span></p>
+        <div class="xips tipus" role="group" aria-label="合作形式">
+          <button type="button" class="xip" data-tipus="partner" aria-pressed="false">合作伙伴</button>
+          <button type="button" class="xip" data-tipus="collab" aria-pressed="false">合作方</button>
+        </div>
+      </div>
+      <p class="ocult" role="status" data-una="个品牌" data-moltes="个品牌" data-buit="没有符合条件的品牌。"></p>
+    </form>
+    <ul class="fitxes">
+      <li data-t="partner" data-i="0" data-s="serveis" data-q="aquamiga aigua agua water filtre filtro filter casa hogar home 净水 合作伙伴 serveis i llar servicios y services and 服务与家居"><a href="https://anafernandezduran78-dev.github.io/partnersaquamiga/"><span class="rajola"><img src="/assets/partners/aquamiga.png" alt="" loading="lazy"></span><b>Aquamiga</b><span class="sector">服务与家居</span><span class="veure">查看页面</span></a></li>
+      <li data-t="partner" data-i="9" data-s="salut" data-q="your beauty corner parafarmacia perfumeria drogueria cosmetica perfumery 美容 香水 合作伙伴 salut i bellesa salud y belleza health and 健康与美容"><a href="/your-beauty-corner/"><span class="rajola"><img src="/assets/partners/catalog/your-beauty-corner.png" alt="" loading="lazy"></span><b>Your Beauty Corner</b><span class="sector">健康与美容</span><span class="veure">查看页面</span></a></li>
+      <li data-t="partner" data-i="18" data-s="" data-q="enlaza 合作伙伴"><a href="/partners/enlaza/"><span class="rajola"><img src="/assets/partners/catalog/enlaza.png" alt="" loading="lazy"></span><b>Enlaza</b><span class="veure">查看页面</span></a></li>
+      <li data-t="partner" data-i="21" data-s="salut" data-q="clinica bac de roda dentista dental dentist 牙医 牙科 合作伙伴 salut i bellesa salud y belleza health and beauty 健康与美容"><a href="/bac-de-roda/"><span class="rajola"><img src="/assets/partners/clinica-dental-bac-de-roda.png" alt="" loading="lazy"></span><b>Clínica Bac de Roda</b><span class="sector">健康与美容</span><span class="veure">查看页面</span></a></li>
+      <li data-t="partner" data-i="1" data-s="menjar esport" data-q="oshee beguda bebida drink isotonica 饮料 合作伙伴 restauracio i alimentacio restauracion y alimentacion food and 餐饮与食品 esport deporte sport 体育"><span class="rajola"><img src="/assets/partners/catalog/oshee.png" alt="" loading="lazy"></span><b>OSHEE</b><span class="sector">餐饮与食品</span></li>
+      <li data-t="partner" data-i="2" data-s="comerc" data-q="eix clot botigues tiendas shops barri barrio associacio comerciants 商店 合作伙伴 comerc i entitats comercio y entidades retail and associations 商业与社团"><span class="rajola"><img src="/assets/partners/eix-clot.png" alt="" loading="lazy"></span><b>Eix Clot</b><span class="sector">商业与社团</span></li>
+      <li data-t="partner" data-i="3" data-s="comerc" data-q="eix comercial sant marti botigues tiendas shops barri barrio associacio comerciants 商店 合作伙伴 comerc i entitats comercio y entidades retail and associations 商业与社团"><span class="rajola"><img src="/assets/partners/eix-comercial-sant-marti.png" alt="" loading="lazy"></span><b>Eix Comercial Sant Martí</b><span class="sector">商业与社团</span></li>
+      <li data-t="partner" data-i="4" data-s="comerc" data-q="encants glories mercat mercado market dels 市场 合作伙伴 comerc i entitats comercio y entidades retail and associations 商业与社团"><span class="rajola"><img src="/assets/partners/catalog/encants-glories.png" alt="" loading="lazy"></span><b>Encants Glòries</b><span class="sector">商业与社团</span></li>
+      <li data-t="partner" data-i="5" data-s="comerc" data-q="fundacio mullor fundacion foundation social 基金会 合作伙伴 comerc i entitats comercio y entidades retail and associations 商业与社团"><span class="rajola"><img src="/assets/partners/fundacio-mullor.png" alt="" loading="lazy"></span><b>Fundació Mullor</b><span class="sector">商业与社团</span></li>
+      <li data-t="partner" data-i="6" data-s="serveis" data-q="romeo abogados advocats lawyers dret derecho legal 律师 合作伙伴 serveis i llar servicios y hogar services and home 服务与家居"><span class="rajola"><img src="/assets/partners/romeo-abogados.png" alt="" loading="lazy"></span><b>Romeo Abogados</b><span class="sector">服务与家居</span></li>
+      <li data-t="partner" data-i="7" data-s="comerc" data-q="westfield glories centre comercial centro shopping botigues tiendas 商场 合作伙伴 comerc i entitats comercio y entidades retail and associations 商业与社团"><span class="rajola"><img src="/assets/partners/westfield-glories.png" alt="" loading="lazy"></span><b>Westfield Glòries</b><span class="sector">商业与社团</span></li>
+      <li data-t="partner" data-i="8" data-s="comerc" data-q="loteria clot lottery administracio 彩票 合作伙伴 comerc i entitats comercio y entidades retail and associations 商业与社团"><span class="rajola"><img src="/assets/partners/catalog/loteria-clot.png" alt="" loading="lazy"></span><b>Loteria Clot</b><span class="sector">商业与社团</span></li>
+      <li data-t="partner" data-i="10" data-s="esport" data-q="gbk globasket basquet baloncesto basketball torneig torneo tournament 篮球 比赛 合作伙伴 esport deporte sport 体育"><span class="rajola"><img src="/assets/partners/gbk-globabasket.png" alt="" loading="lazy"></span><b>GBK · Globasket</b><span class="sector">体育</span></li>
+      <li data-t="partner" data-i="11" data-s="esport" data-q="panteres grogues club lgtbi lgtbiq diversitat diversidad 俱乐部 合作伙伴 esport deporte sport 体育"><span class="rajola"><img src="/assets/partners/panteres-grogues.png" alt="" loading="lazy"></span><b>Panteres Grogues</b><span class="sector">体育</span></li>
+      <li data-t="partner" data-i="12" data-s="esport" data-q="time chamber basquet baloncesto basketball academia entrenament entrenamiento training 篮球 训练 合作伙伴 esport deporte sport 体育"><span class="rajola"><img src="/assets/partners/time-chamber.png" alt="" loading="lazy"></span><b>Time Chamber</b><span class="sector">体育</span></li>
+      <li data-t="partner" data-i="13" data-s="esport" data-q="wilson basquet baloncesto basketball pilota balon ball material 篮球 合作伙伴 esport deporte sport 体育"><span class="rajola"><img src="/assets/partners/catalog/wilson.png" alt="" loading="lazy"></span><b>Wilson</b><span class="sector">体育</span></li>
+      <li data-t="partner" data-i="14" data-s="educacio" data-q="today school angles ingles english idiomes idiomas academia escola escuela 英语 合作伙伴 educacio educacion education 教育"><span class="rajola"><img src="/assets/partners/catalog/today-school.png" alt="" loading="lazy"></span><b>Today School</b><span class="sector">教育</span></li>
+      <li data-t="partner" data-i="15" data-s="educacio" data-q="esei escola negocis escuela negocios business school universitat 商学院 合作伙伴 educacio educacion education 教育"><span class="rajola"><img src="/assets/partners/catalog/esei.png" alt="" loading="lazy"></span><b>ESEI</b><span class="sector">教育</span></li>
+      <li data-t="partner" data-i="16" data-s="menjar" data-q="melosa hamburgueseria hamburgueses hamburguesas burger restaurant restaurante menjar comida food 汉堡 餐厅 合作伙伴 restauracio i alimentacio restauracion y alimentacion and drink 餐饮与食品"><span class="rajola"><img src="/assets/partners/melosa-hamburgueseria.png" alt="" loading="lazy"></span><b>Melosa</b><span class="sector">餐饮与食品</span></li>
+      <li data-t="partner" data-i="17" data-s="cultura menjar" data-q="ovella negra bar cerveseria cerveceria oci ocio leisure 酒吧 啤酒 合作伙伴 cultura i y culture and 文化与休闲 restauracio alimentacio restauracion alimentacion food drink 餐饮与食品"><span class="rajola"><img src="/assets/partners/ovella-negra.png" alt="" loading="lazy"></span><b>Ovella Negra</b><span class="sector">文化与休闲</span></li>
+      <li class="dk" data-t="partner" data-i="19" data-s="serveis" data-q="manual colors impressio impresion printing gran format lones lonas retolacio 印刷 合作伙伴 serveis i llar servicios y hogar services and home 服务与家居"><span class="rajola"><img src="/assets/partners/manual-colors.png" alt="" loading="lazy"></span><b>Manual Colors</b><span class="sector">服务与家居</span></li>
+      <li data-t="partner" data-i="20" data-s="salut" data-q="armand optics optica ulleres gafas glasses optician 眼镜 验光 合作伙伴 salut i bellesa salud y belleza health and beauty 健康与美容"><span class="rajola"><img src="/assets/partners/armand-optics.png" alt="" loading="lazy"></span><b>Armand Òptics</b><span class="sector">健康与美容</span></li>
+      <li class="dk" data-t="partner" data-i="22" data-s="salut esport" data-q="compex electroestimulacio electroestimulacion recuperacio recuperacion 电刺激 恢复 合作伙伴 salut i bellesa salud y belleza health and beauty 健康与美容 esport deporte sport 体育"><span class="rajola"><img src="/assets/partners/catalog/compex.png" alt="" loading="lazy"></span><b>Compex</b><span class="sector">健康与美容</span></li>
+      <li data-t="partner" data-i="23" data-s="salut" data-q="elite bags up bosses bolsas maletins maletines sanitari sanitario medical 医疗包 合作伙伴 salut i bellesa salud y belleza health and beauty 健康与美容"><span class="rajola"><img src="/assets/partners/catalog/elite-bags.png" alt="" loading="lazy"></span><b>Elite Bags / Bags Up</b><span class="sector">健康与美容</span></li>
+      <li data-t="partner" data-i="24" data-s="salut" data-q="nova farmacia clot pharmacy 药房 合作伙伴 salut i bellesa salud y belleza health and beauty 健康与美容"><span class="rajola"><img src="/assets/partners/catalog/nova-farmacia-clot.png" alt="" loading="lazy"></span><b>Nova Farmàcia Clot</b><span class="sector">健康与美容</span></li>
+      <li data-t="partner" data-i="25" data-s="tecnologia" data-q="euno display pantalles pantallas screens cartelleria digital 屏幕 合作伙伴 tecnologia technology 科技"><span class="rajola"><img src="/assets/partners/catalog/euno-display.png" alt="" loading="lazy"></span><b>EUNO Display</b><span class="sector">科技</span></li>
+      <li data-t="partner" data-i="26" data-s="serveis" data-q="foto jane fotografia photo estudi estudio fotograf 摄影 照相 合作伙伴 serveis i llar servicios y hogar services and home 服务与家居"><span class="rajola"><img src="/assets/partners/foto-jane.png" alt="" loading="lazy"></span><b>Foto Jané</b><span class="sector">服务与家居</span></li>
+      <li data-t="partner" data-i="27" data-s="tecnologia" data-q="instax fujifilm camera camara fotografia foto photo instantania 相机 摄影 合作伙伴 tecnologia technology 科技"><span class="rajola"><img src="/assets/partners/instax-fujifilm.png" alt="" loading="lazy"></span><b>Instax Fujifilm</b><span class="sector">科技</span></li>
+      <li data-t="partner" data-i="28" data-s="tecnologia" data-q="roamix esim dades datos data viatge viaje travel mobil movil 旅行 流量 合作伙伴 tecnologia technology 科技"><span class="rajola"><img src="/assets/partners/catalog/roamix.png" alt="" loading="lazy"></span><b>Roamix</b><span class="sector">科技</span></li>
+      <li data-t="partner" data-i="29" data-s="tecnologia" data-q="zoho software crm gestio gestion 软件 合作伙伴 tecnologia technology 科技"><span class="rajola"><img src="/assets/partners/catalog/zoho.png" alt="" loading="lazy"></span><b>Zoho</b><span class="sector">科技</span></li>
+      <li data-t="partner" data-i="30" data-s="tecnologia" data-q="salesforce software crm gestio gestion 软件 合作伙伴 tecnologia technology 科技"><span class="rajola"><img src="/assets/partners/catalog/salesforce.png" alt="" loading="lazy"></span><b>Salesforce</b><span class="sector">科技</span></li>
+      <li data-t="partner" data-i="31" data-s="tecnologia" data-q="claude ia ai intelligencia artificial inteligencia anthropic 人工智能 合作伙伴 tecnologia technology 科技"><span class="rajola"><img src="/assets/partners/catalog/anthropic.png" alt="" loading="lazy"></span><b>Claude</b><span class="sector">科技</span></li>
+      <li data-t="partner" data-i="32" data-s="esport" data-q="gbk teamswear roba ropa equipacio equipacion samarreta camiseta kit 球衣 服装 合作伙伴 esport deporte sport 体育"><span class="rajola"><img src="/assets/partners/catalog/gbk-teamswear.png" alt="" loading="lazy"></span><b>GBK Teamswear</b><span class="sector">体育</span></li>
+      <li class="dk" data-t="collab" data-s="esport salut" data-q="onlywell tape cinta embenat vendaje 胶带 合作方 esport deporte sport 体育 salut i bellesa salud y belleza health and beauty 健康与美容"><a href="/onlywell/"><span class="rajola"><img src="/assets/marques/onlywell.webp" alt="" loading="lazy"></span><b>Onlywell</b><span class="sector">体育</span><span class="veure">查看页面</span></a></li>
+      <li data-t="collab" data-s="cultura" data-q="editorial mediterrania llibres libros books 图书 合作方 cultura i oci y ocio culture and leisure 文化与休闲"><span class="rajola"><img src="/assets/marques/editorial-mediterrania.png" alt="" loading="lazy"></span><b>Editorial Mediterrània</b><span class="sector">文化与休闲</span></li>
+      <li data-t="collab" data-s="cultura" data-q="acuarela discos musica music discografica label 音乐 合作方 cultura i oci y ocio culture and leisure 文化与休闲"><span class="rajola"><img src="/assets/marques/acuarela-discos.png" alt="" loading="lazy"></span><b>Acuarela Discos</b><span class="sector">文化与休闲</span></li>
+      <li data-t="collab" data-s="cultura" data-q="kasba music musica discografica label concerts conciertos 音乐 合作方 cultura i oci y ocio culture and leisure 文化与休闲"><span class="rajola"><img src="/assets/marques/kasba-music.svg" alt="" loading="lazy"></span><b>Kasba Music</b><span class="sector">文化与休闲</span></li>
+      <li data-t="collab" data-s="salut esport" data-q="fisaude fisioterapia fisio physiotherapy material medic medico 理疗 合作方 salut i bellesa salud y belleza health and beauty 健康与美容 esport deporte sport 体育"><span class="rajola"><img src="/assets/marques/fisaude.png" alt="" loading="lazy"></span><b>Fisaude</b><span class="sector">健康与美容</span></li>
+      <li data-t="collab" data-s="" data-q="kamiiso 合作方"><span class="rajola"><img src="/assets/marques/kamiiso.png" alt="" loading="lazy"></span><b>Kamiiso</b></li>
+      <li class="dk" data-t="collab" data-s="" data-q="armony 合作方"><span class="rajola"><img src="/assets/marques/armony.png" alt="" loading="lazy"></span><b>Armony</b></li>
+      <li class="dk" data-t="collab" data-s="salut" data-q="fardi laboratori laboratorio farmaceutic farmaceutico pharma 制药 合作方 salut i bellesa salud y belleza health and beauty 健康与美容"><span class="rajola"><img src="/assets/marques/fardi.png" alt="" loading="lazy"></span><b>FARDI</b><span class="sector">健康与美容</span></li>
+      <li data-t="collab" data-s="cultura" data-q="duomo ediciones llibres libros books editorial 图书 合作方 cultura i oci y ocio culture and leisure 文化与休闲"><span class="rajola"><img src="/assets/marques/duomo-ediciones.png" alt="" loading="lazy"></span><b>Duomo Ediciones</b><span class="sector">文化与休闲</span></li>
+      <li data-t="collab" data-s="tecnologia" data-q="bluetti energia bateria battery solar portatil 电池 能源 合作方 tecnologia technology 科技"><span class="rajola"><img src="/assets/marques/bluetti.jpg" alt="" loading="lazy"></span><b>BLUETTI</b><span class="sector">科技</span></li>
+      <li data-t="collab" data-s="" data-q="frutitas 合作方"><span class="rajola"><img src="/assets/marques/frutitas.webp" alt="" loading="lazy"></span><b>Frutitas</b></li>
+      <li data-t="collab" data-s="cultura" data-q="aloud music musica discografica label 音乐 合作方 cultura i oci y ocio culture and leisure 文化与休闲"><span class="rajola"><img src="/assets/marques/aloud-music.jpg" alt="" loading="lazy"></span><b>Aloud Music</b><span class="sector">文化与休闲</span></li>
+      <li data-t="collab" data-s="cultura" data-q="four points hotel sheraton allotjament alojamiento 酒店 合作方 cultura i oci y ocio culture and leisure 文化与休闲"><span class="rajola"><img src="/assets/marques/four-points.jpg" alt="" loading="lazy"></span><b>Four Points</b><span class="sector">文化与休闲</span></li>
+      <li data-t="collab" data-s="serveis" data-q="stikets etiquetes etiquetas labels roba ropa escola 标签 合作方 serveis i llar servicios y hogar services and home 服务与家居"><span class="rajola"><img src="/assets/marques/stikets.png" alt="" loading="lazy"></span><b>Stikets</b><span class="sector">服务与家居</span></li>
+      <li data-t="collab" data-s="salut" data-q="clinica podologica m o podologia podoleg podologo peus pies feet podiatry 足科 合作方 salut i bellesa salud y belleza health and beauty 健康与美容"><span class="rajola"><img src="/assets/marques/clinica-podologica-mo.jpg" alt="" loading="lazy"></span><b>Clínica Podològica M.O.</b><span class="sector">健康与美容</span></li>
+      <li data-t="collab" data-s="esport menjar" data-q="keepgoing nutricio nutricion esportiva deportiva nutrition 运动营养 合作方 esport deporte sport 体育 restauracio i alimentacio restauracion y alimentacion food and drink 餐饮与食品"><span class="rajola"><img src="/assets/marques/keepgoing.png" alt="" loading="lazy"></span><b>Keepgoing</b><span class="sector">体育</span></li>
+      <li class="dk" data-t="collab" data-s="esport" data-q="todotrofeo trofeus trofeos trophies medalles medallas 奖杯 合作方 esport deporte sport 体育"><span class="rajola"><img src="/assets/marques/todotrofeo.webp" alt="" loading="lazy"></span><b>Todotrofeo</b><span class="sector">体育</span></li>
+      <li data-t="collab" data-s="serveis" data-q="bayeco neteja limpieza cleaning 清洁 合作方 serveis i llar servicios y hogar services and home 服务与家居"><span class="rajola"><img src="/assets/marques/bayeco.jpg" alt="" loading="lazy"></span><b>Bayeco</b><span class="sector">服务与家居</span></li>
+      <li data-t="collab" data-s="menjar" data-q="quely galetes galletas crackers biscuits menjar comida food 饼干 合作方 restauracio i alimentacio restauracion y alimentacion and drink 餐饮与食品"><span class="rajola"><img src="/assets/marques/quely.png" alt="" loading="lazy"></span><b>Quely</b><span class="sector">餐饮与食品</span></li>
+    </ul>
+    <div class="buit" hidden>
+      <p>没有符合条件的品牌。</p>
+      <button type="button" class="btn ghost">清除筛选</button>
+    </div>
+  </div>
+</section>
+
+<section class="paper vincles">
+  <div class="wrap">
+    <div class="head">
       <h2>两种<br>合作形式</h2>
     </div>
     <div class="groups">
@@ -259,46 +458,11 @@
         <p>提供产品、服务、折扣、门票或抽奖奖品的品牌。以实物交换为主，不含资金赞助。</p>
       </article>
     </div>
-    <p class="eyebrow logos-h">合作伙伴</p>
-    <ul class="logos">
-      <li><a href="https://anafernandezduran78-dev.github.io/partnersaquamiga/"><img src="/assets/partners/aquamiga.png" alt="Aquamiga" loading="lazy"></a></li>
-      <li><a href="/your-beauty-corner/"><img src="/assets/partners/catalog/your-beauty-corner.png" alt="Your Beauty Corner" loading="lazy"></a></li>
-      <li><a href="/bac-de-roda/"><img src="/assets/partners/clinica-dental-bac-de-roda.png" alt="Clínica Bac de Roda" loading="lazy"></a></li>
-      <li><img src="/assets/partners/catalog/oshee.png" alt="OSHEE" loading="lazy"></li>
-      <li><img src="/assets/partners/eix-clot.png" alt="Eix Clot" loading="lazy"></li>
-      <li><img src="/assets/partners/eix-comercial-sant-marti.png" alt="Eix Comercial Sant Martí" loading="lazy"></li>
-      <li><img src="/assets/partners/catalog/encants-glories.png" alt="Encants Glòries" loading="lazy"></li>
-      <li><img src="/assets/partners/fundacio-mullor.png" alt="Fundació Mullor" loading="lazy"></li>
-      <li><img src="/assets/partners/romeo-abogados.png" alt="Romeo Abogados" loading="lazy"></li>
-      <li><img src="/assets/partners/westfield-glories.png" alt="Westfield Glòries" loading="lazy"></li>
-      <li><img src="/assets/partners/catalog/loteria-clot.png" alt="Loteria Clot" loading="lazy"></li>
-      <li><img src="/assets/partners/gbk-globabasket.png" alt="GBK · Globasket" loading="lazy"></li>
-      <li><img src="/assets/partners/panteres-grogues.png" alt="Panteres Grogues" loading="lazy"></li>
-      <li><img src="/assets/partners/time-chamber.png" alt="Time Chamber" loading="lazy"></li>
-      <li><img src="/assets/partners/catalog/wilson.png" alt="Wilson" loading="lazy"></li>
-      <li><img src="/assets/partners/catalog/today-school.png" alt="Today School" loading="lazy"></li>
-      <li><img src="/assets/partners/catalog/esei.png" alt="ESEI" loading="lazy"></li>
-      <li><img src="/assets/partners/melosa-hamburgueseria.png" alt="Melosa" loading="lazy"></li>
-      <li><img src="/assets/partners/ovella-negra.png" alt="Ovella Negra" loading="lazy"></li>
-      <li><img src="/assets/partners/catalog/enlaza.png" alt="Enlaza" loading="lazy"></li>
-      <li><img src="/assets/partners/manual-colors.png" alt="Manual Colors" loading="lazy"></li>
-      <li><img src="/assets/partners/armand-optics.png" alt="Armand Òptics" loading="lazy"></li>
-      <li><img src="/assets/partners/catalog/compex.png" alt="Compex" loading="lazy"></li>
-      <li><img src="/assets/partners/catalog/elite-bags.png" alt="Elite Bags / Bags Up" loading="lazy"></li>
-      <li><img src="/assets/partners/catalog/nova-farmacia-clot.png" alt="Nova Farmàcia Clot" loading="lazy"></li>
-      <li><img src="/assets/partners/catalog/euno-display.png" alt="EUNO Display" loading="lazy"></li>
-      <li><img src="/assets/partners/foto-jane.png" alt="Foto Jané" loading="lazy"></li>
-      <li><img src="/assets/partners/instax-fujifilm.png" alt="Instax Fujifilm" loading="lazy"></li>
-      <li><img src="/assets/partners/catalog/roamix.png" alt="Roamix" loading="lazy"></li>
-      <li><img src="/assets/partners/catalog/zoho.png" alt="Zoho" loading="lazy"></li>
-      <li><img src="/assets/partners/catalog/salesforce.png" alt="Salesforce" loading="lazy"></li>
-      <li><img src="/assets/partners/catalog/anthropic.png" alt="Claude" loading="lazy"></li>
-      <li><img src="/assets/partners/catalog/gbk-teamswear.png" alt="GBK Teamswear" loading="lazy"></li>
-    </ul>
     <p class="eyebrow logos-h">合作伙伴落地页</p>
     <p class="btns landings-menu">
       <a class="btn ghost" href="https://anafernandezduran78-dev.github.io/partnersaquamiga/">Aquamiga</a>
       <a class="btn ghost" href="/your-beauty-corner/">Your Beauty Corner</a>
+      <a class="btn ghost" href="/partners/enlaza/">Enlaza</a>
       <a class="btn ghost" href="/bac-de-roda/">Clínica Bac de Roda</a>
       <a class="btn ghost" href="/onlywell/">Onlywell</a>
     </p>
@@ -324,28 +488,6 @@
       <li><b>Your Beauty Corner</b> <a href="https://www.instagram.com/your_beauty_corner_s.l/" target="_blank" rel="noopener">Instagram</a></li>
       <li><b>Nova Farmàcia Clot</b> <a href="https://www.instagram.com/novafarmaciaclot/" target="_blank" rel="noopener">Instagram</a></li>
       <li><b>Time Chamber</b> <a href="https://www.instagram.com/timechamber_es/" target="_blank" rel="noopener">Instagram</a></li>
-    </ul>
-    <p class="eyebrow logos-h">合作方</p>
-    <ul class="logos">
-      <li><a href="/onlywell/"><img src="/assets/marques/onlywell.webp" alt="Onlywell" loading="lazy"></a></li>
-      <li><img src="/assets/marques/editorial-mediterrania.png" alt="Editorial Mediterrània" loading="lazy"></li>
-      <li><img src="/assets/marques/acuarela-discos.png" alt="Acuarela Discos" loading="lazy"></li>
-      <li><img src="/assets/marques/kasba-music.svg" alt="Kasba Music" loading="lazy"></li>
-      <li><img src="/assets/marques/fisaude.png" alt="Fisaude" loading="lazy"></li>
-      <li><img src="/assets/marques/kamiiso.png" alt="Kamiiso" loading="lazy"></li>
-      <li class="dk"><img src="/assets/marques/armony.png" alt="Armony" loading="lazy"></li>
-      <li class="dk"><img src="/assets/marques/fardi.png" alt="FARDI" loading="lazy"></li>
-      <li><img src="/assets/marques/duomo-ediciones.png" alt="Duomo Ediciones" loading="lazy"></li>
-      <li><img src="/assets/marques/bluetti.jpg" alt="BLUETTI" loading="lazy"></li>
-      <li><img src="/assets/marques/frutitas.webp" alt="Frutitas" loading="lazy"></li>
-      <li><img src="/assets/marques/aloud-music.jpg" alt="Aloud Music" loading="lazy"></li>
-      <li><img src="/assets/marques/four-points.jpg" alt="Four Points" loading="lazy"></li>
-      <li><img src="/assets/marques/stikets.png" alt="Stikets" loading="lazy"></li>
-      <li><img src="/assets/marques/clinica-podologica-mo.jpg" alt="Clínica Podològica M.O." loading="lazy"></li>
-      <li><img src="/assets/marques/keepgoing.png" alt="Keepgoing" loading="lazy"></li>
-      <li><img src="/assets/marques/todotrofeo.webp" alt="Todotrofeo" loading="lazy"></li>
-      <li><img src="/assets/marques/bayeco.jpg" alt="Bayeco" loading="lazy"></li>
-      <li><img src="/assets/marques/quely.png" alt="Quely" loading="lazy"></li>
     </ul>
   </div>
 </section>
