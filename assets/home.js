@@ -152,9 +152,8 @@
     const MANS = [[0.4472,0.2725,0.0378],[0.4472,0.2725,0.0378],[0.4472,0.2725,0.0378],[0.4472,0.2725,0.0378],[0.4471,0.2735,0.0377],[0.4468,0.2797,0.0376],[0.446,0.2941,0.0374],[0.4449,0.3178,0.037],[0.4433,0.3502,0.0364],[0.4414,0.3891,0.0356],[0.4391,0.4318,0.0348],[0.4367,0.4752,0.034],[0.4341,0.5168,0.0331],[0.4315,0.5541,0.0324],[0.4287,0.5857,0.0318],[0.4258,0.6108,0.0313],[0.4228,0.6292,0.031],[0.4195,0.6416,0.0309],[0.4159,0.649,0.031],[0.412,0.6535,0.0311],[0.4078,0.6578,0.0313],[0.4033,0.6624,0.0315],[0.3984,0.6674,0.0317],[0.3933,0.6726,0.0319],[0.3878,0.6782,0.0322],[0.3821,0.6841,0.0324],[0.3761,0.6903,0.0327],[0.3698,0.6967,0.033],[0.3633,0.7034,0.0332],[0.3566,0.7104,0.0335],[0.3497,0.7175,0.0338],[0.3427,0.7245,0.0341],[0.3354,0.7297,0.0345],[0.3278,0.7318,0.035],[0.32,0.7298,0.0355],[0.3118,0.7228,0.0362],[0.3033,0.7105,0.037],[0.2946,0.6927,0.0379],[0.2856,0.6694,0.0389],[0.2766,0.6411,0.0399],[0.2676,0.6087,0.041]];
     const hero = $(".hero"), tir = $(".tir"), pla = $(".pla", tir), bola = $(".bola", tir), llum = $(".guspires", tir);
     const jug = $(".jug", tir), pilota = $(".pilota", tir), fons = $(".fons", tir), text = $(".tir-text", tir);
-    const equip = $(".equip"), tira = $(".tira"), fitxes = $$(".fitxa", tira);
-    const barri = $(".barri"), album = $$(".album figure", barri), mon = $(".mon"), llista = $(".ciutats", mon), ciutats = $$("li", llista);
-    album.forEach(f => f.v = +getComputedStyle(f).getPropertyValue("--v") || 1);
+    const tira = $(".tira"), fitxes = $$(".fitxa", tira);
+    const album = $$(".album figure").map(f => [f, $("img", f)]), llista = $(".ciutats"), ciutats = $$("li", llista);
     const peu = $(".peu"), num = $("b i", peu), nom = $(".nom", peu), noms = hero.dataset.noms.split("|");
     const escenes = $$("[data-escena]", hero);
     const cb = bola.getContext("2d"), cl = llum.getContext("2d");
@@ -163,15 +162,17 @@
     let W, H, dpr, dret, joc = "", ara = 0, temps = 0, peticio = 0, visible = true, actual = -1, darrer = "";
     let abans = 0, rx = 0, ry = 0, vx = 0, vy = 0;                 // punter: paral·laxi suau
     let torn = 0, blobs = [], mapes = new Map(), oberts = new Set();
+    let mides = null, qual = 1, lentes = 0;                          // posicions desades i qualitat segons l'aparell
     let nitid = null, buscant = -1, repos = 0, lent = false;          // el fotograma a 2560 que es posa quan el scroll s'atura
 
     jug.hidden = pilota.hidden = false;
 
     function mida() {
       W = pla.clientWidth; H = pla.clientHeight; dret = W < H;
-      dpr = Math.min(devicePixelRatio || 1, 2);
+      dpr = Math.min(devicePixelRatio || 1, 2) * qual;
       for (const c of [bola, llum]) { const k = c === llum ? (matchMedia("(pointer: coarse)").matches ? 1 : Math.min(dpr, 1.5)) : dpr; c.width = Math.round(W * k); c.height = Math.round(H * k); }
       cb.imageSmoothingQuality = "high";
+      mides = { fitxes: fitxes.map(f => f.offsetLeft + f.offsetWidth / 2), ciutats: ciutats.map(c => c.offsetTop - ciutats[0].offsetTop) };
       const nou = dret && W < 700 ? "m" : "d";
       if (nou !== joc) { joc = nou; carrega(); }
       darrer = ""; demana();
@@ -319,13 +320,22 @@
       }
     }
 
+    // Part del recorregut feta; «cua» són les pantalles que l'escena passa fixa sense comptar.
+    const fet = (r, cua) => entre(-r.top / Math.max(1, r.height - H * cua), 0, 1);
+    // Passos amb pausa: el mateix ritme per a les fotos i per a les ciutats.
+    const passos = (q, n) => { q *= n - 1; const i = Math.min(n - 2, Math.floor(q)); return [i, suau(q - i, .2, .8)]; };
+
     function pas(t) {
       peticio = 0;
-      const dt = Math.min(50, t - temps || 16); temps = t;
-      const r = tir.getBoundingClientRect(), volta = r.height - H, y = entre(-r.top / volta, 0, 1);
-      if (r.bottom > 0) {
+      const cru = t - temps, dt = Math.min(50, cru || 16); temps = t;
+      // Aparell que no arriba a 40 imatges per segon: menys píxels, moviment fluid.
+      if (cru < 200) lentes = entre(lentes + (cru > 25 ? 1 : -1), 0, 30);
+      if (lentes === 30 && qual > .5) { qual *= .75; lentes = 0; mida(); }
+      const [r, e, b, m] = escenes.map(s => s.getBoundingClientRect());
+      if (e.top > 0) {
+        const y = fet(r, 1.4);
         const vol = y * (N - 1);
-        ara = Math.abs(vol - ara) < .02 ? vol : ara + (vol - ara) * (1 - Math.exp(-dt / 90));
+        ara = Math.abs(vol - ara) < .02 ? vol : ara + (vol - ara) * (1 - Math.exp(-dt / 45));
         rx += (vx - rx) * .05; ry += (vy - ry) * .05;
         const V = vista(ara), s0 = suau(ara, 0, 22);
         V.x += -rx * 10 + Math.sin(t * .0005) * 3; V.y += -ry * 6 + Math.sin(t * .0007) * 3;
@@ -341,31 +351,30 @@
         text.style.visibility = o ? "" : "hidden";
         pinta(V, ara, dt); guspires(dt, V, ara);
       }
-      const e = equip.getBoundingClientRect();
-      if (e.top < H && e.bottom > 0) {
-        const q = entre(-e.top / (e.height - H), 0, 1), llarg = tira.scrollWidth - W;
-        tira.style.transform = `translateX(${(-q * llarg - entre(e.top / H, 0, 1) * -W * .35).toFixed(1)}px)`;
-        for (const f of fitxes) {
-          const c = f.getBoundingClientRect(), d = (c.left + c.width / 2 - W / 2) / W;
+      if (e.top < H && b.top > 0) {
+        const x = -fet(e, 2) * (mides.fitxes.at(-1) - W / 2) + entre(e.top / H, 0, 1) * W * .2;
+        tira.style.transform = `translateX(${x.toFixed(1)}px)`;
+        fitxes.forEach((f, i) => {
+          const d = (x + mides.fitxes[i] - W / 2) / W;
           if (Math.abs(d) < 1.2) { f.style.setProperty("--n", (-d * W * .16).toFixed(1) + "px"); f.style.setProperty("--j", (d * W * .10).toFixed(1) + "px"); }
-        }
+        });
       }
-      const b = barri.getBoundingClientRect();
-      if (b.top < H && b.bottom > 0) {
-        const q = entre(-b.top / (b.height - H), 0, 1);
-        for (const f of album) f.style.transform = `translateY(${(-q * 2.42 * H * f.v).toFixed(1)}px)`;
+      if (b.top < H && m.top > 0) {
+        const [i, k] = passos(fet(b, 2), album.length);
+        album.forEach(([f, im], o) => {                     // cada foto puja i tapa l'anterior, mai el títol
+          const v = o <= i ? 1 : o === i + 1 ? k : 0;
+          if (o) f.style.clipPath = `inset(${((1 - v) * 100).toFixed(2)}% 0 0)`;
+          im.style.transform = `translateY(${((1 - v) * 14 - (o === i ? k * 8 : 0)).toFixed(2)}%)`;
+        });
       }
-      const m = mon.getBoundingClientRect();
       if (m.top < H && m.bottom > 0) {
-        const q = entre(-m.top / (m.height - H), 0, 1) * (ciutats.length - 1), i = Math.floor(q), k = suau(q - i, .25, .85);
-        const y = c => ciutats[Math.min(ciutats.length - 1, c)].offsetTop - ciutats[0].offsetTop;
-        llista.style.transform = `translateY(${(-mescla(y(i), y(i + 1), k)).toFixed(1)}px)`;
+        const [i, k] = passos(fet(m, 1), ciutats.length);
+        llista.style.transform = `translateY(${(-mescla(mides.ciutats[i], mides.ciutats[i + 1], k)).toFixed(1)}px)`;
         ciutats.forEach((c, o) => c.classList.toggle("ara", o === i + (k > .5)));
       }
       let n = 0;
-      escenes.forEach((s, i) => { if (s.getBoundingClientRect().top < H * .5) n = i; });
-      const sr = escenes[n].getBoundingClientRect();
-      peu.style.setProperty("--q", entre(-sr.top / Math.max(1, sr.height - H), 0, 1).toFixed(4));
+      [r, e, b, m].forEach((s, i) => { if (s.top < H - 56) n = i; });
+      peu.style.setProperty("--q", fet([r, e, b, m][n], n < 3 ? 2 : 1).toFixed(4));
       if (n !== actual) { actual = n; num.textContent = "0" + (n + 1); nom.textContent = noms[n]; peu.className = "peu " + escenes[n].dataset.escena; }
       demana();
     }
@@ -375,5 +384,11 @@
     new IntersectionObserver(([ev]) => { visible = ev.isIntersecting; demana(); }).observe(hero);
     document.addEventListener("visibilitychange", demana);
     new ResizeObserver(mida).observe(pla);
+    document.fonts?.ready.then(mida);
+    // «Baixa» porta a l'escena següent; des de l'última, al cercador.
+    $(".baixa", peu).addEventListener("click", ev => {
+      const s = escenes[actual + 1];
+      if (s) { ev.preventDefault(); scrollTo({ top: s.getBoundingClientRect().top + scrollY, behavior: quiet.matches ? "auto" : "smooth" }); }
+    });
   }
 })();
