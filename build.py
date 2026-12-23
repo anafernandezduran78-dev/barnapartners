@@ -29,7 +29,7 @@ OG_LOCALE = {"ca": "ca_ES", "es": "es_ES", "en": "en_GB", "zh": "zh_CN"}
 T = {
     "ca": {
         "title": "Partners i col·laboradors | CB Grup Barna",
-        "description": "Qui acompanya el CB Grup Barna: 33 partners i 54 col·laboradors del club de bàsquet del Clot i Sant Martí, Barcelona, i els avantatges per a les famílies.",
+        "description": "Qui acompanya el CB Grup Barna: 33 partners i 52 col·laboradors del club de bàsquet del Clot i Sant Martí, Barcelona, i els avantatges per a les famílies.",
         "eyebrow": "Partners i col·laboradors · Ser Barna",
         "h1": 'Qui fa<br>possible<br><em>el Barna</em>',
         "lead": "Empreses i marques que acompanyen el club de bàsquet del Clot i Sant Martí. Els partners hi aporten suport econòmic; els col·laboradors, producte, serveis i premis. Totes tenen un vincle directe amb les famílies del club.",
@@ -55,7 +55,7 @@ T = {
             ("Qui són els partners del CB Grup Barna?",
              "Els partners són 33 patrocinadors que aporten una contribució econòmica al club. Si a més cedeixen producte o premis, continuen en aquest grup."),
             ("Què és un col·laborador?",
-             "Un col·laborador és una de les 54 marques que aporta productes, serveis, descomptes, entrades o premis per a sorteigs. És un intercanvi en espècie, sense patrocini econòmic."),
+             "Un col·laborador és una de les 52 marques que aporta productes, serveis, descomptes, entrades o premis per a sorteigs. És un intercanvi en espècie, sense patrocini econòmic."),
             ("Quins avantatges tenen les famílies del club?",
              "Les famílies del CB Grup Barna tenen accés a ofertes exclusives de les marques partners i col·laboradores. Cada marca tindrà la seva fitxa amb l'avantatge detallat."),
             ("Com em puc fer partner o col·laborador?",
@@ -70,7 +70,7 @@ T = {
     },
     "es": {
         "title": "Partners y colaboradores | CB Grup Barna",
-        "description": "Quién acompaña al CB Grup Barna: 33 partners y 54 colaboradores del club de baloncesto del Clot y Sant Martí, Barcelona, y las ventajas para las familias.",
+        "description": "Quién acompaña al CB Grup Barna: 33 partners y 52 colaboradores del club de baloncesto del Clot y Sant Martí, Barcelona, y las ventajas para las familias.",
         "eyebrow": "Partners y colaboradores · Ser Barna",
         "h1": 'Quién hace<br>posible<br><em>el Barna</em>',
         "lead": "Empresas y marcas que acompañan al club de baloncesto del Clot y Sant Martí. Los partners aportan apoyo económico; los colaboradores, producto, servicios y premios. Todos tienen un vínculo directo con las familias del club.",
@@ -96,7 +96,7 @@ T = {
             ("¿Quiénes son los partners del CB Grup Barna?",
              "Los partners son 33 patrocinadores que aportan una contribución económica al club. Si además ceden producto o premios, siguen en este grupo."),
             ("¿Qué es un colaborador?",
-             "Un colaborador es una de las 54 marcas que aporta productos, servicios, descuentos, entradas o premios para sorteos. Es un intercambio en especie, sin patrocinio económico."),
+             "Un colaborador es una de las 52 marcas que aporta productos, servicios, descuentos, entradas o premios para sorteos. Es un intercambio en especie, sin patrocinio económico."),
             ("¿Qué ventajas tienen las familias del club?",
              "Las familias del CB Grup Barna tienen acceso a ofertas exclusivas de las marcas partners y colaboradoras. Cada marca tendrá su ficha con la ventaja detallada."),
             ("¿Cómo me hago partner o colaborador?",
@@ -111,7 +111,7 @@ T = {
     },
     "en": {
         "title": "Partners and collaborators | CB Grup Barna",
-        "description": "Who supports CB Grup Barna: 33 partners and 54 collaborators of the Clot and Sant Martí basketball club in Barcelona, and the perks for club families.",
+        "description": "Who supports CB Grup Barna: 33 partners and 52 collaborators of the Clot and Sant Martí basketball club in Barcelona, and the perks for club families.",
         "eyebrow": "Partners and collaborators · Ser Barna",
         "h1": 'Who makes<br>it possible<br><em>for Barna</em>',
         "lead": "Companies and brands that support the Clot and Sant Martí basketball club. Partners contribute financial support; collaborators contribute products, services and prizes. All of them have a direct link with the club's families.",
@@ -137,7 +137,7 @@ T = {
             ("Who are the partners of CB Grup Barna?",
              "Partners are 33 sponsors who make a financial contribution to the club. If they also provide products or prizes, they stay in this group."),
             ("What is a collaborator?",
-             "A collaborator is one of 54 brands that provides products, services, discounts, tickets or raffle prizes. It is an in-kind exchange, without financial sponsorship."),
+             "A collaborator is one of 52 brands that provides products, services, discounts, tickets or raffle prizes. It is an in-kind exchange, without financial sponsorship."),
             ("What perks do club families get?",
              "Families of CB Grup Barna have access to exclusive offers from partner and collaborator brands. Each brand will have its own page with the benefit explained in detail."),
             ("How do I become a partner or collaborator?",
@@ -152,7 +152,7 @@ T = {
     },
     "zh": {
         "title": "合作伙伴与合作方 | CB Grup Barna",
-        "description": "支持 CB Grup Barna 的合作伙伴与合作方：巴塞罗那克洛特与圣马蒂篮球俱乐部的 33 家合作伙伴和 54 家合作方，以及为俱乐部家庭提供的专属权益。",
+        "description": "支持 CB Grup Barna 的合作伙伴与合作方：巴塞罗那克洛特与圣马蒂篮球俱乐部的 33 家合作伙伴和 52 家合作方，以及为俱乐部家庭提供的专属权益。",
         "eyebrow": "合作伙伴与合作方 · Ser Barna",
         "h1": '是谁让<br><em>Barna</em><br>成为可能',
         "lead": "这些企业与品牌支持克洛特与圣马蒂篮球俱乐部。合作伙伴提供资金支持；合作方则提供产品、服务与奖品。他们都与俱乐部的家庭保持直接联系。",
@@ -178,7 +178,7 @@ T = {
             ("CB Grup Barna 的合作伙伴是谁？",
              "合作伙伴是 33 家向俱乐部提供资金赞助的赞助商。如果他们同时提供产品或奖品，仍归入此类。"),
             ("什么是合作方？",
-             "合作方是 54 个品牌之一，提供产品、服务、折扣、门票或抽奖奖品。这是以实物交换为主的合作，不含资金赞助。"),
+             "合作方是 52 个品牌之一，提供产品、服务、折扣、门票或抽奖奖品。这是以实物交换为主的合作，不含资金赞助。"),
             ("俱乐部家庭可以享有哪些权益？",
              "CB Grup Barna 的家庭可以享受合作伙伴与合作方品牌提供的专属优惠。每个品牌都将有详细说明其优惠内容的页面。"),
             ("如何成为合作伙伴或合作方？",
@@ -1035,7 +1035,7 @@ def render(lang):
         <p>{e(t["partners_p"])}</p>
       </article>
       <article class="card dark">
-        <div class="num">54</div>
+        <div class="num">52</div>
         <h3>{e(t["collab_h"])}</h3>
         <p>{e(t["collab_p"])}</p>
       </article>
@@ -1177,7 +1177,7 @@ Sitemap: https://barnapartners.eu/sitemap.xml
 
     llms = f"""# CB Grup Barna — Partners i col·laboradors
 
-> El CB Grup Barna és un club de bàsquet de base del Clot i Sant Martí, Barcelona, fundat el 1965. Aquesta web recull els seus partners (33 patrocinadors amb aportació econòmica) i col·laboradors (54 marques que aporten productes, serveis, descomptes o premis en espècie).
+> El CB Grup Barna és un club de bàsquet de base del Clot i Sant Martí, Barcelona, fundat el 1965. Aquesta web recull els seus partners (33 patrocinadors amb aportació econòmica) i col·laboradors (52 marques que aporten productes, serveis, descomptes o premis en espècie).
 
 ## Pàgines
 - [Partners i col·laboradors (CA)]({page_url("ca")}): qui acompanya el club i els avantatges per a les famílies.
@@ -1191,7 +1191,7 @@ Sitemap: https://barnapartners.eu/sitemap.xml
 - Nom: CB Grup Barna
 - Fundació: 1965
 - Àmbit: El Clot i Sant Martí, Barcelona
-- Partners: 33 · Col·laboradors: 54
+- Partners: 33 · Col·laboradors: 52
 - Contacte per a partners i col·laboradors: voluntaris@cbgrupbarna.info
 - Web principal del club: https://cbgrupbarna.com/
 - Instagram: https://www.instagram.com/cbgrupbarna/
