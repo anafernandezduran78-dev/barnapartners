@@ -170,9 +170,10 @@
     function mida() {
       W = pla.clientWidth; H = pla.clientHeight; dret = W < H;
       dpr = Math.min(devicePixelRatio || 1, 2) * qual;
-      for (const c of [bola, llum]) { const k = c === llum ? (matchMedia("(pointer: coarse)").matches ? 1 : Math.min(dpr, 1.5)) : dpr; c.width = Math.round(W * k); c.height = Math.round(H * k); }
+      for (const c of [bola, llum]) { const k = c === llum && !matchMedia("(pointer: coarse)").matches ? Math.min(dpr, 1.5) : dpr; c.width = Math.round(W * k); c.height = Math.round(H * k); }
       cb.imageSmoothingQuality = "high";
       mides = { fitxes: fitxes.map(f => f.offsetLeft + f.offsetWidth / 2), ciutats: ciutats.map(c => c.offsetTop - ciutats[0].offsetTop) };
+      gira.mida();
       const nou = dret && W < 700 ? "m" : "d";
       if (nou !== joc) { joc = nou; carrega(); }
       darrer = ""; demana();
@@ -192,6 +193,7 @@
        Al mòbil n'hi ha prou amb la meitat a partir del llançament. */
     const baixa = new Promise(r => scrollY > 4 ? r() : ["scroll", "wheel", "touchmove", "keydown"].forEach(t => addEventListener(t, r, { once: true, passive: true })));
     async function carrega() {
+      joc === "m" ? gira.joc("m") : gira.joc("d");
       const meu = ++torn;
       mapes.forEach(m => m.close()); nitid?.m.close(); nitid = null; buscant = -1; blobs = []; mapes = new Map(); oberts = new Set();
       const cua = new Set([0]);
@@ -295,7 +297,115 @@
         const s = 5 * p.z ** 2 + 3; cl.drawImage(tints[2], (p.x + rx * .02 * p.z) * W, (p.y - f * .004 * p.z + 2) % 1.1 * H, s, s);
       }
       cl.globalAlpha = 1; cl.globalCompositeOperation = "source-over";
+      // Làmines vermelles que cauen girant, com al darrere de la pilota: mai damunt del títol.
+      const surt = 1 - suau(f, 96, 118);
+      for (const p of volen) {
+        if (p.k > (dret ? .55 : .8)) continue;
+        const y = (p.y + temps * .000018 * p.z + f * .0045 * p.z) % 1.2 - .1;
+        const x = dret ? p.x : .44 + p.x * .58;
+        const o = surt * (dret ? suau(y, .52, .60) * (1 - suau(y, .72, .80)) : suau(y, -.1, .02) * (1 - suau(y, .80, .92)));
+        if (o > .01) lamina(cl, p, (x + Math.sin(temps * .0004 + p.f) * .012 + rx * .012 * p.z) * W, y * H, (dret ? W * .11 : H * .062) * p.z, o);
+      }
     }
+
+    /* Làmines: 5 formes, 48 posicions de gir cadascuna, renderitzades amb Blender. */
+    const full = new Image(), C = 144;
+    let fulles = false;
+    full.decoding = "async"; full.onload = () => { fulles = true; };
+    addEventListener("load", () => { full.src = "/assets/hero/gira/lamines.webp"; }, { once: true });
+    if (document.readyState === "complete") full.src = "/assets/hero/gira/lamines.webp";
+    let llavor = 7; const atzar = () => (llavor = llavor * 16807 % 2147483647) / 2147483647;
+    const volen = Array.from({ length: innerWidth < 700 ? 20 : 34 }, (_, i) => ({ x: atzar(), y: atzar() * 1.2, z: .45 + atzar() ** 2 * 1.05, t: i % 6 === 5 ? 4 : i % 4, f: atzar() * 40, v: .0045 + atzar() * .005, k: atzar(), r: atzar() * 6 }));
+    function lamina(c, p, x, y, mida, o) {
+      if (!fulles) return;
+      const g = (temps * p.v + p.f + ara * .22 + gira.f * .3) % 48, a = Math.floor(g), q = g - a, m = mida / 2;
+      const cos = Math.cos(p.r + temps * .00018), sin = Math.sin(p.r + temps * .00018), T = c.getTransform();
+      c.transform(cos, sin, -sin, cos, x, y);
+      for (const [k, al] of [[a, 1], [(a + 1) % 48, q]]) {
+        c.globalAlpha = o * al;
+        c.drawImage(full, k % 24 * C, (p.t * 2 + (k > 23)) * C, C, C, -m, -m, mida, mida);
+      }
+      c.setTransform(T); c.globalAlpha = 1;
+    }
+
+    /* La pilota cau del cèrcol i gira sencera davant de les lletres. */
+    const gira = (() => {
+      const pantalla = $(".gira"), tela = $(".volta", pantalla), c = tela.getContext("2d"), ombra = $(".ombra", pantalla), lead = $(".lead", pantalla);
+      const lletres = $$("h2 i", pantalla), M = 72;
+      let blobs = [], mapes = new Map(), oberts = new Set(), set = "", meu = 0, prop = false, encesos = -1;
+      const me = { f: 0, mida, joc, pas };
+      function mida() {
+        tela.width = Math.round(W * dpr); tela.height = Math.round(H * dpr);
+        c.imageSmoothingQuality = "high";
+      }
+      function joc(nou) {
+        if (nou === set) return;
+        set = nou; meu++; mapes.forEach(m => m.close()); mapes = new Map(); oberts = new Set(); blobs = [];
+        if (prop) baixaTot();
+      }
+      new IntersectionObserver(([ev], o) => { if (ev.isIntersecting) { o.disconnect(); prop = true; if (set) baixaTot(); } }, { rootMargin: "160% 0px" }).observe(pantalla);
+      async function baixaTot() {
+        const jo = meu, cua = new Set([0]);
+        for (const k of [8, 4, 2, 1]) for (let i = 0; i < M; i += k) cua.add(i);
+        await Promise.all(Array.from({ length: 6 }, async () => {
+          for (const i of cua) {
+            if (jo !== meu) return;
+            cua.delete(i);
+            if (i % 2 && lent) continue;
+            try {
+              const r = await fetch(`/assets/hero/gira/${set}/${String(i).padStart(3, "0")}.webp`), b = r.ok && await r.blob();
+              if (jo !== meu) return;
+              if (b) blobs[i] = b;
+            } catch { /* es pinta el més proper */ }
+          }
+        }));
+      }
+      const aprop = (i, hi) => { for (let d = 0; d < M; d++) { if (hi(i - d)) return i - d; if (hi(i + d)) return i + d; } return -1; };
+      function obre(i) {
+        if (!blobs[i] || mapes.has(i) || oberts.has(i)) return;
+        const jo = meu; oberts.add(i);
+        createImageBitmap(blobs[i]).then(m => { if (jo !== meu) return m.close(); oberts.delete(i); mapes.set(i, m); }, () => { oberts.delete(i); blobs[i] = null; });
+      }
+      function imatge(i) {
+        const p = aprop(i, k => blobs[k]);
+        if (p < 0) return null;
+        obre(p);
+        for (let d = 1; d <= 5 && oberts.size < 8; d++) { obre(i + d); obre(i - d); }
+        const k = aprop(i, q => mapes.has(q));
+        for (const [q, m] of mapes) if (q !== k && q !== p && Math.abs(q - i) > 8) { m.close(); mapes.delete(q); }
+        return k < 0 ? null : mapes.get(k);
+      }
+      // «dins»: quant ha pujat la pantalla; «q»: recorregut propi; «fora»: quant l'ha tapada la següent.
+      function pas(dins, q, fora, dt) {
+        // Entra girant de pressa, s'alenteix amb el logotip de cara i torna a marxar girant.
+        const vol = q < .3 ? mescla(0, 30, dins * .4 + q / .3 * .6) : q < .72 ? mescla(30, 50, (q - .3) / .42) : mescla(50, M - 1, (q - .72) / .28);
+        me.f = Math.abs(vol - me.f) < .02 ? vol : me.f + (vol - me.f) * (1 - Math.exp(-dt / 55));
+        const U = H - 56;                                       // lliure per damunt de la barra de baix
+        const costat = dret ? Math.min(W * .86, U * .46) : Math.min(U * .6, W * .36);
+        const cx = W * (dret ? .5 : .245) + rx * 10, cau = (1 - dins) ** 1.4 * H * 1.25, marxa = fora * fora * H * .9;
+        const cy = U * (dret ? .755 : .70) - cau + marxa + Math.sin(temps * .0011) * H * .007 + ry * 6;
+        const n = Math.round(entre(dins * 1.25 - .35 + q * 2.4, 0, 1) * lletres.length);
+        if (n !== encesos) { encesos = n; lletres.forEach((l, i) => l.classList.toggle("enc", i < n)); }
+        const a = suau(dins, .55, 1) * (1 - fora);
+        lead.style.opacity = suau(dins, .7, 1).toFixed(3);
+        ombra.style.opacity = a.toFixed(3);
+        c.setTransform(dpr, 0, 0, dpr, 0, 0);
+        c.clearRect(0, 0, W, H);
+        const plou = davant => {
+          for (const p of volen) {
+            if ((p.z > .8) !== davant) continue;
+            const y = (p.y + temps * .000016 * p.z + (q + dins * .4) * .5 * p.z) % 1.2 - .1;
+            const x = .5 + (p.x - .5) * .98 + Math.sin(temps * .0004 + p.f) * .012 + rx * .012 * p.z;
+            lamina(c, p, x * W, y * H, (dret ? W * .15 : H * .078) * p.z, suau(dins, .3, .9) * (dret ? 1 - suau(x, .32, .4) * (1 - suau(y, .1, .14)) : 1) * suau(y, -.1, 0) * (1 - suau(y, .84, .93)));
+          }
+        };
+        plou(false);
+        const m = imatge(entre(Math.round(me.f), 0, M - 1));
+        if (m) c.drawImage(m, cx - costat / 2, cy - costat / 2, costat, costat);
+        plou(true);
+      }
+      return me;
+    })();
 
     function pinta(V, f, dt) {
       const i = entre(Math.round(f), 0, N - 1);
@@ -331,8 +441,8 @@
       // Aparell que no arriba a 40 imatges per segon: menys píxels, moviment fluid.
       if (cru < 200) lentes = entre(lentes + (cru > 25 ? 1 : -1), 0, 30);
       if (lentes === 30 && qual > .5) { qual *= .75; lentes = 0; mida(); }
-      const [r, e, b, m] = escenes.map(s => s.getBoundingClientRect());
-      if (e.top > 0) {
+      const [r, p, e, b, m] = escenes.map(s => s.getBoundingClientRect());
+      if (p.top > 0) {
         const y = fet(r, 1.4);
         const vol = y * (N - 1);
         ara = Math.abs(vol - ara) < .02 ? vol : ara + (vol - ara) * (1 - Math.exp(-dt / 45));
@@ -351,6 +461,7 @@
         text.style.visibility = o ? "" : "hidden";
         pinta(V, ara, dt); guspires(dt, V, ara);
       }
+      if (p.top < H && e.top > 0) gira.pas(1 - entre(p.top / H, 0, 1), fet(p, 2), 1 - entre(e.top / H, 0, 1), dt);
       if (e.top < H && b.top > 0) {
         const x = -fet(e, 2) * (mides.fitxes.at(-1) - W / 2) + entre(e.top / H, 0, 1) * W * .2;
         tira.style.transform = `translateX(${x.toFixed(1)}px)`;
@@ -373,8 +484,8 @@
         ciutats.forEach((c, o) => c.classList.toggle("ara", o === i + (k > .5)));
       }
       let n = 0;
-      [r, e, b, m].forEach((s, i) => { if (s.top < H - 56) n = i; });
-      peu.style.setProperty("--q", fet([r, e, b, m][n], n < 3 ? 2 : 1).toFixed(4));
+      [r, p, e, b, m].forEach((s, i) => { if (s.top < H - 56) n = i; });
+      peu.style.setProperty("--q", fet([r, p, e, b, m][n], n < 4 ? 2 : 1).toFixed(4));
       if (n !== actual) { actual = n; num.textContent = "0" + (n + 1); nom.textContent = noms[n]; peu.className = "peu " + escenes[n].dataset.escena; }
       demana();
     }

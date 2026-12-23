@@ -359,23 +359,27 @@ CERCA = {
 
 # Portada: quatre escenes que avancen amb el scroll (tir, equip, barri, partners).
 ESCENES = {
-    "ca": {"noms": ["L'essència del Barna", "L'equip", "El barri", "Els partners"], "baixa": "Baixa",
+    "ca": {"noms": ["L'essència del Barna", "La pilota", "L'equip", "El barri", "Els partners"], "baixa": "Baixa",
            "alt": "Una jugadora del Grup Barna, amb el número 2, salta i tira a cistella.",
+           "peces": ["Cada marca", "compta"], "peces_p": "{n} partners i marques. Un sol club.",
            "equip": "I això és<br>el que fan<br><em>possible</em>", "num": "Número {}",
            "barri": "El Clot,<br><em>Sant Martí</em>",
            "mon": "Del Clot<br><em>al món</em>", "mon_p": "Botigues de tota la vida i marques d'arreu del món, al costat del mateix club."},
-    "es": {"noms": ["La esencia del Barna", "El equipo", "El barrio", "Los partners"], "baixa": "Baja",
+    "es": {"noms": ["La esencia del Barna", "El balón", "El equipo", "El barrio", "Los partners"], "baixa": "Baja",
            "alt": "Una jugadora del Grup Barna, con el número 2, salta y tira a canasta.",
+           "peces": ["Cada marca", "cuenta"], "peces_p": "{n} partners y marcas. Un solo club.",
            "equip": "Y esto es<br>lo que hacen<br><em>posible</em>", "num": "Número {}",
            "barri": "El Clot,<br><em>Sant Martí</em>",
            "mon": "Del Clot<br><em>al mundo</em>", "mon_p": "Tiendas de toda la vida y marcas de todo el mundo, al lado del mismo club."},
-    "en": {"noms": ["The essence of Barna", "The team", "The neighbourhood", "The partners"], "baixa": "Scroll",
+    "en": {"noms": ["The essence of Barna", "The ball", "The team", "The neighbourhood", "The partners"], "baixa": "Scroll",
            "alt": "A Grup Barna player wearing number 2 takes a jump shot.",
+           "peces": ["Every brand", "counts"], "peces_p": "{n} partners and brands. One club.",
            "equip": "And this is<br>what they make<br><em>possible</em>", "num": "Number {}",
            "barri": "El Clot,<br><em>Sant Martí</em>",
            "mon": "From El Clot<br><em>to the world</em>", "mon_p": "Long-standing local shops and brands from around the world, behind the same club."},
-    "zh": {"noms": ["Barna 的精神", "球队", "街区", "合作伙伴"], "baixa": "向下滚动",
+    "zh": {"noms": ["Barna 的精神", "篮球", "球队", "街区", "合作伙伴"], "baixa": "向下滚动",
            "alt": "身穿 2 号球衣的 Grup Barna 女球员跳起投篮。",
+           "peces": ["每一家", "都重要"], "peces_p": "{n} 个合作伙伴与品牌，同一家俱乐部。",
            "equip": "这就是他们<br>共同成就的<br><em>一切</em>", "num": "{} 号",
            "barri": "克洛特，<br><em>圣马蒂</em>",
            "mon": "从克洛特<br><em>走向世界</em>", "mon_p": "街坊老店与世界各地的品牌，共同支持同一家俱乐部。"},
@@ -452,6 +456,18 @@ CSS = """
   .peu .regla{flex:1;height:12px;background:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 12px);opacity:.9;position:relative;-webkit-mask:linear-gradient(#000,#000);mask:linear-gradient(#000,#000)}
   .peu .regla::after{content:"";position:absolute;inset:0;background:var(--roig);transform-origin:0 50%;transform:scaleX(var(--q,0));clip-path:inset(9px 0 0)}
   .peu .baixa{text-decoration:none;padding:12px 0;margin:-12px 0;cursor:pointer}.peu .baixa::after{content:"";display:inline-block;width:8px;height:8px;border-right:2px solid var(--roig);border-bottom:2px solid var(--roig);transform:rotate(45deg);margin:0 0 3px 10px}
+  /* La pilota gira davant de les lletres */
+  .gira{background:var(--paper);color:#050505}
+  .gira .pla{--f:min(23.6vw,45vh)}
+  .gira .eyebrow{left:clamp(20px,4vw,64px);top:clamp(26px,5vh,54px);z-index:2}
+  .hero .gira h2{inset:0;margin:0;font-size:var(--f);line-height:1;letter-spacing:-.01em}
+  .gira .lin{position:absolute;white-space:nowrap;left:clamp(20px,4vw,64px);bottom:50%}
+  .gira .lin:nth-child(2){left:auto;right:clamp(20px,4vw,64px);bottom:auto;top:46.5%;color:var(--roig)}
+  .gira i{font-style:normal}.mov .gira i{opacity:.1;transition:opacity .28s}.mov .gira i.enc{opacity:1}
+  .hero .gira .lead{right:clamp(20px,4vw,64px);left:auto;bottom:clamp(70px,9vh,92px);z-index:2;text-align:right;color:#050505;font-weight:700;line-height:1.35}
+  .gira .fixa{left:24.5%;top:65.5%;height:min(56%,36vw);width:auto;max-width:none;transform:translate(-50%,-50%)}
+  .gira .ombra{left:24.5%;top:90%;width:min(32vw,48vh);height:7vh;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(40,22,14,.34),rgba(40,22,14,.12) 55%,transparent)}
+  .gira canvas{inset:0;width:100%;height:100%;pointer-events:none;display:none}.mov .gira canvas{display:block}.mov .gira .fixa{display:none}
   /* Equip */
   .equip{background:#0b090a radial-gradient(60% 70% at 60% 55%,#3a0d10,transparent)}
   .tira{display:flex;height:100%;overflow-x:auto;left:0;top:0;width:100%}
@@ -462,11 +478,11 @@ CSS = """
   .fitxa img{position:absolute;left:50%;bottom:-3%;height:88%;width:auto;max-width:none;transform:translateX(calc(-50% + var(--j,0px)))}
   .fitxa img[src$="/13.webp"]{-webkit-mask:linear-gradient(90deg,transparent,#000 16%);mask:linear-gradient(90deg,transparent,#000 16%)}
   /* Cada escena (--t = recorregut propi) queda fixa mentre la següent la cobreix */
-  .mov .tir,.mov .equip,.mov .barri,.mov .mon{position:relative;height:calc(var(--t) + 200vh);height:calc(var(--t) + 200svh)}
-  .mov .equip,.mov .barri,.mov .mon{margin-top:-100vh;margin-top:-100svh}
+  .mov .tir,.mov .gira,.mov .equip,.mov .barri,.mov .mon{position:relative;height:calc(var(--t) + 200vh);height:calc(var(--t) + 200svh)}
+  .mov .gira,.mov .equip,.mov .barri,.mov .mon{margin-top:-100vh;margin-top:-100svh}
   .mov .mon{height:calc(var(--t) + 100vh);height:calc(var(--t) + 100svh)}
-  .tir{--t:130vh}.equip{--t:170vh;z-index:1}.barri{--t:120vh;z-index:2}.mon{--t:140vh;z-index:3}
-  .mov .tir .pla,.mov .equip .pla{position:sticky;top:0}
+  .tir{--t:130vh}.gira{--t:190vh;z-index:1}.equip{--t:170vh;z-index:2}.barri{--t:120vh;z-index:3}.mon{--t:140vh;z-index:4}
+  .mov .tir .pla,.mov .gira .pla,.mov .equip .pla{position:sticky;top:0}
   .mov .tira{overflow:visible;width:max-content;will-change:transform}
   .mov .tir .fixa{display:none}
   .tir canvas{display:none}.mov .tir canvas{display:block}
@@ -516,8 +532,11 @@ CSS = """
     .tir-text .btn{padding:15px 8px;font-size:12px;letter-spacing:.03em;flex:1;text-align:center;justify-content:center}
     .vel{background:linear-gradient(180deg,rgba(8,6,7,.86),rgba(8,6,7,.55) 34%,transparent 52%),linear-gradient(0deg,rgba(8,6,7,.96) 12%,rgba(8,6,7,.8) 24%,transparent 40%)}
     .tir .fixa{inset:38% 0 0;height:62%;object-position:66% 50%;-webkit-mask:linear-gradient(transparent,#000 14%);mask:linear-gradient(transparent,#000 14%)}
+    .gira .pla{--f:min(38.5vw,17vh)}
+    .hero .gira h2{inset:calc(clamp(26px,5vh,54px) + 42px) 20px auto;line-height:.86}.gira .lin,.gira .lin:nth-child(2){position:static;display:block}.gira .mot{display:block}
+    .hero .gira .lead{bottom:auto;top:clamp(22px,4.6vh,50px);right:20px;max-width:23ch;font-size:13px;text-wrap:balance}.gira .fixa{top:70.5%;left:50%;height:auto;width:min(86vw,43vh)}.gira .ombra{left:50%;top:88%;width:min(62vw,40vh);height:4vh}
     .titol{width:80vw}.mov .titol{width:96vw}
-    .fitxa{width:min(104vw,60vh)}.fitxa .xifra{font-size:min(112vw,70vh)}.fitxa img{height:auto;max-height:80%;bottom:6%}
+    .fitxa{width:min(104vw,60vh)}.fitxa .xifra{font-size:min(112vw,70vh)}.fitxa img{height:auto;max-height:80%;max-width:94vw;bottom:6%}
     .peu .regla{display:none}.peu>div{justify-content:space-between;font-size:11px;letter-spacing:.06em;white-space:nowrap}
     .hero .equip h2,.hero .barri h2,.hero .mon h2{font-size:min(19vw,11.4vh)}
     .mon .pla,.mov .mon .pla{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;align-content:start}
@@ -558,6 +577,11 @@ CSS = """
   .hero h1{margin-top:calc(8px + .13em)}
   @media(orientation:portrait) and (max-height:600px){.hero .tir-text .lead{display:none}.hero .tir-text .btns{margin-top:auto}.hero h1,:lang(zh) .hero h1{font-size:min(16vw,8.2vh);margin-top:10px}.hero .tir-text .eyebrow{font-size:10px;letter-spacing:.02em;white-space:nowrap}.tir-text .btn{font-size:11px;padding:12px 6px}.peu .nom{display:none}}
   @media(max-height:520px) and (min-aspect-ratio:1/1){:lang(zh) .hero h1{font-size:17vh}}
+  @media(max-aspect-ratio:1/1){:lang(ca) .gira .pla{--f:min(38.5vw,15.6vh)}:lang(ca) .hero .gira h2{line-height:.97}}
+  @media(max-width:350px){.hero .gira .lead{max-width:15ch;font-size:11px}}
+  @media(max-height:520px) and (min-aspect-ratio:1/1){.gira .pla{--f:min(25.4vw,40vh)}.gira .eyebrow,.hero .gira .lead{display:none}}
+  :lang(zh) .hero .gira h2{font-size:min(24vw,34vh);line-height:1.06}
+  @media(max-aspect-ratio:1/1){:lang(zh) .hero .gira h2{font-size:min(29vw,17vh)}}
   :lang(zh) .hero h1{font-size:clamp(44px,min(8vw,13vh,(100vh - 430px)/3.2),140px);margin-top:12px}
   :lang(zh) .hero h1,:lang(zh) .hero h2{line-height:1.06}:lang(zh) .hero h2{font-size:clamp(44px,min(7.4vw,14vh),150px);white-space:nowrap}
   @media(orientation:portrait){:lang(zh) .hero h1{font-size:clamp(48px,min(16vw,9.2vh),124px)}:lang(zh) .hero .equip h2,:lang(zh) .hero .barri h2,:lang(zh) .hero .mon h2{font-size:min(15.5vw,9.3vh)}}
@@ -971,6 +995,10 @@ def portada(lang):
         f'''        <li><div><span class="ciutat">{e(c[lang])}</span><span class="km">{f"{k:,}".replace(",", sep)} km</span></div><div class="logos">{"".join(img(m) for m in ms)}</div></li>'''
         for c, k, ms in MON)
     noms = e("|".join(x["noms"]))
+    # Lletra a lletra: home.js les encén a mesura que s'hi baixa.
+    peces = "".join('<span class="lin" aria-hidden="true">' + "".join(
+        '<span class="mot">' + "".join(f"<i>{e(c)}</i>" for c in mot) + "</span> " for mot in l.split()).rstrip() + "</span>"
+        for l in x["peces"])
     return f"""<section class="hero" data-noms="{noms}">
   <section class="tir" data-escena>
     <div class="pla">
@@ -992,17 +1020,27 @@ def portada(lang):
       <img class="jug pilota" src="/assets/hero/jug/pilota.webp" alt="" hidden>
     </div>
   </section>
+  <section class="gira" data-escena="clar">
+    <div class="pla">
+      <p class="eyebrow">{e(x["noms"][1])}</p>
+      <h2 aria-label="{e(" ".join(x["peces"]))}">{peces}</h2>
+      <p class="lead">{e(x["peces_p"].format(n=len(PARTNERS) + len(MARQUES)))}</p>
+      <div class="ombra"></div>
+      <img class="fixa" src="/assets/hero/gira/quieta.webp" alt="" width="1200" height="1200" loading="lazy">
+      <canvas class="volta" aria-hidden="true"></canvas>
+    </div>
+  </section>
   <section class="equip" data-escena="fosc">
     <div class="pla">
       <div class="tira">
-        <div class="titol"><p class="eyebrow">{e(x["noms"][1])}</p><h2>{x["equip"]}</h2></div>
+        <div class="titol"><p class="eyebrow">{e(x["noms"][2])}</p><h2>{x["equip"]}</h2></div>
 {jugadors}
       </div>
     </div>
   </section>
   <section class="barri" data-escena="clar">
     <div class="pla">
-      <div class="rotul"><p class="eyebrow">{e(x["noms"][2])}</p><h2>{x["barri"]}</h2></div>
+      <div class="rotul"><p class="eyebrow">{e(x["noms"][3])}</p><h2>{x["barri"]}</h2></div>
       <div class="album">
 {fotos}
       </div>
@@ -1010,13 +1048,13 @@ def portada(lang):
   </section>
   <section class="mon" data-escena="roig">
     <div class="pla">
-      <div class="rotul"><p class="eyebrow">{e(x["noms"][3])}</p><h2>{x["mon"]}</h2><p class="lead">{e(x["mon_p"])}</p></div>
+      <div class="rotul"><p class="eyebrow">{e(x["noms"][4])}</p><h2>{x["mon"]}</h2><p class="lead">{e(x["mon_p"])}</p></div>
       <ul class="ciutats">
 {ciutats}
       </ul>
     </div>
   </section>
-  <div class="peu" aria-hidden="true"><div><b><i>01</i> / 04</b><span class="nom">{e(x["noms"][0])}</span><span class="regla"></span><a class="baixa" href="#marques" tabindex="-1">{e(x["baixa"])}</a></div></div>
+  <div class="peu" aria-hidden="true"><div><b><i>01</i> / 05</b><span class="nom">{e(x["noms"][0])}</span><span class="regla"></span><a class="baixa" href="#marques" tabindex="-1">{e(x["baixa"])}</a></div></div>
 </section>
 """
 
