@@ -281,7 +281,7 @@ SECTORS = {
 
 # marca → (sectors, paraules de cerca). El primer sector és el que surt a la fitxa.
 # Sense entrada, la marca surt a «Tots» i es troba pel nom, però en cap sector.
-# Pendents de confirmar: Enlaza, Kamiiso, Armony, Frutitas.
+# Pendent de confirmar: Enlaza.
 FITXES = {
     "Aquamiga": ("serveis", "aigua agua water filtre filtro filter casa hogar home 净水"),
     "OSHEE": ("menjar esport", "beguda bebida drink isotonica 饮料"),
@@ -330,6 +330,9 @@ FITXES = {
     "Todotrofeo": ("esport", "trofeus trofeos trophies medalles medallas 奖杯"),
     "Onlywell": ("esport salut", "tape cinta embenat vendaje 胶带"),
     "Bayeco": ("serveis", "neteja limpieza cleaning 清洁"),
+    "Kamiiso": ("cultura", "washi tape cinta adhesiva decorativa papereria papeleria stationery manualitats manualidades crafts 和纸胶带 文具"),
+    "Armony": ("salut", "sabo sabons jabon jabones soap higiene neteja limpieza corporal gel cos cuerpo body 香皂 身体清洁"),
+    "Frutitas": ("menjar", "fruita fruta fruit gominoles gominolas gummies snack nens ninos kids infantil menjar comida food 水果软糖 儿童零食"),
     "Quely": ("menjar", "galetes galletas crackers biscuits menjar comida food 饼干"),
 }
 

@@ -21,10 +21,10 @@
 
 ## Marques per sector
 - Esport: OSHEE, GBK · Globasket, Panteres Grogues, Time Chamber, Wilson, Compex, GBK Teamswear, Fisaude, Keepgoing, Todotrofeo, Onlywell
-- Salut i bellesa: Your Beauty Corner, Armand Òptics, Clínica Bac de Roda, Compex, Elite Bags / Bags Up, Nova Farmàcia Clot, Fisaude, FARDI, Clínica Podològica M.O., Onlywell
-- Restauració i alimentació: OSHEE, Melosa, Ovella Negra, Keepgoing, Quely
+- Salut i bellesa: Your Beauty Corner, Armand Òptics, Clínica Bac de Roda, Compex, Elite Bags / Bags Up, Nova Farmàcia Clot, Fisaude, Armony, FARDI, Clínica Podològica M.O., Onlywell
+- Restauració i alimentació: OSHEE, Melosa, Ovella Negra, Frutitas, Keepgoing, Quely
 - Educació: Today School, ESEI
-- Cultura i oci: Ovella Negra, Editorial Mediterrània, Acuarela Discos, Kasba Music, Duomo Ediciones, Aloud Music, Four Points
+- Cultura i oci: Ovella Negra, Editorial Mediterrània, Acuarela Discos, Kasba Music, Kamiiso, Duomo Ediciones, Aloud Music, Four Points
 - Comerç i entitats: Eix Clot, Eix Comercial Sant Martí, Encants Glòries, Fundació Mullor, Westfield Glòries, Loteria Clot
 - Tecnologia: EUNO Display, Instax Fujifilm, Roamix, Zoho, Salesforce, Claude, BLUETTI
 - Serveis i llar: Aquamiga, Romeo Abogados, Manual Colors, Foto Jané, Stikets, Bayeco
