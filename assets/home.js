@@ -162,6 +162,8 @@
     let W, H, dpr, dret, joc = "", ara = 0, temps = 0, peticio = 0, visible = true, actual = -1, darrer = "";
     let abans = 0, rx = 0, ry = 0, vx = 0, vy = 0;                 // punter: paral·laxi suau
     let torn = 0, blobs = [], mapes = new Map(), oberts = new Set();
+    // Les lletres de cada escena s'apaguen abans que l'escena següent les arribi a tapar.
+    const lletres = [".gira", ".equip", ".barri"].map(s => $$(".eyebrow,h2,.xifra,.album figcaption", $(s, hero)).map(el => ({ el, baix: 0, o: 1 })));
     let mides = null, qual = 1, lentes = 0;                          // posicions desades i qualitat segons l'aparell
     let nitid = null, buscant = -1, repos = 0, lent = false;          // el fotograma a 2560 que es posa quan el scroll s'atura
 
@@ -173,6 +175,12 @@
       for (const c of [bola, llum]) { const k = c === llum && !matchMedia("(pointer: coarse)").matches ? Math.min(dpr, 1.5) : dpr; c.width = Math.round(W * k); c.height = Math.round(H * k); }
       cb.imageSmoothingQuality = "high";
       mides = { fitxes: fitxes.map(f => f.offsetLeft + f.offsetWidth / 2), ciutats: ciutats.map(c => c.offsetTop - ciutats[0].offsetTop) };
+      lletres.forEach(l => l.forEach(x => { x.baix = x.el.getBoundingClientRect().bottom - x.el.closest(".pla").getBoundingClientRect().top; }));
+      // Lloc de cada ciutat amb la llista sense desplaçar, i on acaba el títol quan és a sobre (vertical).
+      llista.style.transform = "";
+      const dalt = $(".pla", escenes[4]).getBoundingClientRect().top, titol = $(".rotul", escenes[4]).getBoundingClientRect();
+      mides.sostre = titol.right > llista.getBoundingClientRect().left + 20 ? titol.bottom - dalt : 0;
+      mides.lloc = ciutats.map(c => { const l = [...c.children].map(x => x.getBoundingClientRect()); return [Math.min(...l.map(x => x.top)) - dalt, Math.max(...l.map(x => x.bottom)) - dalt]; });
       gira.mida();
       const nou = dret && W < 700 ? "m" : "d";
       if (nou !== joc) { joc = nou; carrega(); }
@@ -347,6 +355,7 @@
       async function baixaTot() {
         const jo = meu, cua = new Set([0]);
         for (const k of [8, 4, 2, 1]) for (let i = 0; i < M; i += k) cua.add(i);
+        if (document.readyState !== "complete") await new Promise(r => addEventListener("load", r, { once: true }));   // primer, la foto de portada
         await Promise.all(Array.from({ length: 6 }, async () => {
           for (const i of cua) {
             if (jo !== meu) return;
@@ -381,13 +390,13 @@
         const vol = q < .3 ? mescla(0, 30, dins * .4 + q / .3 * .6) : q < .72 ? mescla(30, 50, (q - .3) / .42) : mescla(50, M - 1, (q - .72) / .28);
         me.f = Math.abs(vol - me.f) < .02 ? vol : me.f + (vol - me.f) * (1 - Math.exp(-dt / 55));
         const U = H - 56;                                       // lliure per damunt de la barra de baix
-        const costat = dret ? Math.min(W * .86, U * .46) : Math.min(U * .6, W * .36);
+        const costat = dret ? Math.min(W * .86, U * .46) : Math.min(U * .53, W * .34);
         const cx = W * (dret ? .5 : .245) + rx * 10, cau = (1 - dins) ** 1.4 * H * 1.25, marxa = fora * fora * H * .9;
-        const cy = U * (dret ? .755 : .70) - cau + marxa + Math.sin(temps * .0011) * H * .007 + ry * 6;
+        const cy = U * (dret ? .755 : .722) - cau + marxa + Math.sin(temps * .0011) * H * .007 + ry * 6;
         const n = Math.round(entre(dins * 1.25 - .35 + q * 2.4, 0, 1) * lletres.length);
         if (n !== encesos) { encesos = n; lletres.forEach((l, i) => l.classList.toggle("enc", i < n)); }
         const a = suau(dins, .55, 1) * (1 - fora);
-        lead.style.opacity = suau(dins, .7, 1).toFixed(3);
+        lead.style.opacity = (suau(dins, .7, 1) * (1 - suau(fora, 0, .1))).toFixed(3);
         ombra.style.opacity = a.toFixed(3);
         c.setTransform(dpr, 0, 0, dpr, 0, 0);
         c.clearRect(0, 0, W, H);
@@ -480,9 +489,19 @@
       }
       if (m.top < H && m.bottom > 0) {
         const [i, k] = passos(fet(m, 1), ciutats.length);
-        llista.style.transform = `translateY(${(-mescla(mides.ciutats[i], mides.ciutats[i + 1], k)).toFixed(1)}px)`;
-        ciutats.forEach((c, o) => c.classList.toggle("ara", o === i + (k > .5)));
+        const puja = mescla(mides.ciutats[i], mides.ciutats[i + 1], k), y0 = Math.max(0, m.top) - puja;
+        llista.style.transform = `translateY(${(-puja).toFixed(1)}px)`;
+        // Una ciutat s'apaga abans de passar per sota del títol o de la barra de baix.
+        ciutats.forEach((c, o) => {
+          c.classList.toggle("ara", o === i + (k > .5));
+          const [a, z] = mides.lloc[o], v = (suau(y0 + a - mides.sostre, 0, H * .05) * suau(H - 58 - y0 - z, 0, H * .07)).toFixed(2);
+          if (c.dataset.v !== v) { c.dataset.v = v; c.style.opacity = v; }
+        });
       }
+      [e, b, m].forEach((seg, i) => lletres[i].forEach(x => {
+        const baix = Math.min(x.baix + 8, H * .94), o = +suau(seg.top, baix, Math.min(H, baix + H * .22)).toFixed(2);
+        if (o !== x.o) { x.o = o; x.el.style.opacity = o === 1 ? "" : o; }
+      }));
       let n = 0;
       [r, p, e, b, m].forEach((s, i) => { if (s.top < H - 56) n = i; });
       peu.style.setProperty("--q", fet([r, p, e, b, m][n], n < 4 ? 2 : 1).toFixed(4));

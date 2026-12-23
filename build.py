@@ -393,14 +393,15 @@ MON = [
     ({"ca": "Shenzhen", "es": "Shenzhen", "en": "Shenzhen", "zh": "深圳"}, 10040, ["BLUETTI", "Onlywell"]),
     ({"ca": "Tòquio", "es": "Tokio", "en": "Tokyo", "zh": "东京"}, 10410, ["Instax Fujifilm"]),
 ]
-# Fotos del barri: fitxer, mida, lloc, autoria, llicència i pàgina d'origen (el crèdit és obligatori).
+# Edificis emblemàtics del barri: fitxer, mida, lloc, autoria, llicència, pàgina d'origen (el crèdit és obligatori) i enquadrament.
 BARRI = [
-    ("arcada", 1800, 1350, "Parc del Clot", "Oh-Barcelona.com", "BY 2.0", "https://www.flickr.com/photos/oh-barcelona/7368194754/"),
-    ("xemeneia", 1472, 2200, "Parc del Clot", "Toni Serra", "BY-SA 4.0", "https://api.panoramax.xyz/api/collections/6e702976-580b-419c-8fb3-cf7bd364e6f8/items/e0a536ba-ede9-46eb-a685-33e1dd92a467"),
-    ("farinera", 1800, 1201, "La Farinera del Clot", "Forgemind ArchiMedia", "BY 2.0", "https://www.flickr.com/photos/eager/11404403643/"),
-    ("rellotge", 1800, 1350, "Parc del Clot", "Oh-Barcelona.com", "BY 2.0", "https://www.flickr.com/photos/oh-barcelona/7368186044/"),
-    ("budesca", 2200, 1650, "J. Budesca, el Clot", "Toni Serra", "BY-SA 4.0", "https://api.panoramax.xyz/api/collections/6e702976-580b-419c-8fb3-cf7bd364e6f8/items/36861ba9-27c0-4e80-80de-4def8d75b179"),
+    ("torre-glories", 1920, 2390, "Torre Glòries", "Enric", "BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:163_Torre_Gl%C3%B2ries,_av._Diagonal_211_(Barcelona),_des_de_la_pl._Santiago_Pey.jpg", "50% 30%"),
+    ("museu-disseny", 1920, 1280, "Museu del Disseny", "Thomas Ledl", "BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Museu_del_Disseny,_Barcelona.jpg", "22% 50%"),
+    ("encants", 1920, 1280, "Els Encants, Glòries", "ThomasLendt", "BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Flee_market_Mercat_Fira_de_Bellcaire_Els_Encants,_Barcelona.jpg", "72% 50%"),
+    ("farinera-clot", 1920, 1440, "La Farinera del Clot", "Enric", "BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:111_La_Farinera_del_Clot_(Barcelona),_des_del_c._Independ%C3%A8ncia.jpg", "48% 50%"),
+    ("mercat-clot", 1920, 1440, "Mercat del Clot", "Enric", "BY 4.0", "https://commons.wikimedia.org/wiki/File:159_Mercat_del_Clot_(Barcelona),_angle_nord-est.jpg", "58% 50%"),
 ]
+CITA = ("arcada", 1800, 1350, "Parc del Clot", "Oh-Barcelona.com", "BY 2.0", "https://www.flickr.com/photos/oh-barcelona/7368194754/")
 JUGADORS = [("44", 977, 2407), ("13", 1615, 2410), ("2", 819, 2363), ("14", 1530, 2198), ("9", 1396, 2285)]
 
 
@@ -458,14 +459,14 @@ CSS = """
   .peu .baixa{text-decoration:none;padding:12px 0;margin:-12px 0;cursor:pointer}.peu .baixa::after{content:"";display:inline-block;width:8px;height:8px;border-right:2px solid var(--roig);border-bottom:2px solid var(--roig);transform:rotate(45deg);margin:0 0 3px 10px}
   /* La pilota gira davant de les lletres */
   .gira{background:var(--paper);color:#050505}
-  .gira .pla{--f:min(23.6vw,45vh)}
-  .gira .eyebrow{left:clamp(20px,4vw,64px);top:clamp(26px,5vh,54px);z-index:2}
+  .gira .pla{--f:min(23.6vw,39.5vh)}
+  .gira .eyebrow{left:clamp(20px,4vw,64px);top:clamp(16px,3.4vh,54px);z-index:2}
   .hero .gira h2{inset:0;margin:0;font-size:var(--f);line-height:1;letter-spacing:-.01em}
   .gira .lin{position:absolute;white-space:nowrap;left:clamp(20px,4vw,64px);bottom:50%}
   .gira .lin:nth-child(2){left:auto;right:clamp(20px,4vw,64px);bottom:auto;top:46.5%;color:var(--roig)}
   .gira i{font-style:normal}.mov .gira i{opacity:.1;transition:opacity .28s}.mov .gira i.enc{opacity:1}
   .hero .gira .lead{right:clamp(20px,4vw,64px);left:auto;bottom:clamp(70px,9vh,92px);z-index:2;text-align:right;color:#050505;font-weight:700;line-height:1.35}
-  .gira .fixa{left:24.5%;top:65.5%;height:min(56%,36vw);width:auto;max-width:none;transform:translate(-50%,-50%)}
+  .gira .fixa{left:24.5%;top:67.5%;height:min(50%,34vw);width:auto;max-width:none;transform:translate(-50%,-50%)}
   .gira .ombra{left:24.5%;top:90%;width:min(32vw,48vh);height:7vh;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(40,22,14,.34),rgba(40,22,14,.12) 55%,transparent)}
   .gira canvas{inset:0;width:100%;height:100%;pointer-events:none;display:none}.mov .gira canvas{display:block}.mov .gira .fixa{display:none}
   /* Equip */
@@ -492,16 +493,16 @@ CSS = """
   .barri .pla>*{position:relative}
   .album{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px;align-items:start}
   .album img{display:block;width:100%;height:auto}
-  .album figcaption{display:flex;flex-wrap:wrap;gap:2px 12px;justify-content:space-between;font-size:12px;padding-top:8px;font-weight:700}
-  .album figcaption a{font-weight:500;color:#5a5552;padding:4px 0}
-  .mov .barri .pla{position:sticky;top:0;height:100vh;height:100svh;padding-block:0}
-  .mov .barri .pla>*{position:absolute}
-  .mov .barri .rotul{left:clamp(20px,4vw,64px);top:0;bottom:60px;display:flex;flex-direction:column;justify-content:center}
-  .mov .album{display:block;left:43%;right:0;top:0;bottom:62px}
+  .album figcaption{display:flex;flex-wrap:wrap;gap:0 16px;justify-content:space-between;align-items:center;padding-top:8px}
+  .album figcaption b{font-family:var(--display);font-weight:400;font-size:clamp(26px,min(2.6vw,4.4vh),44px);line-height:1.1}
+  .album figcaption>*{white-space:nowrap}.album figcaption a{font-size:12px;font-weight:500;color:#5a5552;padding:4px 0}
+  .mov .barri .pla{position:sticky;top:0;height:100vh;height:100svh;padding:0 0 62px;display:grid;grid-template:minmax(0,1fr)/minmax(max-content,43fr) minmax(0,57fr)}
+  .mov .barri .rotul{padding:0 clamp(24px,3vw,56px) 0 clamp(20px,4vw,64px);display:flex;flex-direction:column;justify-content:center}
+  .mov .album{display:block;min-width:0;min-height:0}
   .mov .album figure{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--paper);overflow:hidden;will-change:clip-path}
   .mov .album figure:not(:first-child){clip-path:inset(100% 0 0)}
   .mov .album img{flex:1;min-height:0;object-fit:cover;object-position:50% 40%;will-change:transform}
-  .mov .album figcaption{position:relative;flex:none;background:var(--paper);padding:8px clamp(20px,4vw,64px) 0 0;font-size:14px;align-items:center}
+  .mov .album figcaption{position:relative;flex:none;background:var(--paper);padding:10px clamp(20px,4vw,64px) 6px 0}
   /* Del Clot al món */
   .mon{background:var(--roig);color:#fff}
   .mon .pla{height:auto;padding:clamp(90px,12vh,140px) clamp(20px,4vw,64px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,90px)}
@@ -532,18 +533,18 @@ CSS = """
     .tir-text .btn{padding:15px 8px;font-size:12px;letter-spacing:.03em;flex:1;text-align:center;justify-content:center}
     .vel{background:linear-gradient(180deg,rgba(8,6,7,.86),rgba(8,6,7,.55) 34%,transparent 52%),linear-gradient(0deg,rgba(8,6,7,.96) 12%,rgba(8,6,7,.8) 24%,transparent 40%)}
     .tir .fixa{inset:38% 0 0;height:62%;object-position:66% 50%;-webkit-mask:linear-gradient(transparent,#000 14%);mask:linear-gradient(transparent,#000 14%)}
-    .gira .pla{--f:min(38.5vw,17vh)}
+    .gira .pla{--f:min(38.5vw,17vh)}.gira .eyebrow{top:clamp(26px,5vh,54px)}
     .hero .gira h2{inset:calc(clamp(26px,5vh,54px) + 42px) 20px auto;line-height:.86}.gira .lin,.gira .lin:nth-child(2){position:static;display:block}.gira .mot{display:block}
     .hero .gira .lead{bottom:auto;top:clamp(22px,4.6vh,50px);right:20px;max-width:23ch;font-size:13px;text-wrap:balance}.gira .fixa{top:70.5%;left:50%;height:auto;width:min(86vw,43vh)}.gira .ombra{left:50%;top:88%;width:min(62vw,40vh);height:4vh}
-    .titol{width:80vw}.mov .titol{width:96vw}
+    .titol{width:80vw}.mov .titol{width:96vw;margin-right:15vw}
     .fitxa{width:min(104vw,60vh)}.fitxa .xifra{font-size:min(112vw,70vh)}.fitxa img{height:auto;max-height:80%;max-width:94vw;bottom:6%}
     .peu .regla{display:none}.peu>div{justify-content:space-between;font-size:11px;letter-spacing:.06em;white-space:nowrap}
     .hero .equip h2,.hero .barri h2,.hero .mon h2{font-size:min(19vw,11.4vh)}
     .mon .pla,.mov .mon .pla{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;align-content:start}
     .mov .mon .rotul{padding:28px 0 14px;background:var(--roig);z-index:2}
-    .mov .barri .rotul{top:28px;bottom:auto;display:block}
-    .mov .album{left:0;top:calc(92px + min(35vw,21vh));bottom:64px}:lang(zh).mov .album{top:calc(104px + min(38vw,22.8vh))}
-    .mov .album figcaption{padding-inline:20px;font-size:12px}
+    .mov .barri .pla{grid-template:auto minmax(0,1fr)/minmax(0,1fr)}
+    .mov .barri .rotul{display:block;padding:28px 20px clamp(10px,1.8vh,26px)}
+    .mov .album figcaption{padding:8px 20px 4px}
     .mon .lead{display:none}
     .mov .ciutats{padding-top:9vh}
     .ciutats li{grid-template-columns:minmax(0,1fr);min-height:36vh;align-content:center}
@@ -555,7 +556,7 @@ CSS = """
     .casa header .wrap{padding-inline:40px}
     .tir-text .eyebrow{font-size:14px}.hero .tir-text .lead{font-size:20px}
     .tir-text .btn{font-size:15px;padding:20px 12px;max-width:320px}
-    .peu>div{font-size:13px}.album figcaption{font-size:14px}.ciutats .km{font-size:17px}
+    .peu>div{font-size:13px}.album figcaption a{font-size:14px}.ciutats .km{font-size:17px}
     .ciutats .logos span{width:26vw}
   }
   @media (max-height:520px) and (min-aspect-ratio:1/1){
@@ -579,8 +580,9 @@ CSS = """
   @media(max-height:520px) and (min-aspect-ratio:1/1){:lang(zh) .hero h1{font-size:17vh}}
   @media(max-aspect-ratio:1/1){:lang(ca) .gira .pla{--f:min(38.5vw,15.6vh)}:lang(ca) .hero .gira h2{line-height:.97}}
   @media(max-width:350px){.hero .gira .lead{max-width:15ch;font-size:11px}}
+  @media(max-aspect-ratio:1/1) and (max-height:620px){.mov .ciutats{padding-top:4vh}.ciutats .ciutat{font-size:min(15.5vw,10vh)}.ciutats .logos span{width:27vw;padding:9px}}
   @media(max-height:520px) and (min-aspect-ratio:1/1){.gira .pla{--f:min(25.4vw,40vh)}.gira .eyebrow,.hero .gira .lead{display:none}}
-  :lang(zh) .hero .gira h2{font-size:min(24vw,34vh);line-height:1.06}
+  :lang(zh) .hero .gira h2{font-size:min(24vw,30vh);line-height:1.06}:lang(zh) .gira .lin:first-child{bottom:54.5%}
   @media(max-aspect-ratio:1/1){:lang(zh) .hero .gira h2{font-size:min(29vw,17vh)}}
   :lang(zh) .hero h1{font-size:clamp(44px,min(8vw,13vh,(100vh - 430px)/3.2),140px);margin-top:12px}
   :lang(zh) .hero h1,:lang(zh) .hero h2{line-height:1.06}:lang(zh) .hero h2{font-size:clamp(44px,min(7.4vw,14vh),150px);white-space:nowrap}
@@ -711,10 +713,10 @@ CSS = """
   .faq summary::before,.faq summary::after{content:"";position:absolute;right:6px;top:50%;width:20px;height:3px;margin-top:-1px;background:var(--roig);transition:transform .2s ease-out}
   .faq summary::after{transform:rotate(90deg)}.faq [open] summary::after{transform:none}
   .faq p{font-size:clamp(16px,1.1vw,18px);color:#2a2a2e;max-width:65ch;padding:0 52px 26px 0}
-  .quote{position:relative;overflow:hidden;color:#fff;background:#0b090a;min-height:min(100vh,1100px);display:flex;align-items:flex-end;padding-bottom:clamp(28px,3vw,52px)!important}
-  .quote>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
-  .quote::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,6,7,.9),rgba(8,6,7,.45) 45%,transparent 78%)}
-  .quote .wrap{position:relative;z-index:1;width:100%}
+  .quote{color:#fff;background:#0b090a;padding:0 0 clamp(28px,3vw,52px)!important}
+  .quote .foto{overflow:hidden;height:min(62vh,820px)}
+  .quote .foto img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+  .quote .wrap{padding-top:clamp(28px,4vw,64px)}
   .quote blockquote{font-family:var(--display);font-size:clamp(58px,10vw,200px);line-height:.86;max-width:9.6em;text-wrap:balance}
   :lang(zh) .quote blockquote{font-weight:800;font-size:clamp(38px,6vw,110px);line-height:1.15}
   .credit{margin-top:26px;font-size:13px}.credit a{display:inline-block;padding:6px 0}
@@ -738,16 +740,16 @@ CSS = """
     .familia .wrap{grid-template-columns:1fr}.familia .cos{grid-column:1;grid-row:auto;min-height:118vw}.familia .cos img{height:116%}.perks{padding-bottom:36px}
     .ybc-grid{grid-template-columns:1fr 1fr;gap:20px 12px}
     @media(max-width:359px){.baixa{display:none}}
-    .quote{min-height:92vh;min-height:92svh}.quote>img{object-position:62% 40%}
+    .quote .foto{height:52vh}
   }
   /* Xifra i jugador es creuen amb el scroll, com a l'escena de l'equip */
   @media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
-    .num,.card .cos img,.quote>img,.familia .cos img{animation:creua linear both;animation-timeline:view()}
+    .num,.card .cos img,.quote .foto img,.familia .cos img{animation:creua linear both;animation-timeline:view()}
     .num{--a:-9%;--b:9%}.card .cos img{--a:5%;--b:-5%}.familia .cos img{--a:14%;--b:-8%}
-    .quote>img{animation-name:avall}
+    .quote .foto img{animation-name:avall}
   }}
   @keyframes creua{from{translate:var(--a)}to{translate:var(--b)}}
-  @keyframes avall{from{scale:1.18}to{scale:1}}
+  @keyframes avall{from{scale:1.12}to{scale:1}}
 """
 
 
@@ -984,8 +986,8 @@ def portada(lang):
         f'''        <figure class="fitxa"><span class="xifra" aria-hidden="true">{n}</span><img src="/assets/hero/jug/{n}.webp" alt="{e(x["num"].format(n))}" width="{w}" height="{h}" loading="lazy"></figure>'''
         for n, w, h in JUGADORS)
     fotos = "\n".join(
-        f'''        <figure><img src="/assets/hero/barri/{f}.webp" alt="{e(lloc)}" width="{w}" height="{h}" loading="lazy"><figcaption>{e(lloc)}<a href="{u}" rel="noopener">{e(aut)}, CC {lic}</a></figcaption></figure>'''
-        for f, w, h, lloc, aut, lic, u in BARRI)
+        f'''        <figure><img src="/assets/hero/barri/{f}.webp" alt="{e(lloc)}" width="{w}" height="{h}" style="object-position:{pos}" loading="lazy"><figcaption><b>{e(lloc)}</b><a href="{u}" rel="noopener">{e(aut)}, CC {lic}</a></figcaption></figure>'''
+        for f, w, h, lloc, aut, lic, u, pos in BARRI)
     logo = {m[0]: m[1] for m in PARTNERS}, {m[0]: m[1] for m in MARQUES}
     def img(m):
         d, f = ("partners", logo[0][m]) if m in logo[0] else ("marques", logo[1][m])
@@ -1111,6 +1113,7 @@ def render(lang):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/escut-club.png" type="image/png">
 <meta name="theme-color" content="#0b090a">
+<link rel="preload" href="/assets/hero/jug/tir.webp" as="image" type="image/webp" fetchpriority="high" media="(prefers-reduced-motion:no-preference)">
 <link rel="preload" href="/assets/fonts/bebas.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
 {LLETRA_ZH if lang == "zh" else ""}<script type="application/ld+json">
@@ -1192,10 +1195,10 @@ def render(lang):
 </section>
 
 {video_section(lang)}<section class="quote">
-  <img src="/assets/hero/barri/{BARRI[0][0]}.webp" alt="{e(BARRI[0][3])}" width="{BARRI[0][1]}" height="{BARRI[0][2]}" loading="lazy">
+  <div class="foto"><img src="/assets/hero/barri/{CITA[0]}.webp" alt="{e(CITA[3])}" width="{CITA[1]}" height="{CITA[2]}" loading="lazy"></div>
   <div class="wrap">
     <blockquote>{e(t["quote_h"])}</blockquote>
-    <p class="credit">{e(BARRI[0][3])} · <a href="{BARRI[0][6]}" rel="noopener">{e(BARRI[0][4])}, CC {BARRI[0][5]}</a></p>
+    <p class="credit">{e(CITA[3])} · <a href="{CITA[6]}" rel="noopener">{e(CITA[4])}, CC {CITA[5]}</a></p>
   </div>
 </section>
 
