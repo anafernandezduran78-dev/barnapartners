@@ -225,7 +225,7 @@ SOCIAL = [
     ("Nova Farmàcia Clot", "https://www.instagram.com/novafarmaciaclot/"),
     ("Time Chamber", "https://www.instagram.com/timechamber_es/"),
 ]
-LANDINGS_H = {"ca": "Landings dels partners", "es": "Landings de los partners", "en": "Partner landings", "zh": "合作伙伴落地页"}
+LANDINGS_H = {"ca": "Pàgines dels partners", "es": "Páginas de los partners", "en": "Partner pages", "zh": "合作伙伴页面"}
 SOC_H = {"ca": "Xarxes dels partners", "es": "Redes de los partners", "en": "Partners on social media", "zh": "合作伙伴的社交媒体"}
 
 # Partners del club (partners.json, 33). Logos a assets/partners/.
@@ -552,45 +552,17 @@ CSS = """
   section.vincles{padding-top:0;display:flow-root}
   .head{margin-bottom:48px}
   .head h2{font-size:clamp(44px,6vw,76px);margin-top:10px}
-  .groups{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-  .card{background:var(--blanc);padding:36px 32px;border-top:6px solid var(--roig)}
-  .card.dark{background:var(--roig);color:var(--blanc);border-top-color:var(--negre)}
-  .card .num{font-family:var(--display);font-size:96px;line-height:.9;color:var(--roig)}
-  .card.dark .num{color:var(--blanc)}
-  .card h3{font-size:36px;margin:8px 0 12px}
-  .card p{font-size:15px;opacity:.9}
-  .perks{display:grid;grid-template-columns:repeat(3,1fr);border:2px solid var(--negre)}
-  .perk{padding:32px 28px;border-right:2px solid var(--negre)}
-  .perk:last-child{border-right:0}
-  .perk h3{font-size:30px;margin-bottom:8px}
-  .perk p{font-size:14px;color:var(--gris)}
-  .faq{display:grid;gap:0;border-top:2px solid var(--negre)}
-  .faq details{border-bottom:1px solid #d8d8d4;padding:20px 0}
-  .faq summary{font-weight:800;font-size:17px;cursor:pointer;list-style:none}
-  .faq summary::-webkit-details-marker{display:none}
-  .faq p{margin-top:12px;font-size:15px;color:#2a2a2e;max-width:820px}
-  .quote{background:var(--roig);color:var(--blanc);padding:72px 0}
-  .quote blockquote{font-family:var(--display);font-size:clamp(40px,6vw,72px);line-height:1;max-width:900px}
   .hero h1{margin-top:calc(8px + .13em)}
   @media(orientation:portrait) and (max-height:600px){.hero .tir-text .lead{display:none}.hero .tir-text .btns{margin-top:auto}.hero h1,:lang(zh) .hero h1{font-size:min(16vw,8.2vh);margin-top:10px}.hero .tir-text .eyebrow{font-size:10px;letter-spacing:.02em;white-space:nowrap}.tir-text .btn{font-size:11px;padding:12px 6px}.peu .nom{display:none}}
   @media(max-height:520px) and (min-aspect-ratio:1/1){:lang(zh) .hero h1{font-size:17vh}}
   :lang(zh) .hero h1{font-size:clamp(44px,min(8vw,13vh,(100vh - 430px)/3.2),140px);margin-top:12px}
   :lang(zh) .hero h1,:lang(zh) .hero h2{line-height:1.06}:lang(zh) .hero h2{font-size:clamp(44px,min(7.4vw,14vh),150px);white-space:nowrap}
   @media(orientation:portrait){:lang(zh) .hero h1{font-size:clamp(48px,min(16vw,9.2vh),124px)}:lang(zh) .hero .equip h2,:lang(zh) .hero .barri h2,:lang(zh) .hero .mon h2{font-size:min(15.5vw,9.3vh)}}
-  :lang(zh) .quote blockquote{font-size:clamp(34px,5vw,60px);line-height:1.3}
-  .contact{background:var(--paper);color:var(--negre)}
-  .contact h2{font-size:clamp(56px,8vw,104px)}
-  .contact p{max-width:560px;opacity:.85;margin:20px 0 32px}
-  .contact a.mail{font-family:var(--display);font-size:clamp(26px,7.6vw,40px);overflow-wrap:anywhere;color:var(--roig);text-decoration:none;border-bottom:3px solid var(--roig)}
-  :lang(zh) .contact a.mail{font-family:var(--text);font-size:clamp(17px,4.9vw,28px)}
   .renov{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:48px;align-items:center}
   .renov video{width:100%;max-width:360px;aspect-ratio:9/16;background:var(--negre);display:block}
   .renov h2{font-size:clamp(44px,6vw,76px);margin:10px 0 16px}
   .renov p{font-size:16px;max-width:520px;color:#2a2a2e}
   @media (max-width:800px){.renov{grid-template-columns:1fr}}
-  footer{background:var(--blanc);color:var(--gris);font-size:12px;padding:28px 0;border-top:1px solid #e3e3df}
-  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-  .logos-h{margin-top:56px}
   /* Cercador de marques: cada marca és una rajola */
   .ocult{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   .filtres{display:none}
@@ -649,25 +621,106 @@ CSS = """
   }
   @keyframes aixeca{from{rotate:x 70deg}to{rotate:x 0deg}}
   @media (prefers-reduced-motion:reduce){html.llest{scroll-behavior:auto}*{transition:none!important}}
-  .socials{list-style:none;display:grid;gap:8px;margin-top:16px}
-  .socials li{background:var(--blanc);border:1px solid #e3e3df;padding:12px 16px}
-  .socials a{color:var(--roig);font-weight:700;text-decoration:none}
-  .ybc{margin-top:28px;background:var(--blanc);border-top:6px solid var(--roig);padding:32px}
-  .ybc h3{font-size:36px;margin:6px 0 10px}
-  .ybc .btns{margin:18px 0}
-  .ybc .btn{margin-right:8px}
-  .ybc .note{font-size:13px;color:var(--gris)}
-  .ybc-grid{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
-  .ybc-grid a{display:block;text-decoration:none;color:var(--negre);font-size:13px}
-  .ybc-grid img{width:100%;aspect-ratio:1/1;object-fit:contain;background:#fff;border:1px solid #e3e3df}
-  .ybc-grid b{color:var(--roig)}
-  @media (min-width:640px){.ybc-grid{grid-template-columns:repeat(4,1fr)}}
-  @media (max-width:800px){
-    .groups{grid-template-columns:1fr}
-    .perks{grid-template-columns:1fr}
-    .perk{border-right:0;border-bottom:2px solid var(--negre)}
-    .perk:last-child{border-bottom:0}
+  /* Meitat de baix: mateixa graella, mida de lletra i fotos que la portada */
+  .casa main .wrap,.casa footer .wrap{max-width:1840px;padding-inline:clamp(20px,4vw,64px)}
+  .casa main>section{padding-block:clamp(72px,9vw,150px)}.casa main>.hero{padding:0}.casa main>.vincles{padding-top:0}
+  .casa .head{margin-bottom:clamp(32px,4vw,64px)}
+  .casa .head h2,.renov h2{font-size:clamp(56px,8.4vw,168px);line-height:.86}
+  :lang(zh) .casa .head h2,.casa:lang(zh) .head h2{font-size:clamp(40px,5.6vw,104px);line-height:1.1}
+  .casa main>section:not(.hero) .eyebrow::before{content:"";display:block;width:56px;height:4px;background:var(--roig);margin-bottom:16px}
+  .vincles h2,.familia h2,.dubtes h2,.quote blockquote,main>.paper h2{line-height:1!important}
+  :lang(zh) .vincles h2,:lang(zh) .familia h2,:lang(zh) .dubtes h2,:lang(zh) .quote blockquote{line-height:1.15!important}
+  .casa main>section:not(.hero) .eyebrow{margin-bottom:clamp(12px,1.2vw,22px)}
+  .groups{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.4vw,24px)}
+  .card{background:var(--blanc);display:flex;flex-direction:column}
+  .card.dark{background:#0b090a;color:var(--blanc)}
+  .cos{position:relative;overflow:hidden}
+  .card .cos{height:clamp(400px,46vw,860px)}
+  .card.dark .cos{background:radial-gradient(70% 70% at 55% 60%,#4a0f13,transparent)}
+  .num{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);font-family:var(--display);font-size:clamp(400px,47vw,880px);line-height:.8;color:var(--roig);font-variant-numeric:tabular-nums}
+  .cos img{position:absolute;left:50%;top:7%;height:122%;width:auto;max-width:none;transform:translateX(-50%)}
+  .cos .j13{-webkit-mask:linear-gradient(90deg,transparent,#000 16%);mask:linear-gradient(90deg,transparent,#000 16%)}
+  .j14{left:60.5%!important;height:108%!important}.num:has(+.j14){left:44%;scale:.93}
+  .peu-card{position:relative;padding:clamp(22px,2.4vw,44px);border-top:4px solid var(--roig);display:grid;grid-template-columns:auto minmax(0,460px);justify-content:space-between;gap:12px 40px;flex:1}
+  .card h3{font-size:clamp(38px,3.6vw,68px)}
+  .card p{font-size:clamp(15px,1.1vw,18px)}
+  .subt,.xarxes h3{font-size:clamp(32px,3vw,52px)}.subt{margin:clamp(64px,7vw,120px) 0 20px}
+  .pagines{list-style:none;border-top:2px solid var(--negre)}
+  .pagines li{border-bottom:1px solid #c9c9c4}
+  .pagines a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.5fr) 168px;align-items:center;gap:20px;padding:14px 0;text-decoration:none;position:relative;isolation:isolate;transition:color .2s ease-out,padding .25s cubic-bezier(.2,.7,.3,1)}
+  .pagines a::before{content:"";position:absolute;inset:0 calc(-1*clamp(20px,4vw,64px));background:var(--roig);z-index:-1;transform:scaleY(0);transform-origin:50% 100%;transition:transform .25s cubic-bezier(.2,.7,.3,1)}
+  .pagines .nom{font-family:var(--display);font-size:clamp(34px,5.4vw,104px);line-height:.95}
+  .pagines small{font-size:15px;font-weight:600}
+  .logo-p{grid-column:3;height:104px;background:var(--blanc);display:flex;align-items:center;justify-content:center;padding:16px}.logo-p.dk{background:var(--negre)}
+  .logo-p img{max-height:100%;width:auto;height:auto;object-fit:contain}
+  @media(hover:hover){.pagines a:hover{color:#fff;padding-left:18px}.pagines a:hover::before{transform:none}}
+  .ybc{margin-top:clamp(64px,7vw,120px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:clamp(24px,4vw,72px);align-items:end}
+  .ybc h3{font-size:clamp(52px,6vw,116px);line-height:.88;margin:0 0 18px}
+  .ybc p{max-width:480px}.ybc .btns{margin:26px 0 18px;gap:12px}.ybc .note{font-size:14px;color:#5b5f66}
+  .ybc-grid{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1vw,18px)}
+  .ybc-grid a{display:block;text-decoration:none;font-size:14px;line-height:1.35}
+  .ybc-grid img{width:100%;aspect-ratio:3/4;object-fit:cover;margin-bottom:10px}
+  .ybc-grid b{display:block;color:#c8151b;margin-top:2px}
+  .xarxes{margin-top:clamp(56px,6vw,100px);display:flex;flex-wrap:wrap;align-items:baseline;gap:14px 40px}
+  .socials{list-style:none;display:flex;flex-wrap:wrap;gap:4px 32px}
+  .socials a{display:inline-block;padding:10px 0;font-weight:700;text-decoration-color:var(--roig);text-decoration-thickness:2px;text-underline-offset:5px}
+  .familia{position:relative;overflow:hidden;background:#0b090a;color:#fff;padding-bottom:0!important}
+  .familia .fons{position:absolute;object-position:50% 50%}
+  .familia .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);column-gap:4vw}
+  .familia .cos{grid-column:2;grid-row:1/3;overflow:visible;min-height:clamp(560px,58vw,1100px)}
+  .familia .cos img{top:auto;bottom:-16%;height:112%}
+  .familia .head{position:relative;z-index:1}
+  .perks{padding-bottom:clamp(64px,7vw,120px);align-self:end}
+  .perk{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:8px 28px;align-items:baseline;padding:22px 0;border-top:1px solid rgba(255,255,255,.34)}
+  .perk h3{font-size:clamp(34px,3.2vw,60px)}.perk h3 a{text-decoration-color:var(--roig);text-decoration-thickness:3px;text-underline-offset:.12em}
+  .perk p{font-size:clamp(15px,1.1vw,18px);color:#e8e4e0}
+  .dubtes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:4vw}
+  .casa .dubtes .head h2{font-size:clamp(52px,5.8vw,120px);line-height:.88}
+  :lang(zh) .casa .dubtes .head h2,.casa:lang(zh) .dubtes .head h2{font-size:clamp(36px,3.8vw,72px);line-height:1.15}
+  .faq{border-top:2px solid var(--negre);align-self:start}
+  .faq details{border-bottom:1px solid #c9c9c4}
+  .faq summary{font-weight:700;font-size:clamp(17px,1.35vw,23px);line-height:1.35;cursor:pointer;list-style:none;padding:22px 52px 22px 0;position:relative}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::before,.faq summary::after{content:"";position:absolute;right:6px;top:50%;width:20px;height:3px;margin-top:-1px;background:var(--roig);transition:transform .2s ease-out}
+  .faq summary::after{transform:rotate(90deg)}.faq [open] summary::after{transform:none}
+  .faq p{font-size:clamp(16px,1.1vw,18px);color:#2a2a2e;max-width:65ch;padding:0 52px 26px 0}
+  .quote{position:relative;overflow:hidden;color:#fff;background:#0b090a;min-height:min(100vh,1100px);display:flex;align-items:flex-end;padding-bottom:clamp(28px,3vw,52px)!important}
+  .quote>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+  .quote::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,6,7,.9),rgba(8,6,7,.45) 45%,transparent 78%)}
+  .quote .wrap{position:relative;z-index:1;width:100%}
+  .quote blockquote{font-family:var(--display);font-size:clamp(58px,10vw,200px);line-height:.86;max-width:9.6em;text-wrap:balance}
+  :lang(zh) .quote blockquote{font-weight:800;font-size:clamp(38px,6vw,110px);line-height:1.15}
+  .credit{margin-top:26px;font-size:13px}.credit a{display:inline-block;padding:6px 0}
+  .contact{background:var(--roig);color:#fff}
+  .casa main>.contact .eyebrow::before{background:var(--negre)}
+  .contact h2{font-size:clamp(56px,20.5vw,440px);line-height:.8;margin:.06em 0 .12em -.02em}
+  :lang(zh) .contact h2{font-size:clamp(80px,16vw,320px);line-height:1}
+  .contact .fila{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:28px 48px}
+  .contact p:not(.eyebrow){max-width:440px;font-size:clamp(17px,1.3vw,21px);font-weight:600}
+  .contact .mail{font-family:var(--display);font-size:clamp(28px,4.4vw,84px);line-height:1;color:#fff;text-decoration:none;border-bottom:4px solid var(--negre);overflow-wrap:anywhere;transition:color .16s ease-out}
+  @media(hover:hover){.contact .mail:hover{color:var(--negre)}}
+  .contact :focus-visible,.quote :focus-visible,.familia :focus-visible{outline-color:#fff}
+  footer{background:#0b090a;color:#cfcac6;font-size:13px;padding:28px 0}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  @media(min-width:1200px){.fitxes{grid-template-columns:repeat(8,minmax(0,1fr))}}
+  @media(max-width:1000px){.peu-card{grid-template-columns:1fr}.ybc{grid-template-columns:1fr}.perk{grid-template-columns:1fr}}
+  @media(max-width:800px){
+    .groups,.dubtes{grid-template-columns:1fr}
+    .card .cos{height:112vw;max-height:680px}.num{font-size:min(108vw,660px)}.j14{height:100%!important;left:58%!important}
+    .pagines a{grid-template-columns:minmax(0,1fr) 104px;gap:2px 14px}.pagines .nom{align-self:end}.pagines small{grid-row:2;align-self:start;font-size:14px}.logo-p{grid-column:2;grid-row:1/3;height:80px;padding:10px}
+    .familia .wrap{grid-template-columns:1fr}.familia .cos{grid-column:1;grid-row:auto;min-height:118vw}.familia .cos img{height:116%}.perks{padding-bottom:36px}
+    .ybc-grid{grid-template-columns:1fr 1fr;gap:20px 12px}
+    @media(max-width:359px){.baixa{display:none}}
+    .quote{min-height:92vh;min-height:92svh}.quote>img{object-position:62% 40%}
   }
+  /* Xifra i jugador es creuen amb el scroll, com a l'escena de l'equip */
+  @media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
+    .num,.card .cos img,.quote>img,.familia .cos img{animation:creua linear both;animation-timeline:view()}
+    .num{--a:-9%;--b:9%}.card .cos img{--a:5%;--b:-5%}.familia .cos img{--a:14%;--b:-8%}
+    .quote>img{animation-name:avall}
+  }}
+  @keyframes creua{from{translate:var(--a)}to{translate:var(--b)}}
+  @keyframes avall{from{scale:1.18}to{scale:1}}
 """
 
 
@@ -793,23 +846,30 @@ YBC_TXT = {
 }
 
 
+# Productes amb foto d'estudi neta (la resta en té de fons negre o retallades).
+YBC_TRIA = ["betres-on-perfume-oriental-kali-100ml", "betres-on-mikado-bergamota-and-jazmin-100ml", "betres-on-crema-facial-acido-hialuronico-50ml", "betres-on-sport-100ml"]
+
+
 def ybc_card(lang):
     raw = (ROOT / "your-beauty-corner/assets/productes.js").read_text(encoding="utf-8")
     rows = [l.split("|") for l in raw.split("`")[1].splitlines() if l.strip()]
     label, name, desc, count, cta1, cta2 = YBC_TXT[lang]
     esc = html.escape
+    triats = [r for k in YBC_TRIA for r in rows if r[0] == k] or rows[:4]
     lis = "\n".join(
         f'        <li><a href="https://ybc.sumupstore.com/product/{esc(slug)}" target="_blank" rel="noopener">'
         f'<img src="https://images.sumup.com/{esc(img)}" alt="{esc(pn)}" loading="lazy">'
         f'<span>{esc(pn)}</span> <b>{esc(pr)} €</b></a></li>'
-        for slug, pn, pr, img in rows[:8]
+        for slug, pn, pr, img in triats
     )
     return f"""    <article class="ybc">
+      <div>
       <p class="eyebrow">{esc(label)}</p>
       <h3>{esc(name)}</h3>
       <p>{esc(desc)}</p>
       <p class="btns"><a class="btn primary" href="/your-beauty-corner/">{esc(cta1)}</a> <a class="btn ghost" href="https://ybc.sumupstore.com" target="_blank" rel="noopener">{esc(cta2)}</a></p>
       <p class="note">{esc(count.format(n=len(rows)))}</p>
+      </div>
       <ul class="ybc-grid">
 {lis}
       </ul>
@@ -972,8 +1032,19 @@ def render(lang):
         f'        <details{" open" if i == 0 else ""}><summary>{e(q)}</summary><p>{e(a)}</p></details>'
         for i, (q, a) in enumerate(preguntes(lang))
     )
+    mida = {n: (w, h) for n, w, h in JUGADORS}
+    def jug(n):
+        w, h = mida[n]
+        return f'<img class="j{n}" src="/assets/hero/jug/{n}.webp" alt="{e(ESCENES[lang]["num"].format(n))}" width="{w}" height="{h}" loading="lazy">'
+
+    def pagina(m, carpeta):
+        clau = FITXES.get(m[0], ("", ""))[0].split()
+        sector = f'<small>{e(SECTORS[clau[0]][lang])}</small>' if clau else ""
+        return (f'      <li><a href="{e(m[3])}"><span class="nom">{e(m[0])}</span>{sector}'
+                f'<span class="logo-p{" dk" if m[2] else ""}"><img src="/assets/{carpeta}/{m[1]}" alt="" loading="lazy"></span></a></li>')
+
     landings_menu = "\n".join(
-        f'      <a class="btn ghost" href="{e(m[3])}">{e(m[0])}</a>' for m in PARTNERS + MARQUES if len(m) > 3 and m[3])
+        pagina(m, d) for d, l in (("partners", PARTNERS), ("marques", MARQUES)) for m in l if len(m) > 3 and m[3])
     socials_html = "\n".join(
         f'      <li><b>{e(n)}</b> <a href="{e(u)}" target="_blank" rel="noopener">Instagram</a></li>' for n, u in SOCIAL)
     return f"""<!DOCTYPE html>
@@ -1030,28 +1101,29 @@ def render(lang):
     </div>
     <div class="groups">
       <article class="card">
-        <div class="num">33</div>
-        <h3>{e(t["partners_h"])}</h3>
-        <p>{e(t["partners_p"])}</p>
+        <div class="cos"><span class="num">33</span>{jug("14")}</div>
+        <div class="peu-card"><h3>{e(t["partners_h"])}</h3>
+        <p>{e(t["partners_p"])}</p></div>
       </article>
       <article class="card dark">
-        <div class="num">52</div>
-        <h3>{e(t["collab_h"])}</h3>
-        <p>{e(t["collab_p"])}</p>
+        <div class="cos"><span class="num">52</span>{jug("44")}</div>
+        <div class="peu-card"><h3>{e(t["collab_h"])}</h3>
+        <p>{e(t["collab_p"])}</p></div>
       </article>
     </div>
-    <p class="eyebrow logos-h">{e(LANDINGS_H[lang])}</p>
-    <p class="btns landings-menu">
+    <h3 class="subt">{e(LANDINGS_H[lang])}</h3>
+    <ul class="pagines">
 {landings_menu}
-    </p>
-{ybc_card(lang)}    <p class="eyebrow logos-h">{e(SOC_H[lang])}</p>
+    </ul>
+{ybc_card(lang)}    <div class="xarxes"><h3>{e(SOC_H[lang])}</h3>
     <ul class="socials">
 {socials_html}
-    </ul>
+    </ul></div>
   </div>
 </section>
 
-<section>
+<section class="familia">
+  <img class="fons" src="/assets/hero/fons.webp" alt="" loading="lazy">
   <div class="wrap">
     <div class="head">
       <p class="eyebrow">{e(t["perks_eyebrow"])}</p>
@@ -1059,14 +1131,15 @@ def render(lang):
     </div>
     <div class="perks">
       <div class="perk"><h3>{e(t["perk1_h"])}</h3><p>{e(t["perk1_p"])}</p></div>
-      <div class="perk"><h3>{e(t["perk2_h"])}</h3><p>{e(t["perk2_p"])}</p></div>
-      <div class="perk"><h3>{e(t["perk3_h"])}</h3><p>{e(t["perk3_p"])}</p></div>
+      <div class="perk"><h3><a href="#marques">{e(t["perk2_h"])}</a></h3><p>{e(t["perk2_p"])}</p></div>
+      <div class="perk"><h3><a href="#contacte">{e(t["perk3_h"])}</a></h3><p>{e(t["perk3_p"])}</p></div>
     </div>
+    <div class="cos">{jug("13")}</div>
   </div>
 </section>
 
 <section>
-  <div class="wrap">
+  <div class="wrap dubtes">
     <div class="head">
       <p class="eyebrow">{e(t["faq_eyebrow"])}</p>
       <h2>{t["faq_h2"]}</h2>
@@ -1078,8 +1151,10 @@ def render(lang):
 </section>
 
 {video_section(lang)}<section class="quote">
+  <img src="/assets/hero/barri/{BARRI[0][0]}.webp" alt="{e(BARRI[0][3])}" width="{BARRI[0][1]}" height="{BARRI[0][2]}" loading="lazy">
   <div class="wrap">
     <blockquote>{e(t["quote_h"])}</blockquote>
+    <p class="credit">{e(BARRI[0][3])} · <a href="{BARRI[0][6]}" rel="noopener">{e(BARRI[0][4])}, CC {BARRI[0][5]}</a></p>
   </div>
 </section>
 
@@ -1087,8 +1162,8 @@ def render(lang):
   <div class="wrap">
     <p class="eyebrow">{e(t["contact_eyebrow"])}</p>
     <h2>{e(t["contact_h2"])}</h2>
-    <p>{e(t["contact_p"])}</p>
-    <a class="mail" href="mailto:voluntaris@cbgrupbarna.info">voluntaris@cbgrupbarna.info</a>
+    <div class="fila"><p>{e(t["contact_p"])}</p>
+    <a class="mail" href="mailto:voluntaris@cbgrupbarna.info">voluntaris@cbgrupbarna.info</a></div>
   </div>
 </section>
 </main>
