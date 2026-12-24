@@ -18,14 +18,15 @@
 <meta property="og:description" content="Who supports CB Grup Barna: 33 partners and 52 collaborators of the Clot and Sant Martí basketball club in Barcelona, and the perks for club families.">
 <meta property="og:url" content="https://barnapartners.eu/en/">
 <meta property="og:image" content="https://barnapartners.eu/assets/og-portada.jpg">
-<meta property="og:image:alt" content="A Grup Barna player wearing number 2 takes a jump shot.">
+<meta property="og:image:alt" content="A Wilson basketball drops through the hoop and stretches the net.">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/escut-club.png" type="image/png">
 <meta name="theme-color" content="#0b090a">
-<link rel="preload" href="/assets/hero/jug/tir.webp" as="image" type="image/webp" fetchpriority="high" media="(prefers-reduced-motion:no-preference)">
+<link rel="preload" href="/assets/hero/tir/inici.webp" as="image" type="image/webp" fetchpriority="high" media="(prefers-reduced-motion:no-preference) and (min-aspect-ratio:1/1)">
+<link rel="preload" href="/assets/hero/tir/inici-m.webp" as="image" type="image/webp" fetchpriority="high" media="(prefers-reduced-motion:no-preference) and (max-aspect-ratio:1/1)">
 <link rel="preload" href="/assets/fonts/bebas.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">
@@ -65,7 +66,7 @@
         "url": "https://barnapartners.eu/",
         "name": "CB Grup Barna · Partners"
       },
-      "dateModified": "2026-12-23",
+      "dateModified": "2026-12-24",
       "primaryImageOfPage": {
         "@type": "ImageObject",
         "url": "https://barnapartners.eu/assets/og-portada.jpg",
@@ -819,9 +820,10 @@
   .pla>*{position:absolute}
   .fons{inset:-4%;width:108%;height:108%;max-width:none;object-fit:cover;object-position:70% 50%}
   .jug{left:0;top:0;max-width:none;transform-origin:0 0}.jug[hidden]{display:none}
-  .tir canvas,.tir .fixa{inset:0;width:100%;height:100%}
-  .tir .fixa{object-fit:cover;object-position:0 50%}
-  .tir .guspires{pointer-events:none}
+  .camera{inset:0;overflow:hidden;will-change:transform}
+  .camera>*,.camera img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:8% 0}
+  .camera video,.camera .inici{visibility:hidden}.mov .camera .inici,.mov .viu .camera video{visibility:visible}
+  .mov .camera .dins{visibility:hidden}.mov .foto .camera .dins{visibility:visible}
   .vel{inset:0;background:linear-gradient(90deg,rgba(8,6,7,.82),rgba(8,6,7,.35) 38%,transparent 58%),linear-gradient(0deg,rgba(8,6,7,.85),transparent 30%)}
   .tir-text{left:clamp(20px,4vw,64px);bottom:clamp(92px,13vh,140px);max-width:min(46vw,680px);will-change:transform,opacity}
   .tir-text .eyebrow{color:#fff}
@@ -857,17 +859,15 @@
   .titol{width:min(92vw,900px);display:flex;flex-direction:column;justify-content:center;padding-left:clamp(20px,4vw,64px)}
   .fitxa{width:clamp(320px,78vh,900px)}
   .fitxa .xifra{position:absolute;left:50%;top:46%;font-family:var(--display);font-size:clamp(300px,84vh,1000px);line-height:.8;color:var(--roig);transform:translate(calc(-50% + var(--n,0px)),-50%);white-space:nowrap}
-  .fitxa img{position:absolute;left:50%;bottom:-3%;height:88%;width:auto;max-width:none;transform:translateX(calc(-50% + var(--j,0px)))}
-  .fitxa img[src$="/13.webp"]{-webkit-mask:linear-gradient(90deg,transparent,#000 16%);mask:linear-gradient(90deg,transparent,#000 16%)}
+  .fitxa img{position:absolute;left:50%;bottom:72px;height:calc(92% - 72px);width:auto;max-width:none;transform:translateX(calc(-50% + var(--j,0px)))}
+  .fitxa.cuixa img{bottom:-1px;height:88%}
   /* Cada escena (--t = recorregut propi) queda fixa mentre la següent la cobreix */
   .mov .tir,.mov .gira,.mov .equip,.mov .barri,.mov .mon{position:relative;height:calc(var(--t) + 200vh);height:calc(var(--t) + 200svh)}
   .mov .gira,.mov .equip,.mov .barri,.mov .mon{margin-top:-100vh;margin-top:-100svh}
   .mov .mon{height:calc(var(--t) + 100vh);height:calc(var(--t) + 100svh)}
-  .tir{--t:130vh}.gira{--t:190vh;z-index:1}.equip{--t:170vh;z-index:2}.barri{--t:120vh;z-index:3}.mon{--t:140vh;z-index:4}
+  .tir{--t:8vh}.gira{--t:115vh;z-index:1}.equip{--t:130vh;z-index:2}.barri{--t:95vh;z-index:3}.mon{--t:120vh;z-index:4}
   .mov .tir .pla,.mov .gira .pla,.mov .equip .pla{position:sticky;top:0}
   .mov .tira{overflow:visible;width:max-content;will-change:transform}
-  .mov .tir .fixa{display:none}
-  .tir canvas{display:none}.mov .tir canvas{display:block}
   /* Barri */
   .barri{background:var(--paper);color:#050505}
   .barri .pla{height:auto;padding:clamp(90px,12vh,140px) clamp(20px,4vw,64px)}
@@ -912,13 +912,17 @@
     .hero h1,.hero h2{font-size:clamp(60px,min(20vw,11.4vh),150px);margin:10px 0 12px}
     .hero .tir-text .btns{margin-top:16px;gap:10px;flex-wrap:nowrap}
     .tir-text .btn{padding:15px 8px;font-size:12px;letter-spacing:.03em;flex:1;text-align:center;justify-content:center}
-    .vel{background:linear-gradient(180deg,rgba(8,6,7,.86),rgba(8,6,7,.55) 34%,transparent 52%),linear-gradient(0deg,rgba(8,6,7,.96) 12%,rgba(8,6,7,.8) 24%,transparent 40%)}
-    .tir .fixa{inset:38% 0 0;height:62%;object-position:66% 50%;-webkit-mask:linear-gradient(transparent,#000 14%);mask:linear-gradient(transparent,#000 14%)}
+    .vel{background:linear-gradient(0deg,rgba(8,6,7,.96) 9%,rgba(8,6,7,.55) 19%,transparent 32%)}
+    /* L'aro comença just sota la frase: --fi és on acaba el text */
+    .tir{--h:clamp(56px,min(20vw,9.7vh),150px);--fi:calc(112px + 104px + var(--h)*2.68);--a:calc((95svh - var(--fi) - 16px)/.895)}
+    .hero .tir h1{font-size:var(--h)}
+    .camera>*{inset:calc(95svh - var(--a)) 0 auto;height:var(--a)}.camera img,.camera video{object-position:72% 0;-webkit-mask:linear-gradient(transparent,#0005 7%,#000 20%,#000 78%,transparent);mask:linear-gradient(transparent,#0005 7%,#000 20%,#000 78%,transparent)}
+    .camera img{height:100%;inset:0}
     .gira .pla{--f:min(38.5vw,17vh)}.gira .eyebrow{top:clamp(26px,5vh,54px)}
     .hero .gira h2{inset:calc(clamp(26px,5vh,54px) + 42px) 20px auto;line-height:.86}.gira .lin,.gira .lin:nth-child(2){position:static;display:block}.gira .mot{display:block}
     .hero .gira .lead{bottom:auto;top:clamp(22px,4.6vh,50px);right:20px;max-width:23ch;font-size:13px;text-wrap:balance}.gira .fixa{top:70.5%;left:50%;height:auto;width:min(86vw,43vh)}.gira .ombra{left:50%;top:88%;width:min(62vw,40vh);height:4vh}
     .titol{width:80vw}.mov .titol{width:96vw;margin-right:15vw}
-    .fitxa{width:min(104vw,60vh)}.fitxa .xifra{font-size:min(112vw,70vh)}.fitxa img{height:auto;max-height:80%;max-width:94vw;bottom:6%}
+    .fitxa{width:min(104vw,60vh)}.fitxa .xifra{font-size:min(112vw,70vh)}.fitxa img{height:auto;max-height:80%;max-width:94vw;bottom:76px}.fitxa.cuixa img{bottom:-1px;max-height:none;height:min(82%,190vw);max-width:none}
     .peu .regla{display:none}.peu>div{justify-content:space-between;font-size:11px;letter-spacing:.06em;white-space:nowrap}
     .hero .equip h2,.hero .barri h2,.hero .mon h2{font-size:min(19vw,11.4vh)}
     .mon .pla,.mov .mon .pla{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;align-content:start}
@@ -931,9 +935,12 @@
     .ciutats li{grid-template-columns:minmax(0,1fr);min-height:36vh;align-content:center}
     .ciutats .ciutat{font-size:min(19vw,12vh)}.ciutats .logos span{width:36vw}
   }
+  @media (max-width:1400px) and (min-aspect-ratio:1/1){.hero .tir-text .btns{gap:10px;flex-wrap:nowrap}.tir-text .btn{padding:14px 16px;font-size:12.5px;letter-spacing:.02em;white-space:nowrap}.hero .tir-text .lead{max-width:min(31vw,430px)}}
+  @media (max-height:520px) and (min-aspect-ratio:1/1){.camera>*{inset:0 -14% 0 14%}.camera img,.camera video{-webkit-mask:linear-gradient(90deg,transparent,#000 22%);mask:linear-gradient(90deg,transparent,#000 22%)}.camera img{inset:0}}
+  @media (max-height:700px) and (max-aspect-ratio:1/1){.hero .tir .lead{display:none}.hero .tir-text .btns{margin-top:auto}.tir{--fi:calc(112px + 52px + var(--h)*2.68)}}
   /* Tauleta vertical */
   @media (min-width:700px) and (max-aspect-ratio:1/1){
-    .tir-text{top:132px;bottom:104px;left:40px;right:40px}.hero h1{font-size:min(20vw,9.2vh)}
+    .tir-text{top:132px;bottom:104px;left:40px;right:40px}.tir{--h:min(20vw,9.2vh);--fi:calc(132px + 126px + var(--h)*2.68)}html[lang^=zh] .tir{--fi:calc(132px + 144px + var(--h)*2.68)}
     .casa header .wrap{padding-inline:40px}
     .tir-text .eyebrow{font-size:14px}.hero .tir-text .lead{font-size:20px}
     .tir-text .btn{font-size:15px;padding:20px 12px;max-width:320px}
@@ -1049,8 +1056,6 @@
   .card.dark .cos{background:radial-gradient(70% 70% at 55% 60%,#4a0f13,transparent)}
   .num{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);font-family:var(--display);font-size:clamp(400px,47vw,880px);line-height:.8;color:var(--roig);font-variant-numeric:tabular-nums}
   .cos img{position:absolute;left:50%;top:7%;height:122%;width:auto;max-width:none;transform:translateX(-50%)}
-  .cos .j13{-webkit-mask:linear-gradient(90deg,transparent,#000 16%);mask:linear-gradient(90deg,transparent,#000 16%)}
-  .j14{left:60.5%!important;height:108%!important}.num:has(+.j14){left:44%;scale:.93}
   .peu-card{position:relative;padding:clamp(22px,2.4vw,44px);border-top:4px solid var(--roig);display:grid;grid-template-columns:auto minmax(0,460px);justify-content:space-between;gap:12px 40px;flex:1}
   .card h3{font-size:clamp(38px,3.6vw,68px)}
   .card p{font-size:clamp(15px,1.1vw,18px)}
@@ -1116,7 +1121,7 @@
   @media(max-width:1000px){.peu-card{grid-template-columns:1fr}.ybc{grid-template-columns:1fr}.perk{grid-template-columns:1fr}}
   @media(max-width:800px){
     .groups,.dubtes{grid-template-columns:1fr}
-    .card .cos{height:112vw;max-height:680px}.num{font-size:min(108vw,660px)}.j14{height:100%!important;left:58%!important}
+    .card .cos{height:112vw;max-height:680px}.num{font-size:min(108vw,660px)}
     .pagines a{grid-template-columns:minmax(0,1fr) 104px;gap:2px 14px}.pagines .nom{align-self:end}.pagines small{grid-row:2;align-self:start;font-size:14px}.logo-p{grid-column:2;grid-row:1/3;height:80px;padding:10px}
     .familia .wrap{grid-template-columns:1fr}.familia .cos{grid-column:1;grid-row:auto;min-height:118vw}.familia .cos img{height:116%}.perks{padding-bottom:36px}
     .ybc-grid{grid-template-columns:1fr 1fr;gap:20px 12px}
@@ -1154,9 +1159,11 @@
 <section class="hero" data-noms="The essence of Barna|The ball|The team|The neighbourhood|The partners">
   <section class="tir" data-escena>
     <div class="pla">
-      <img class="fons" src="/assets/hero/fons.webp" alt="" fetchpriority="high">
-      <img class="jug" src="/assets/hero/jug/tir.webp" alt="" fetchpriority="high" hidden>
-      <img class="fixa" src="/assets/hero/quieta.webp" loading="lazy" alt="A Grup Barna player wearing number 2 takes a jump shot." width="2560" height="1440">
+      <div class="camera">
+        <picture class="inici"><source media="(max-aspect-ratio:1/1)" srcset="/assets/hero/tir/inici-m.webp"><img src="/assets/hero/tir/inici.webp" alt="" width="1920" height="1080" fetchpriority="high"></picture>
+        <picture class="dins"><source media="(max-aspect-ratio:1/1)" srcset="/assets/hero/tir/dins-m.webp"><img src="/assets/hero/tir/dins.webp" alt="A Wilson basketball drops through the hoop and stretches the net." width="1920" height="1080" loading="lazy"></picture>
+        <video data-d="/assets/hero/tir/tir.mp4" data-m="/assets/hero/tir/tir-m.mp4" muted playsinline preload="auto" aria-hidden="true" tabindex="-1" disablepictureinpicture disableremoteplayback></video>
+      </div>
       <div class="vel"></div>
       <div class="tir-text">
         <p class="eyebrow">Partners and collaborators · Ser Barna</p>
@@ -1167,9 +1174,6 @@
           <a class="btn ghost" href="#contacte">Want to become a partner?</a>
         </div>
       </div>
-      <canvas class="bola" aria-hidden="true"></canvas>
-      <canvas class="guspires" aria-hidden="true"></canvas>
-      <img class="jug pilota" src="/assets/hero/jug/pilota.webp" alt="" hidden>
     </div>
   </section>
   <section class="gira" data-escena="clar">
@@ -1186,11 +1190,12 @@
     <div class="pla">
       <div class="tira">
         <div class="titol"><p class="eyebrow">The team</p><h2>And this is<br>what they make<br><em>possible</em></h2></div>
-        <figure class="fitxa"><span class="xifra" aria-hidden="true">44</span><img src="/assets/hero/jug/44.webp" alt="Number 44" width="977" height="2407" loading="lazy"></figure>
-        <figure class="fitxa"><span class="xifra" aria-hidden="true">13</span><img src="/assets/hero/jug/13.webp" alt="Number 13" width="1615" height="2410" loading="lazy"></figure>
-        <figure class="fitxa"><span class="xifra" aria-hidden="true">2</span><img src="/assets/hero/jug/2.webp" alt="Number 2" width="819" height="2363" loading="lazy"></figure>
-        <figure class="fitxa"><span class="xifra" aria-hidden="true">14</span><img src="/assets/hero/jug/14.webp" alt="Number 14" width="1530" height="2198" loading="lazy"></figure>
-        <figure class="fitxa"><span class="xifra" aria-hidden="true">9</span><img src="/assets/hero/jug/9.webp" alt="Number 9" width="1396" height="2285" loading="lazy"></figure>
+        <figure class="fitxa cuixa"><span class="xifra" aria-hidden="true">6</span><img src="/assets/hero/jug/6.webp" alt="Number 6" width="578" height="1200" loading="lazy"></figure>
+        <figure class="fitxa"><span class="xifra" aria-hidden="true">9</span><img src="/assets/hero/jug/9.webp" alt="Number 9" width="822" height="1344" loading="lazy"></figure>
+        <figure class="fitxa cuixa"><span class="xifra" aria-hidden="true">14</span><img src="/assets/hero/jug/14.webp" alt="Number 14" width="952" height="1941" loading="lazy"></figure>
+        <figure class="fitxa"><span class="xifra" aria-hidden="true">7</span><img src="/assets/hero/jug/7.webp" alt="Number 7" width="464" height="1803" loading="lazy"></figure>
+        <figure class="fitxa"><span class="xifra" aria-hidden="true">23</span><img src="/assets/hero/jug/23.webp" alt="Number 23" width="1098" height="1654" loading="lazy"></figure>
+        <figure class="fitxa"><span class="xifra" aria-hidden="true">14</span><img src="/assets/hero/jug/14m.webp" alt="Number 14" width="900" height="1293" loading="lazy"></figure>
       </div>
     </div>
   </section>
@@ -1321,12 +1326,12 @@
     </div>
     <div class="groups">
       <article class="card">
-        <div class="cos"><span class="num">33</span><img class="j14" src="/assets/hero/jug/14.webp" alt="Number 14" width="1530" height="2198" loading="lazy"></div>
+        <div class="cos"><span class="num">33</span><img class="j6" src="/assets/hero/jug/6.webp" alt="Number 6" width="578" height="1200" loading="lazy"></div>
         <div class="peu-card"><h3>Partners</h3>
         <p>Sponsors who make a financial contribution to the club. If they also provide products or prizes, they stay in this group.</p></div>
       </article>
       <article class="card dark">
-        <div class="cos"><span class="num">52</span><img class="j44" src="/assets/hero/jug/44.webp" alt="Number 44" width="977" height="2407" loading="lazy"></div>
+        <div class="cos"><span class="num">52</span><img class="j9" src="/assets/hero/jug/9.webp" alt="Number 9" width="822" height="1344" loading="lazy"></div>
         <div class="peu-card"><h3>Collaborators</h3>
         <p>Brands that provide products, services, discounts, tickets or raffle prizes. An in-kind exchange, without financial sponsorship.</p></div>
       </article>
@@ -1375,7 +1380,7 @@
       <div class="perk"><h3><a href="#marques">By sector</a></h3><p>Brands are grouped by sector so you can find what you need: sport, health, food and drink, services and more.</p></div>
       <div class="perk"><h3><a href="#contacte">Become a partner</a></h3><p>If you want to support the club and its players, get in touch. We will explain how it works and what you gain.</p></div>
     </div>
-    <div class="cos"><img class="j13" src="/assets/hero/jug/13.webp" alt="Number 13" width="1615" height="2410" loading="lazy"></div>
+    <div class="cos"><img class="j14" src="/assets/hero/jug/14.webp" alt="Number 14" width="952" height="1941" loading="lazy"></div>
   </div>
 </section>
 
