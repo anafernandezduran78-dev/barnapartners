@@ -20,6 +20,7 @@ import unicodedata
 
 BASE = "https://barnapartners.eu"
 AVUI = datetime.date.today().isoformat()
+FITXES_DATA = "2026-12-26"  # últim canvi de les fitxes de partners (aquamiga, onlywell…)
 ROOT = pathlib.Path(__file__).parent
 LANGS = ["ca", "es", "en", "zh"]
 PATHS = {"ca": "/", "es": "/es/", "en": "/en/", "zh": "/zh/"}
@@ -28,8 +29,8 @@ OG_LOCALE = {"ca": "ca_ES", "es": "es_ES", "en": "en_GB", "zh": "zh_CN"}
 
 T = {
     "ca": {
-        "title": "Partners i col·laboradors | CB Grup Barna",
-        "description": "Qui acompanya el CB Grup Barna: 52 marques (33 partners i 19 col·laboradors) del club de bàsquet del Clot i Sant Martí, Barcelona, i els avantatges per a les famílies.",
+        "title": "Partners del CB Grup Barna, club de bàsquet a Barcelona",
+        "description": "Les 52 marques que acompanyen el CB Grup Barna, club de bàsquet del Clot i Sant Martí (Barcelona): 33 partners, 19 col·laboradors i avantatges.",
         "eyebrow": "Partners i col·laboradors · Ser Barna",
         "h1": 'Qui fa<br>possible<br><em>el Barna</em>',
         "lead": "Empreses i marques que acompanyen el club de bàsquet del Clot i Sant Martí. Els partners hi aporten suport econòmic; els col·laboradors, producte, serveis i premis. Totes tenen un vincle directe amb les famílies del club.",
@@ -57,7 +58,7 @@ T = {
             ("Què és un col·laborador?",
              "Un col·laborador és una de les 19 marques que aporten productes, serveis, descomptes, entrades o premis per a sorteigs. És un intercanvi en espècie, sense patrocini econòmic."),
             ("Quins avantatges tenen les famílies del club?",
-             "Algunes marques partners i col·laboradores tenen avantatges per a les famílies del CB Grup Barna. Escriu al club per WhatsApp o per correu i et diem quins hi ha ara."),
+             "Les famílies del CB Grup Barna tenen un 10 % de descompte a Aquamiga (osmosi inversa) amb el codi BARNA-AQUAMIGA, i els socis, descomptes especials en compra a Your Beauty Corner (parafarmàcia i perfumeria a Sant Martí). Per saber quins altres avantatges hi ha ara, escriu al club per WhatsApp."),
             ("Com em puc fer partner o col·laborador?",
              "Escriu a voluntaris@cbgrupbarna.info o al WhatsApp del club, 698 425 153. T'expliquem com funciona el vincle i què hi guanya la teva marca."),
         ],
@@ -69,8 +70,8 @@ T = {
         "lang_label": "Idioma",
     },
     "es": {
-        "title": "Partners y colaboradores | CB Grup Barna",
-        "description": "Quién acompaña al CB Grup Barna: 52 marcas (33 partners y 19 colaboradores) del club de baloncesto del Clot y Sant Martí, Barcelona, y las ventajas para las familias.",
+        "title": "Partners del CB Grup Barna, club de baloncesto en Barcelona",
+        "description": "Las 52 marcas que acompañan al CB Grup Barna, club de baloncesto del Clot y Sant Martí (Barcelona): 33 partners, 19 colaboradores y ventajas.",
         "eyebrow": "Partners y colaboradores · Ser Barna",
         "h1": 'Quién hace<br>posible<br><em>el Barna</em>',
         "lead": "Empresas y marcas que acompañan al club de baloncesto del Clot y Sant Martí. Los partners aportan apoyo económico; los colaboradores, producto, servicios y premios. Todos tienen un vínculo directo con las familias del club.",
@@ -98,7 +99,7 @@ T = {
             ("¿Qué es un colaborador?",
              "Un colaborador es una de las 19 marcas que aportan productos, servicios, descuentos, entradas o premios para sorteos. Es un intercambio en especie, sin patrocinio económico."),
             ("¿Qué ventajas tienen las familias del club?",
-             "Algunas marcas partners y colaboradoras tienen ventajas para las familias del CB Grup Barna. Escribe al club por WhatsApp o por correo y te decimos cuáles hay ahora."),
+             "Las familias del CB Grup Barna tienen un 10 % de descuento en Aquamiga (ósmosis inversa) con el código BARNA-AQUAMIGA, y los socios, descuentos especiales en compra en Your Beauty Corner (parafarmacia y perfumería en Sant Martí). Para saber qué otras ventajas hay ahora, escribe al club por WhatsApp."),
             ("¿Cómo me hago partner o colaborador?",
              "Escribe a voluntaris@cbgrupbarna.info o al WhatsApp del club, 698 425 153. Te explicamos cómo funciona el vínculo y qué gana tu marca."),
         ],
@@ -110,8 +111,8 @@ T = {
         "lang_label": "Idioma",
     },
     "en": {
-        "title": "Partners and collaborators | CB Grup Barna",
-        "description": "Who supports CB Grup Barna: 52 brands (33 partners and 19 collaborators) behind the Clot and Sant Martí basketball club in Barcelona, and the perks for club families.",
+        "title": "Partners of CB Grup Barna, basketball club in Barcelona",
+        "description": "The 52 brands behind CB Grup Barna, the basketball club of El Clot and Sant Martí in Barcelona: 33 partners, 19 collaborators and family perks.",
         "eyebrow": "Partners and collaborators · Ser Barna",
         "h1": 'Who makes<br>it possible<br><em>for Barna</em>',
         "lead": "Companies and brands that support the Clot and Sant Martí basketball club. Partners contribute financial support; collaborators contribute products, services and prizes. All of them have a direct link with the club's families.",
@@ -139,7 +140,7 @@ T = {
             ("What is a collaborator?",
              "A collaborator is one of the 19 brands that provide products, services, discounts, tickets or raffle prizes. It is an in-kind exchange, without financial sponsorship."),
             ("What perks do club families get?",
-             "Some partner and collaborator brands offer perks to CB Grup Barna families. Write to the club on WhatsApp or by email and we will tell you what is available now."),
+             "CB Grup Barna families get 10% off at Aquamiga (reverse osmosis) with the code BARNA-AQUAMIGA, and members get special discounts on purchases at Your Beauty Corner (parapharmacy and perfumery in Sant Martí). To find out which other perks are available now, message the club on WhatsApp."),
             ("How do I become a partner or collaborator?",
              "Write to voluntaris@cbgrupbarna.info or to the club's WhatsApp, +34 698 425 153. We will explain how the partnership works and what your brand gains."),
         ],
@@ -151,7 +152,7 @@ T = {
         "lang_label": "Language",
     },
     "zh": {
-        "title": "合作伙伴与合作方 | CB Grup Barna",
+        "title": "CB Grup Barna 合作伙伴 | 巴塞罗那篮球俱乐部",
         "description": "支持 CB Grup Barna 的合作伙伴与合作方：巴塞罗那克洛特与圣马蒂篮球俱乐部的 52 个品牌（33 家合作伙伴和 19 家合作方），以及为俱乐部家庭提供的专属权益。",
         "eyebrow": "合作伙伴与合作方 · Ser Barna",
         "h1": '是谁让<br><em>Barna</em><br>成为可能',
@@ -180,7 +181,7 @@ T = {
             ("什么是合作方？",
              "合作方是 19 个品牌之一，提供产品、服务、折扣、门票或抽奖奖品。这是以实物交换为主的合作，不含资金赞助。"),
             ("俱乐部家庭可以享有哪些权益？",
-             "部分合作伙伴与合作方品牌为 CB Grup Barna 的家庭提供优惠。请通过 WhatsApp 或邮件联系俱乐部，了解目前有哪些优惠。"),
+             "CB Grup Barna 的家庭在 Aquamiga（反渗透净水）使用代码 BARNA-AQUAMIGA 可享 10% 折扣；会员在 Your Beauty Corner（圣马蒂的药妆与香水店）购物享有专属折扣。想了解目前的其他优惠，请通过 WhatsApp 联系俱乐部。"),
             ("如何成为合作伙伴或合作方？",
              "请发邮件至 voluntaris@cbgrupbarna.info，或通过俱乐部 WhatsApp +34 698 425 153 联系我们。我们会向你说明合作方式以及你的品牌能获得的回报。"),
         ],
@@ -310,17 +311,15 @@ WEBS = {
     "Quely": "https://www.quely.es/",
 }
 
-# Idiomes de cada pàgina de partner: per carpeta (/es/) o amb ?lang=. Els que no hi són s'obren en anglès.
-IDIOMES = {"/bac-de-roda/": ("carpeta", "ca es en"), "/partners/enlaza/": ("carpeta", "ca es en zh"),
-           "/your-beauty-corner/": ("lang", "ca es en"), "/aquamiga/": ("lang", "ca es en"), "/onlywell/": ("lang", "ca es en zh")}
+# Idiomes de cada pàgina de partner, un per carpeta (/es/). Els que no hi són s'obren en anglès.
+IDIOMES = {"/bac-de-roda/": "ca es en", "/partners/enlaza/": "ca es en zh",
+           "/your-beauty-corner/": "ca es en", "/aquamiga/": "ca es en", "/onlywell/": "ca es en zh"}
 
 
 def enllac(href, lang):
     """La pàgina del partner, en l'idioma de qui la visita."""
-    com, idiomes = IDIOMES[href]
+    idiomes = IDIOMES[href]
     l = lang if lang in idiomes.split() else "en"
-    if com == "lang":
-        return f"{href}?lang={l}"
     return href if l == "ca" else f"{href}{l}/"
 
 
@@ -945,6 +944,11 @@ def page_url(lang):
     return BASE + PATHS[lang]
 
 
+# La pista: l'adreça on es troba el club
+ADRECA = {"@type": "PostalAddress", "streetAddress": "Carrer de la Llacuna, 172", "postalCode": "08018",
+          "addressLocality": "Barcelona", "addressRegion": "Catalunya", "addressCountry": "ES"}
+
+
 def jsonld(lang):
     t = T[lang]
     faq_entities = [
@@ -966,10 +970,13 @@ def jsonld(lang):
             "email": "voluntaris@cbgrupbarna.info",
             "sameAs": ["https://www.instagram.com/cbgrupbarna/"],
             "areaServed": {"@type": "City", "name": "Barcelona"},
-            "location": {
-                "@type": "Place",
-                "name": "El Clot i Sant Martí, Barcelona",
-            },
+            "sport": "Basketball",
+            "telephone": "+34698425153",
+            "address": ADRECA,
+            "location": {"@type": "SportsActivityLocation", "@id": BASE + "/#pista", "name": "La Nau del Clot",
+                         "address": ADRECA, "hasMap": ONSOM_MAPS.replace("&amp;", "&")},
+            "contactPoint": {"@type": "ContactPoint", "contactType": "partnerships", "telephone": "+34698425153",
+                             "email": "voluntaris@cbgrupbarna.info", "availableLanguage": ["ca", "es", "en"]},
         },
         {
             "@type": "WebPage",
@@ -1564,10 +1571,14 @@ def main():
         )
         alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{page_url("ca")}"/>'
         sitemap.append(f"  <url><loc>{page_url(c)}</loc><lastmod>{AVUI}</lastmod><changefreq>monthly</changefreq>{alts}</url>")
-    sitemap.append("  <url><loc>https://barnapartners.eu/aquamiga/</loc></url>")
-    sitemap.append("  <url><loc>https://barnapartners.eu/your-beauty-corner/</loc><changefreq>monthly</changefreq></url>")
-    sitemap.append("  <url><loc>https://barnapartners.eu/bac-de-roda/</loc><changefreq>monthly</changefreq></url>")
-    sitemap.append("  <url><loc>https://barnapartners.eu/onlywell/</loc></url>")
+    for href, idiomes in IDIOMES.items():
+        if href == "/partners/enlaza/":  # noindex
+            continue
+        ls = idiomes.split()
+        adr = {l: BASE + href + ("" if l == "ca" else l + "/") for l in ls}
+        alts = "".join(f'<xhtml:link rel="alternate" hreflang="{HTML_LANG[l]}" href="{adr[l]}"/>' for l in ls)
+        alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{adr["ca"]}"/>'
+        sitemap += [f"  <url><loc>{adr[l]}</loc><lastmod>{FITXES_DATA}</lastmod><changefreq>monthly</changefreq>{alts}</url>" for l in ls]
     sitemap.append("</urlset>")
     write(ROOT / "sitemap.xml", "\n".join(sitemap) + "\n")
 
@@ -1608,7 +1619,8 @@ Sitemap: https://barnapartners.eu/sitemap.xml
 - [Partners and collaborators (EN)]({page_url("en")})
 - [合作伙伴与合作方 (ZH)]({page_url("zh")})
 - [Your Beauty Corner (CA)](https://barnapartners.eu/your-beauty-corner/): parafarmàcia i perfumeria a Sant Martí, partner del club, amb productes de la botiga en línia.
-- [Aquamiga (CA)](https://barnapartners.eu/aquamiga/): osmosi inversa a Barcelona, partner del club.
+- [Aquamiga (CA)](https://barnapartners.eu/aquamiga/): osmosi inversa a Barcelona, partner del club. També [ES](https://barnapartners.eu/aquamiga/es/) i [EN](https://barnapartners.eu/aquamiga/en/).
+- [Onlywell (CA)](https://barnapartners.eu/onlywell/): fabricant de cinta esportiva de Shenzhen, col·laborador del club. També [ES](https://barnapartners.eu/onlywell/es/), [EN](https://barnapartners.eu/onlywell/en/) i [ZH](https://barnapartners.eu/onlywell/zh/).
 - [Clínica Dental Bac de Roda (CA)](https://barnapartners.eu/bac-de-roda/): clínica dental de barri a Sant Martí, col·laboradora del club.
 
 ## Dades verificables
