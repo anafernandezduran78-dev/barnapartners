@@ -203,11 +203,14 @@
   .prod-search-wrap{margin:0 0 16px}
   .prod-search{width:100%;max-width:520px;padding:12px 16px;border:2px solid var(--plum);border-radius:999px;font:inherit;font-size:16px}
   .prod-empty{grid-column:1/-1;padding:24px 0;text-align:center}
+  .torna{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}.torna:hover{text-decoration:underline}.torna::before{content:"";display:inline-block;width:8px;height:8px;border-left:2px solid;border-bottom:2px solid;transform:rotate(45deg);margin-right:9px}
+  .torna{position:absolute;left:20px;top:4px;z-index:2;color:#000;font-family:"Helvetica Neue",Arial,sans-serif}.lang button{min-width:44px;min-height:44px}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
+<a class="torna" href="/#marques">Totes les marques</a>
 <div class="lang" role="group" aria-label="Idioma">
   <button type="button" data-lang="ca" aria-pressed="true" data-kpi="idioma_ca">CA</button>
   <button type="button" data-lang="es" aria-pressed="false" data-kpi="idioma_es">ES</button>
@@ -563,6 +566,7 @@ function setLang(l){
   LANG = l;
   const t = T[l];
   document.documentElement.lang = l;
+  const torna=document.querySelector('.torna'),aon=({ca:['/','Totes les marques'],es:['/es/','Todas las marcas'],en:['/en/','All brands'],zh:['/zh/','所有品牌']})[l]; torna.href=aon[0]+'#marques'; torna.textContent=aon[1];
   document.querySelectorAll('[data-t]').forEach(el=>{
     const k = el.dataset.t;
     if(t[k] !== undefined) el.textContent = t[k];

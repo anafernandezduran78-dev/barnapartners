@@ -7,6 +7,10 @@
 <meta name="description" content="Enlaza, partner del CB Grup Barna.">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://barnapartners.eu/partners/enlaza/">
+<link rel="alternate" hreflang="ca" href="https://barnapartners.eu/partners/enlaza/">
+<link rel="alternate" hreflang="es" href="https://barnapartners.eu/partners/enlaza/es/">
+<link rel="alternate" hreflang="en" href="https://barnapartners.eu/partners/enlaza/en/">
+<link rel="alternate" hreflang="zh-Hans" href="https://barnapartners.eu/partners/enlaza/zh/">
 <link rel="icon" href="/assets/escut-club.png" type="image/png">
 <meta name="theme-color" content="#0b090a">
 <style>
@@ -20,12 +24,15 @@
   a{color:inherit}
   main{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;display:grid;align-items:end;padding:140px var(--v) clamp(32px,6vh,72px)}
   .fons,.cistella{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .cistella{object-position:100% 50%}
+  .cistella{object-position:88% 0}
   main::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,6,7,.86),rgba(8,6,7,.3) 48%,transparent 64%)}
   header{position:absolute;z-index:3;top:20px;left:var(--v)}
   header img{height:88px;width:auto}
+  .lang{position:absolute;z-index:3;top:20px;right:var(--v);display:flex}
+  .lang a{min-width:44px;min-height:44px;display:grid;place-items:center;font-size:14px;font-weight:700;letter-spacing:1px;text-decoration:none}
+  .lang a[aria-current]{box-shadow:inset 0 -2px var(--roig)}
   .text{position:relative;z-index:2;max-width:620px}
-  .eyebrow{font-weight:800;font-size:12px;letter-spacing:3px;text-transform:uppercase}
+  .eyebrow{font-weight:800;font-size:14px;letter-spacing:3px;text-transform:uppercase}
   .eyebrow::before{content:"";display:block;width:56px;height:4px;background:var(--roig);margin-bottom:16px}
   .marca{background:#fff;padding:clamp(28px,4vw,56px);margin:22px 0 26px;width:min(100%,520px)}
   .marca img{width:100%;height:auto}
@@ -38,7 +45,7 @@
   .ocult{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   @media(max-width:800px){
     main{padding-top:88vw}
-    .cistella{height:100vw;object-position:88% 50%}
+    .cistella{height:100vw;object-position:82% 50%}
     main::after{background:linear-gradient(0deg,#0b090a 45%,transparent 80%)}
     .btn{flex:1 1 100%;text-align:center}
   }
@@ -47,15 +54,16 @@
 </head>
 <body>
 <header><a href="/" aria-label="CB Grup Barna"><img src="/assets/escut-club.webp" alt="Escut del CB Grup Barna" width="88" height="117"></a></header>
+<nav class="lang" aria-label="Idioma"><a href="/partners/enlaza/" hreflang="ca" lang="ca" aria-current="page">CA</a> <a href="/partners/enlaza/es/" hreflang="es" lang="es">ES</a> <a href="/partners/enlaza/en/" hreflang="en" lang="en">EN</a> <a href="/partners/enlaza/zh/" hreflang="zh-Hans" lang="zh-Hans">中文</a></nav>
 <main>
   <img class="fons" src="/assets/hero/fons.webp" alt="">
-  <img class="cistella" src="/assets/hero/hd/060.webp" alt="" width="2560" height="1440">
+  <img class="cistella" src="/assets/hero/tir/dins.webp" alt="" width="1920" height="1080">
   <div class="text">
     <p class="eyebrow">Partner del club</p>
     <h1 class="ocult">Enlaza</h1>
     <div class="marca"><img src="/assets/partners/catalog/enlaza.png" alt="Enlaza"></div>
     <p>Enlaza és un dels 33 partners del CB Grup Barna. Per saber-ne més o proposar-te com a partner, escriu-nos.</p>
-    <p class="btns"><a class="btn primary" href="mailto:voluntaris@cbgrupbarna.info">Escriu-nos</a><a class="btn" href="/#marques">Totes les marques</a></p>
+    <p class="btns"><a class="btn primary" href="https://wa.me/34698425153?text=Hola%21%20Us%20escric%20des%20de%20la%20fitxa%20d%27Enlaza%20a%20la%20web%20de%20partners%20del%20Barna." target="_blank" rel="noopener">Escriu-nos per WhatsApp</a><a class="btn" href="/#marques">Totes les marques</a></p>
   </div>
 </main>
 </body>

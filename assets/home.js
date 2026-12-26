@@ -11,6 +11,13 @@
   // El desplaçament suau, només un cop carregada: un enllaç a #marques hi ha d'anar directe.
   addEventListener("load", () => setTimeout(() => document.documentElement.classList.add("llest"), 300));
 
+  // L'idioma del menú es tanca amb Escape o tocant fora.
+  const idiomes = $(".idiomes");
+  if (idiomes) {
+    document.addEventListener("click", ev => { if (idiomes.open && !idiomes.contains(ev.target)) idiomes.open = false; });
+    idiomes.addEventListener("keydown", ev => { if (ev.key === "Escape" && idiomes.open) { idiomes.open = false; $("summary", idiomes).focus(); } });
+  }
+
   if ($(".filtres")) cercador();
   if ($(".mov .tir")) portada();
 
@@ -18,7 +25,7 @@
   function cercador() {
     const form = $(".filtres"), camp = $("#cerca"), llista = $(".fitxes"), buit = $(".buit");
     const marcador = $(".marcador", form), unitat = $(".unitat", form), veu = $("[role=status]", form);
-    const xips = $$(".xip", form);
+    const xips = $$(".xip", form), consell = $(".consell");
     const marques = $$("li", llista).map(li => ({
       li, tipus: li.dataset.t, sectors: li.dataset.s.split(" "), text: " " + li.dataset.q
     }));
@@ -35,12 +42,54 @@
       return text.includes(mot.length > 3 ? mot : " " + mot);
     }
 
+    // Quantes lletres separen dues paraules (canviar, treure, afegir o girar-ne dues de seguides).
+    function distancia(a, b) {
+      let abans = [], fila = Array.from({ length: b.length + 1 }, (_, j) => j);
+      for (let i = 1; i <= a.length; i++) {
+        const nova = [i];
+        for (let j = 1; j <= b.length; j++) {
+          nova[j] = Math.min(fila[j] + 1, nova[j - 1] + 1, fila[j - 1] + (a[i - 1] !== b[j - 1]));
+          if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) nova[j] = Math.min(nova[j], abans[j - 2] + 1);
+        }
+        abans = fila; fila = nova;
+      }
+      return fila[b.length];
+    }
+    const sembla = (text, mot) => {
+      if (mot.length < 4 || /[^\x00-\x7f]/.test(mot)) return hiEs(text, mot);
+      const marge = mot.length > 7 ? 2 : 1;
+      return hiEs(text, mot) || text.split(" ").some(p => p.length > 3 && Math.abs(p.length - mot.length) <= marge && distancia(p, mot) <= marge);
+    };
+    // Sector que hi encaixa quan la paraula és un tipus de lloc («pizza», «metge») i no una marca.
+    const sectorDe = mots => xips.find(x => x.dataset.sector && mots.some(mot => mot.length > 2 &&
+      (/[^\x00-\x7f]/.test(mot) ? x.dataset.mots.includes(mot) : x.dataset.mots.split(" ").some(p => p === mot || p + "s" === mot))));
+
+    // Què surt amb el text escrit: coincidència directa; si no n'hi ha, el sector o les marques semblants.
+    function perText(mots) {
+      const directe = marques.map(m => mots.every(mot => hiEs(m.text, mot)));
+      if (!mots.length) return { hi: directe };
+      const sector = sectorDe(mots);
+      if (directe.includes(true)) return { hi: directe, sector };
+      const hi = marques.map(m => sector ? m.sectors.includes(sector.dataset.sector) : mots.every(mot => sembla(m.text, mot)));
+      return { hi, sector, semblants: hi.includes(true) };
+    }
+
+    function aconsella({ sector, semblants }) {
+      const parts = [];
+      if (semblants) parts.push(consell.dataset.semblants.replace("{q}", () => estat.q.trim()));
+      if (sector && !estat.sector) {
+        const boto = Object.assign(document.createElement("button"), { type: "button", className: "xip", textContent: sector.textContent });
+        boto.addEventListener("click", () => { estat.q = camp.value = ""; estat.sector = sector.dataset.sector; aplica(true); sector.focus({ preventScroll: true }); });
+        parts.push(consell.dataset.sector + " ", boto);
+      }
+      consell.replaceChildren(...parts.map(p => typeof p === "string" ? Object.assign(document.createElement("span"), { textContent: p }) : p));
+      consell.hidden = !parts.length;
+    }
+
     function aplica(anima) {
-      const mots = norm(estat.q).split(" ").filter(Boolean);
-      const surt = marques.map(m =>
-        (!estat.tipus || m.tipus === estat.tipus) &&
-        (!estat.sector || m.sectors.includes(estat.sector)) &&
-        mots.every(mot => hiEs(m.text, mot)));
+      const troba = perText(norm(estat.q).split(" ").filter(Boolean));
+      const passa = (m, i, sector, tipus) => troba.hi[i] && (!tipus || m.tipus === tipus) && (!sector || m.sectors.includes(sector));
+      const surt = marques.map((m, i) => passa(m, i, estat.sector, estat.tipus));
       const n = surt.filter(Boolean).length;
 
       anima = anima && !quiet.matches;
@@ -85,14 +134,19 @@
 
       xips.forEach(x => {
         const grup = "sector" in x.dataset ? "sector" : "tipus";
-        x.setAttribute("aria-pressed", x.dataset[grup] === estat[grup]);
+        const valor = x.dataset[grup], tots = !valor;
+        x.setAttribute("aria-pressed", tots ? !estat.sector && !estat.tipus && !estat.q.trim() : valor === estat[grup]);
+        // Un filtre que no donaria cap marca s'apaga.
+        x.disabled = !tots && valor !== estat[grup] && !marques.some((m, i) =>
+          grup === "sector" ? passa(m, i, valor, estat.tipus) : passa(m, i, estat.sector, valor));
       });
+      aconsella(troba);
       const frase = n === 1 ? veu.dataset.una : veu.dataset.moltes;
       compta(n, anima);
       unitat.textContent = frase;
       clearTimeout(rellotge);
       rellotge = setTimeout(() => {
-        veu.textContent = n ? `${n} ${frase}` : veu.dataset.buit;
+        veu.textContent = n ? (troba.semblants ? $("span", consell).textContent + " " : "") + `${n} ${frase}` : veu.dataset.buit;
         desa();
       }, 350);
     }
@@ -127,7 +181,8 @@
       const x = ev.target.closest(".xip");
       if (!x) return;
       const grup = "sector" in x.dataset ? "sector" : "tipus";
-      estat[grup] = x.getAttribute("aria-pressed") === "true" ? "" : x.dataset[grup];
+      if (!x.dataset[grup]) estat.q = estat.sector = estat.tipus = camp.value = "";      // «Tots» ho treu tot
+      else estat[grup] = x.getAttribute("aria-pressed") === "true" ? "" : x.dataset[grup];
       aplica(true);
     });
     $("button", buit).addEventListener("click", () => {
@@ -156,6 +211,7 @@
     let rx = 0, ry = 0, vx = 0, vy = 0;                 // punter: paral·laxi suau
     // Les lletres de cada escena s'apaguen abans que l'escena següent les arribi a tapar.
     const lletres = [".gira", ".equip", ".barri"].map(s => $$(".eyebrow,h2,.xifra,.album figcaption", $(s, hero)).map(el => ({ el, baix: 0, o: 1 })));
+    const tactil = matchMedia("(pointer: coarse)").matches;
     let mides = null, qual = 1, lentes = 0;                          // posicions desades i qualitat segons l'aparell
     const xarxa = navigator.connection, lent = !!xarxa && (xarxa.saveData || /2g|3g/.test(xarxa.effectiveType || ""));   // connexió fluixa: la meitat de fotogrames
     elTir();
@@ -167,9 +223,13 @@
       lletres.forEach(l => l.forEach(x => { x.baix = x.el.getBoundingClientRect().bottom - x.el.closest(".pla").getBoundingClientRect().top; }));
       // Lloc de cada ciutat amb la llista sense desplaçar, i on acaba el títol quan és a sobre (vertical).
       llista.style.transform = "";
+      mides.quieta = getComputedStyle(llista).getPropertyValue("--quieta").trim() === "1";     // vertical: totes les ciutats alhora
+      if (mides.quieta) ciutats.forEach(c => { c.style.opacity = ""; delete c.dataset.v; });
       const dalt = $(".pla", escenes[4]).getBoundingClientRect().top, titol = $(".rotul", escenes[4]).getBoundingClientRect();
       mides.sostre = titol.right > llista.getBoundingClientRect().left + 20 ? titol.bottom - dalt : 0;
+      mides.topall = 0;
       mides.lloc = ciutats.map(c => { const l = [...c.children].map(x => x.getBoundingClientRect()); return [Math.min(...l.map(x => x.top)) - dalt, Math.max(...l.map(x => x.bottom)) - dalt]; });
+      mides.topall = Math.max(0, mides.lloc.at(-1)[1] - H * .82);       // la llista s'atura amb l'última ciutat a baix, sense mig vermell buit
       gira.mida();
       gira.joc(dret && W < 700 ? "m" : "d");
       demana();
@@ -201,8 +261,13 @@
     const full = new Image(), C = 144;
     let fulles = false;
     full.decoding = "async"; full.onload = () => { fulles = true; };
-    addEventListener("load", () => { full.src = "/assets/hero/gira/lamines.webp"; }, { once: true });
-    if (document.readyState === "complete") full.src = "/assets/hero/gira/lamines.webp";
+    // Res de l'escena de la pilota no es baixa fins que algú comença a baixar per la pàgina.
+    const baixant = new Promise(r => {
+      if (scrollY > 0) return r();
+      const va = () => { if (scrollY > 0) { removeEventListener("scroll", va); r(); } };
+      addEventListener("scroll", va, { passive: true });
+    });
+    const aLaVora = el => new Promise(r => new IntersectionObserver(([ev], o) => { if (ev.isIntersecting) { o.disconnect(); r(); } }, { rootMargin: "60% 0px" }).observe(el));
     let llavor = 7; const atzar = () => (llavor = llavor * 16807 % 2147483647) / 2147483647;
     const volen = Array.from({ length: innerWidth < 700 ? 20 : 34 }, (_, i) => ({ x: atzar(), y: atzar() * 1.2, z: .45 + atzar() ** 2 * 1.05, t: i % 6 === 5 ? 4 : i % 4, f: atzar() * 40, v: .0045 + atzar() * .005, k: atzar(), r: atzar() * 6 }));
     function lamina(c, p, x, y, mida, o) {
@@ -232,7 +297,7 @@
         set = nou; meu++; mapes.forEach(m => m.close()); mapes = new Map(); oberts = new Set(); blobs = [];
         if (prop) baixaTot();
       }
-      new IntersectionObserver(([ev], o) => { if (ev.isIntersecting) { o.disconnect(); prop = true; if (set) baixaTot(); } }, { rootMargin: "160% 0px" }).observe(pantalla);
+      baixant.then(() => aLaVora(pantalla)).then(() => { prop = true; full.src = "/assets/hero/gira/lamines.webp"; if (set) baixaTot(); });
       async function baixaTot() {
         const jo = meu, cua = new Set([0]);
         for (const k of [8, 4, 2, 1]) for (let i = 0; i < M; i += k) cua.add(i);
@@ -241,7 +306,7 @@
           for (const i of cua) {
             if (jo !== meu) return;
             cua.delete(i);
-            if (i % 2 && lent) continue;
+            if (i % 2 && (lent || tactil)) continue;          // al mòbil i la tauleta, la meitat de fotogrames
             try {
               const r = await fetch(`/assets/hero/gira/${set}/${String(i).padStart(3, "0")}.webp`), b = r.ok && await r.blob();
               if (jo !== meu) return;
@@ -336,9 +401,9 @@
           im.style.transform = `translateY(${((1 - v) * 14 - (o === i ? k * 8 : 0)).toFixed(2)}%)`;
         });
       }
-      if (m.top < H && m.bottom > 0) {
+      if (!mides.quieta && m.top < H && m.bottom > 0) {
         const [i, k] = passos(fet(m, 1), ciutats.length);
-        const puja = mescla(mides.ciutats[i], mides.ciutats[i + 1], k), y0 = Math.max(0, m.top) - puja;
+        const puja = Math.min(mides.topall, mescla(mides.ciutats[i], mides.ciutats[i + 1], k)), y0 = Math.max(0, m.top) - puja;
         llista.style.transform = `translateY(${(-puja).toFixed(1)}px)`;
         // Una ciutat s'apaga abans de passar per sota del títol o de la barra de baix.
         ciutats.forEach((c, o) => {
@@ -364,6 +429,14 @@
     document.addEventListener("visibilitychange", demana);
     new ResizeObserver(mida).observe(pla);
     document.fonts?.ready.then(mida);
+    // «Ves a les marques» hi va directe, sense passar tota la portada per davant.
+    $(".salta", peu).addEventListener("click", ev => {
+      ev.preventDefault();
+      const cap = $("#marques");
+      cap.scrollIntoView({ behavior: "instant" });
+      history.replaceState(null, "", "#marques");
+      cap.tabIndex = -1; cap.focus({ preventScroll: true });
+    });
     // «Baixa» porta a l'escena següent; des de l'última, al cercador.
     $(".baixa", peu).addEventListener("click", ev => {
       const s = escenes[actual + 1];

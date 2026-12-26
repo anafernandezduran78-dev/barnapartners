@@ -49,3 +49,7 @@ a{color:var(--tinta)}
 footer{background:var(--tinta);color:#d9d4c9;padding:36px 5vw;font-size:.88rem}
 footer p{margin:.3em 0;max-width:60rem}
 @media (max-width:720px){.top{justify-content:space-between}.marca{margin-right:0}.menu{display:none}.bloque{padding:44px 5vw}}
+
+.torna{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}.torna:hover{text-decoration:underline}.torna::before{content:"";display:inline-block;width:8px;height:8px;border-left:2px solid;border-bottom:2px solid;transform:rotate(45deg);margin-right:9px}
+.club{background:#050505;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:0 5vw;font-size:14px;font-weight:700}
+.idiomas a{font-size:14px;min-width:44px;min-height:44px;display:inline-grid;place-items:center}

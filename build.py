@@ -29,7 +29,7 @@ OG_LOCALE = {"ca": "ca_ES", "es": "es_ES", "en": "en_GB", "zh": "zh_CN"}
 T = {
     "ca": {
         "title": "Partners i col·laboradors | CB Grup Barna",
-        "description": "Qui acompanya el CB Grup Barna: 33 partners i 52 col·laboradors del club de bàsquet del Clot i Sant Martí, Barcelona, i els avantatges per a les famílies.",
+        "description": "Qui acompanya el CB Grup Barna: 52 marques (33 partners i 19 col·laboradors) del club de bàsquet del Clot i Sant Martí, Barcelona, i els avantatges per a les famílies.",
         "eyebrow": "Partners i col·laboradors · Ser Barna",
         "h1": 'Qui fa<br>possible<br><em>el Barna</em>',
         "lead": "Empreses i marques que acompanyen el club de bàsquet del Clot i Sant Martí. Els partners hi aporten suport econòmic; els col·laboradors, producte, serveis i premis. Totes tenen un vincle directe amb les famílies del club.",
@@ -44,7 +44,7 @@ T = {
         "perks_eyebrow": "Per a la família Barna",
         "perks_h2": "Ser Barna<br>té avantatges",
         "perk1_h": "Descomptes",
-        "perk1_p": "Ofertes exclusives per a famílies del club. Cada marca tindrà la seva fitxa amb l'avantatge detallat.",
+        "perk1_p": "Algunes marques tenen avantatges per a les famílies del club. Escriu-nos i et diem quins hi ha ara.",
         "perk2_h": "Per sector",
         "perk2_p": "Les marques es classifiquen per sector perquè trobis el que necessites: esport, salut, restauració, serveis i més.",
         "perk3_h": "Fes-te partner",
@@ -55,11 +55,11 @@ T = {
             ("Qui són els partners del CB Grup Barna?",
              "Els partners són 33 patrocinadors que aporten una contribució econòmica al club. Si a més cedeixen producte o premis, continuen en aquest grup."),
             ("Què és un col·laborador?",
-             "Un col·laborador és una de les 52 marques que aporta productes, serveis, descomptes, entrades o premis per a sorteigs. És un intercanvi en espècie, sense patrocini econòmic."),
+             "Un col·laborador és una de les 19 marques que aporten productes, serveis, descomptes, entrades o premis per a sorteigs. És un intercanvi en espècie, sense patrocini econòmic."),
             ("Quins avantatges tenen les famílies del club?",
-             "Les famílies del CB Grup Barna tenen accés a ofertes exclusives de les marques partners i col·laboradores. Cada marca tindrà la seva fitxa amb l'avantatge detallat."),
+             "Algunes marques partners i col·laboradores tenen avantatges per a les famílies del CB Grup Barna. Escriu al club per WhatsApp o per correu i et diem quins hi ha ara."),
             ("Com em puc fer partner o col·laborador?",
-             "Escriu a voluntaris@cbgrupbarna.info. T'expliquem com funciona el vincle i què hi guanya la teva marca."),
+             "Escriu a voluntaris@cbgrupbarna.info o al WhatsApp del club, 698 425 153. T'expliquem com funciona el vincle i què hi guanya la teva marca."),
         ],
         "quote_h": "Un club de barri es sosté entre tots.",
         "contact_eyebrow": "Contacte",
@@ -70,7 +70,7 @@ T = {
     },
     "es": {
         "title": "Partners y colaboradores | CB Grup Barna",
-        "description": "Quién acompaña al CB Grup Barna: 33 partners y 52 colaboradores del club de baloncesto del Clot y Sant Martí, Barcelona, y las ventajas para las familias.",
+        "description": "Quién acompaña al CB Grup Barna: 52 marcas (33 partners y 19 colaboradores) del club de baloncesto del Clot y Sant Martí, Barcelona, y las ventajas para las familias.",
         "eyebrow": "Partners y colaboradores · Ser Barna",
         "h1": 'Quién hace<br>posible<br><em>el Barna</em>',
         "lead": "Empresas y marcas que acompañan al club de baloncesto del Clot y Sant Martí. Los partners aportan apoyo económico; los colaboradores, producto, servicios y premios. Todos tienen un vínculo directo con las familias del club.",
@@ -85,7 +85,7 @@ T = {
         "perks_eyebrow": "Para la familia Barna",
         "perks_h2": "Ser Barna<br>tiene ventajas",
         "perk1_h": "Descuentos",
-        "perk1_p": "Ofertas exclusivas para las familias del club. Cada marca tendrá su ficha con la ventaja detallada.",
+        "perk1_p": "Algunas marcas tienen ventajas para las familias del club. Escríbenos y te decimos cuáles hay ahora.",
         "perk2_h": "Por sector",
         "perk2_p": "Las marcas se clasifican por sector para que encuentres lo que necesitas: deporte, salud, restauración, servicios y más.",
         "perk3_h": "Hazte partner",
@@ -96,11 +96,11 @@ T = {
             ("¿Quiénes son los partners del CB Grup Barna?",
              "Los partners son 33 patrocinadores que aportan una contribución económica al club. Si además ceden producto o premios, siguen en este grupo."),
             ("¿Qué es un colaborador?",
-             "Un colaborador es una de las 52 marcas que aporta productos, servicios, descuentos, entradas o premios para sorteos. Es un intercambio en especie, sin patrocinio económico."),
+             "Un colaborador es una de las 19 marcas que aportan productos, servicios, descuentos, entradas o premios para sorteos. Es un intercambio en especie, sin patrocinio económico."),
             ("¿Qué ventajas tienen las familias del club?",
-             "Las familias del CB Grup Barna tienen acceso a ofertas exclusivas de las marcas partners y colaboradoras. Cada marca tendrá su ficha con la ventaja detallada."),
+             "Algunas marcas partners y colaboradoras tienen ventajas para las familias del CB Grup Barna. Escribe al club por WhatsApp o por correo y te decimos cuáles hay ahora."),
             ("¿Cómo me hago partner o colaborador?",
-             "Escribe a voluntaris@cbgrupbarna.info. Te explicamos cómo funciona el vínculo y qué gana tu marca."),
+             "Escribe a voluntaris@cbgrupbarna.info o al WhatsApp del club, 698 425 153. Te explicamos cómo funciona el vínculo y qué gana tu marca."),
         ],
         "quote_h": "Un club de barrio se sostiene entre todos.",
         "contact_eyebrow": "Contacto",
@@ -111,7 +111,7 @@ T = {
     },
     "en": {
         "title": "Partners and collaborators | CB Grup Barna",
-        "description": "Who supports CB Grup Barna: 33 partners and 52 collaborators of the Clot and Sant Martí basketball club in Barcelona, and the perks for club families.",
+        "description": "Who supports CB Grup Barna: 52 brands (33 partners and 19 collaborators) behind the Clot and Sant Martí basketball club in Barcelona, and the perks for club families.",
         "eyebrow": "Partners and collaborators · Ser Barna",
         "h1": 'Who makes<br>it possible<br><em>for Barna</em>',
         "lead": "Companies and brands that support the Clot and Sant Martí basketball club. Partners contribute financial support; collaborators contribute products, services and prizes. All of them have a direct link with the club's families.",
@@ -126,7 +126,7 @@ T = {
         "perks_eyebrow": "For the Barna family",
         "perks_h2": "Being Barna<br>has its perks",
         "perk1_h": "Discounts",
-        "perk1_p": "Exclusive offers for club families. Each brand will have its own page with the benefit explained in detail.",
+        "perk1_p": "Some brands offer perks to club families. Write to us and we will tell you what is available now.",
         "perk2_h": "By sector",
         "perk2_p": "Brands are grouped by sector so you can find what you need: sport, health, food and drink, services and more.",
         "perk3_h": "Become a partner",
@@ -137,11 +137,11 @@ T = {
             ("Who are the partners of CB Grup Barna?",
              "Partners are 33 sponsors who make a financial contribution to the club. If they also provide products or prizes, they stay in this group."),
             ("What is a collaborator?",
-             "A collaborator is one of 52 brands that provides products, services, discounts, tickets or raffle prizes. It is an in-kind exchange, without financial sponsorship."),
+             "A collaborator is one of the 19 brands that provide products, services, discounts, tickets or raffle prizes. It is an in-kind exchange, without financial sponsorship."),
             ("What perks do club families get?",
-             "Families of CB Grup Barna have access to exclusive offers from partner and collaborator brands. Each brand will have its own page with the benefit explained in detail."),
+             "Some partner and collaborator brands offer perks to CB Grup Barna families. Write to the club on WhatsApp or by email and we will tell you what is available now."),
             ("How do I become a partner or collaborator?",
-             "Write to voluntaris@cbgrupbarna.info. We will explain how the partnership works and what your brand gains."),
+             "Write to voluntaris@cbgrupbarna.info or to the club's WhatsApp, +34 698 425 153. We will explain how the partnership works and what your brand gains."),
         ],
         "quote_h": "A neighbourhood club stands on everyone together.",
         "contact_eyebrow": "Contact",
@@ -152,7 +152,7 @@ T = {
     },
     "zh": {
         "title": "合作伙伴与合作方 | CB Grup Barna",
-        "description": "支持 CB Grup Barna 的合作伙伴与合作方：巴塞罗那克洛特与圣马蒂篮球俱乐部的 33 家合作伙伴和 52 家合作方，以及为俱乐部家庭提供的专属权益。",
+        "description": "支持 CB Grup Barna 的合作伙伴与合作方：巴塞罗那克洛特与圣马蒂篮球俱乐部的 52 个品牌（33 家合作伙伴和 19 家合作方），以及为俱乐部家庭提供的专属权益。",
         "eyebrow": "合作伙伴与合作方 · Ser Barna",
         "h1": '是谁让<br><em>Barna</em><br>成为可能',
         "lead": "这些企业与品牌支持克洛特与圣马蒂篮球俱乐部。合作伙伴提供资金支持；合作方则提供产品、服务与奖品。他们都与俱乐部的家庭保持直接联系。",
@@ -166,8 +166,8 @@ T = {
         "collab_p": "提供产品、服务、折扣、门票或抽奖奖品的品牌。以实物交换为主，不含资金赞助。",
         "perks_eyebrow": "Barna 家庭专享",
         "perks_h2": "成为 Barna 家人<br>享有专属权益",
-        "perk1_h": "专属折扣",
-        "perk1_p": "为俱乐部家庭提供的独家优惠。每个品牌都将有详细说明其优惠内容的页面。",
+        "perk1_h": "优惠",
+        "perk1_p": "部分品牌为俱乐部家庭提供优惠。请联系我们，了解目前有哪些优惠。",
         "perk2_h": "按行业分类",
         "perk2_p": "品牌按行业分类，方便你找到所需：体育、健康、餐饮、服务等等。",
         "perk3_h": "成为合作伙伴",
@@ -178,11 +178,11 @@ T = {
             ("CB Grup Barna 的合作伙伴是谁？",
              "合作伙伴是 33 家向俱乐部提供资金赞助的赞助商。如果他们同时提供产品或奖品，仍归入此类。"),
             ("什么是合作方？",
-             "合作方是 52 个品牌之一，提供产品、服务、折扣、门票或抽奖奖品。这是以实物交换为主的合作，不含资金赞助。"),
+             "合作方是 19 个品牌之一，提供产品、服务、折扣、门票或抽奖奖品。这是以实物交换为主的合作，不含资金赞助。"),
             ("俱乐部家庭可以享有哪些权益？",
-             "CB Grup Barna 的家庭可以享受合作伙伴与合作方品牌提供的专属优惠。每个品牌都将有详细说明其优惠内容的页面。"),
+             "部分合作伙伴与合作方品牌为 CB Grup Barna 的家庭提供优惠。请通过 WhatsApp 或邮件联系俱乐部，了解目前有哪些优惠。"),
             ("如何成为合作伙伴或合作方？",
-             "请发邮件至 voluntaris@cbgrupbarna.info。我们会向你说明合作方式以及你的品牌能获得的回报。"),
+             "请发邮件至 voluntaris@cbgrupbarna.info，或通过俱乐部 WhatsApp +34 698 425 153 联系我们。我们会向你说明合作方式以及你的品牌能获得的回报。"),
         ],
         "quote_h": "社区俱乐部，靠大家共同支撑。",
         "contact_eyebrow": "联系方式",
@@ -230,7 +230,7 @@ SOC_H = {"ca": "Xarxes dels partners", "es": "Redes de los partners", "en": "Par
 
 # Partners del club (partners.json, 33). Logos a assets/partners/.
 PARTNERS = [
-    ("Aquamiga", "catalog/aquamiga.svg", False, "https://anafernandezduran78-dev.github.io/partnersaquamiga/"),
+    ("Aquamiga", "catalog/aquamiga.svg", False, "/aquamiga/"),
     ("OSHEE", "catalog/oshee.png", False, None),
     ("Eix Clot", "catalog/eix-clot.svg", False, None),
     ("Eix Comercial Sant Martí", "catalog/sant-marti-eix-comercial.svg", False, None),
@@ -266,6 +266,88 @@ PARTNERS = [
 ]
 
 
+# Web oficial (o Instagram) de cada marca sense pàgina pròpia. Només adreces comprovades una a una (26/12/2026).
+# Sense web trobada: Loteria Clot, Melosa, GBK Teamswear, Kamiiso, Armony, FARDI, Four Points, Clínica Podològica M.O.
+WEBS = {
+    "OSHEE": "https://oshee.eu/",
+    "Eix Clot": "https://www.eixclot.cat/",
+    "Eix Comercial Sant Martí": "https://www.santmartieix.com/",
+    "Encants Glòries": "https://encants.cat/",
+    "Fundació Mullor": "https://www.fundaciomullor.org/",
+    "Romeo Abogados": "https://romeoabogados.com/",
+    "Westfield Glòries": "https://www.westfield.com/es/spain/glories",
+    "GBK · Globasket": "https://globasket.com/",
+    "Panteres Grogues": "https://www.panteresgrogues.org/",
+    "Time Chamber": "https://www.timechamber.es/",
+    "Wilson": "https://www.wilson.com/",
+    "Today School": "https://todayschool.es/",
+    "ESEI": "https://www.eseibusinessschool.com/",
+    "Ovella Negra": "https://ovellanegramarina.com/",
+    "Manual Color": "https://www.manualcolor.com/",
+    "Armand Òptics": "https://armandoptics.com/",
+    "Compex": "https://www.compex.com/",
+    "Elite Bags / Bags Up": "https://www.elitebags.es/",
+    "Nova Farmàcia Clot": "https://www.instagram.com/novafarmaciaclot/",
+    "EUNO Display": "https://eunodisplay.com/",
+    "Foto Jané": "https://www.fotojane.es/",
+    "Instax Fujifilm": "https://www.instax.com/",
+    "Roamix": "https://roamix.app/",
+    "Zoho": "https://www.zoho.com/",
+    "Salesforce": "https://www.salesforce.com/",
+    "Claude": "https://claude.com/",
+    "Editorial Mediterrània": "https://editorialmediterrania.com/",
+    "Acuarela Discos": "https://www.acuareladiscos.com/",
+    "Kasba Music": "https://www.kasbamusic.com/",
+    "Fisaude": "https://tienda.fisaude.com/",
+    "Duomo Ediciones": "https://www.duomoediciones.com/",
+    "BLUETTI": "https://www.bluettipower.eu/",
+    "Frutitas": "https://frutitas.eu/",
+    "Aloud Music": "https://aloudmusic.com/",
+    "Stikets": "https://www.stikets.com/",
+    "Keepgoing": "https://www.keepgoing.es/",
+    "Todotrofeo": "https://www.todotrofeo.com/",
+    "Bayeco": "https://bayeco.com/",
+    "Quely": "https://www.quely.es/",
+}
+
+# Idiomes de cada pàgina de partner: per carpeta (/es/) o amb ?lang=. Els que no hi són s'obren en anglès.
+IDIOMES = {"/bac-de-roda/": ("carpeta", "ca es en"), "/partners/enlaza/": ("carpeta", "ca es en zh"),
+           "/your-beauty-corner/": ("lang", "ca es en"), "/aquamiga/": ("lang", "ca es en"), "/onlywell/": ("lang", "ca es en zh")}
+
+
+def enllac(href, lang):
+    """La pàgina del partner, en l'idioma de qui la visita."""
+    com, idiomes = IDIOMES[href]
+    l = lang if lang in idiomes.split() else "en"
+    if com == "lang":
+        return f"{href}?lang={l}"
+    return href if l == "ca" else f"{href}{l}/"
+
+
+# WhatsApp Business del club: només un enllaç wa.me amb el missatge començat.
+WA = {
+    "ca": ("Escriu-nos per WhatsApp", "Hola! Us escric des de la web de partners del Barna."),
+    "es": ("Escríbenos por WhatsApp", "¡Hola! Os escribo desde la web de partners del Barna."),
+    "en": ("Message us on WhatsApp", "Hello! I'm writing from the Barna partners website."),
+    "zh": ("通过 WhatsApp 联系", "你好！我从 Barna 合作伙伴网站联系你们。"),
+}
+
+
+WA_ICONA = ('<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.300-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.2-.4.7-1.300.1-.2 0-.3 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.8.8-.9 1.900-.6 2.900.3 1 1 2 1.200 2.200.1.200 2 3.200 5 4.400 1.900.8 2.600.8 3.500.700.6-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.2-1.200-.1-.2-.3-.2-.5-.400Z"/></svg>')
+
+
+def wa_link(lang, text=None):
+    return "https://wa.me/34698425153?text=" + urllib.parse.quote(text or WA[lang][1])
+
+
+# Menú que acompanya la pàgina quan s'acaba la portada, i peu.
+MENU = {
+    "ca": {"nav": "Seccions", "fix": "Menú", "marques": "Marques", "ubicacio": "Ubicació", "contacte": "Contacte", "salta": "Ves a les marques", "contingut": "Salta al contingut", "dalt": "Torna a dalt", "web": "Web del club", "mapa": "Mira-ho al mapa"},
+    "es": {"nav": "Secciones", "fix": "Menú", "marques": "Marcas", "ubicacio": "Ubicación", "contacte": "Contacto", "salta": "Ir a las marcas", "contingut": "Saltar al contenido", "dalt": "Volver arriba", "web": "Web del club", "mapa": "Verlo en el mapa"},
+    "en": {"nav": "Sections", "fix": "Menu", "marques": "Brands", "ubicacio": "Location", "contacte": "Contact", "salta": "Skip to brands", "contingut": "Skip to content", "dalt": "Back to top", "web": "Club website", "mapa": "See it on the map"},
+    "zh": {"nav": "栏目", "fix": "菜单", "marques": "品牌", "ubicacio": "位置", "contacte": "联系", "salta": "直接看品牌", "contingut": "跳到内容", "dalt": "回到顶部", "web": "俱乐部官网", "mapa": "在地图上查看"},
+}
+
 # ---------- Cercador de marques ----------
 # Sectors del filtre. L'ordre d'aquí és l'ordre dels botons.
 SECTORS = {
@@ -277,6 +359,18 @@ SECTORS = {
     "comerc": {"ca": "Comerç i entitats", "es": "Comercio y entidades", "en": "Retail and associations", "zh": "商业与社团"},
     "tecnologia": {"ca": "Tecnologia", "es": "Tecnología", "en": "Technology", "zh": "科技"},
     "serveis": {"ca": "Serveis i llar", "es": "Servicios y hogar", "en": "Services and home", "zh": "服务与家居"},
+}
+
+# Paraules que porten a un sector encara que cap marca les tingui a la fitxa.
+SINONIMS = {
+    "esport": "esport deporte sport basquet baloncesto basketball gimnas gimnasio gym entrenar entrenament entrenamiento sabatilles zapatillas 篮球 健身",
+    "salut": "salut salud health metge medico doctor clinica fisio massatge masaje bellesa belleza beauty cosmetica perfum perfume 医生 健康",
+    "menjar": "restaurant restaurante pizza pizzeria menjar comida food sopar cena dinar almuerzo bar cafe cafeteria tapes tapas berenar merienda beguda bebida 餐厅 披萨 咖啡",
+    "educacio": "escola escuela school academia classes clases curs curso estudiar idiomes idiomas master universitat universidad 学校 课程",
+    "cultura": "cultura llibre libro book musica music concert concierto cinema cine oci ocio hotel viatge viaje 书 音乐 酒店",
+    "comerc": "botiga tienda shop compres compras mercat mercado market regal regalo 购物 商店",
+    "tecnologia": "tecnologia technology informatica ordinador ordenador computer mobil movil app internet 电脑 手机",
+    "serveis": "servei servicio service gestoria reforma casa hogar home impremta imprenta fotograf fotografo 服务",
 }
 
 # marca → (sectors, paraules de cerca). El primer sector és el que surt a la fitxa.
@@ -341,19 +435,23 @@ CERCA = {
     "ca": {"h2": "Troba<br>una marca", "label": "Nom, sector o servei", "ph": "Dentista, òptica",
            "sectors": "Filtra per sector", "tots": "Tots", "tipus": "Tipus de vincle",
            "una": "marca", "moltes": "marques", "buit": "Cap marca coincideix amb la cerca.", "neteja": "Esborra els filtres",
-           "fitxa": "Veure la fitxa"},
+           "fitxa": "Veure la fitxa", "web": "Web", "nova": "s'obre en una pestanya nova",
+           "semblants": "No trobem «{q}» tal com l'has escrit. Marques semblants:", "sector": "Sector que hi encaixa:"},
     "es": {"h2": "Encuentra<br>una marca", "label": "Nombre, sector o servicio", "ph": "Dentista, óptica",
            "sectors": "Filtra por sector", "tots": "Todos", "tipus": "Tipo de vínculo",
            "una": "marca", "moltes": "marcas", "buit": "Ninguna marca coincide con la búsqueda.", "neteja": "Borrar los filtros",
-           "fitxa": "Ver la ficha"},
+           "fitxa": "Ver la ficha", "web": "Web", "nova": "se abre en una pestaña nueva",
+           "semblants": "No encontramos «{q}» tal como lo has escrito. Marcas parecidas:", "sector": "Sector que encaja:"},
     "en": {"h2": "Find<br>a brand", "label": "Name, sector or service", "ph": "Dentist, optician",
            "sectors": "Filter by sector", "tots": "All", "tipus": "Type of support",
            "una": "brand", "moltes": "brands", "buit": "No brand matches your search.", "neteja": "Clear the filters",
-           "fitxa": "See the profile"},
+           "fitxa": "See the profile", "web": "Website", "nova": "opens in a new tab",
+           "semblants": "No exact match for “{q}”. Similar brands:", "sector": "Matching sector:"},
     "zh": {"h2": "查找品牌", "label": "名称、行业或服务", "ph": "牙医、眼镜",
            "sectors": "按行业筛选", "tots": "全部", "tipus": "合作形式",
            "una": "个品牌", "moltes": "个品牌", "buit": "没有符合条件的品牌。", "neteja": "清除筛选",
-           "fitxa": "查看页面"},
+           "fitxa": "查看页面", "web": "官网", "nova": "在新标签页中打开",
+           "semblants": "没有找到“{q}”。相近的品牌：", "sector": "相关行业："},
 }
 
 
@@ -423,20 +521,40 @@ CSS = """
   .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
   h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:.5px;line-height:.95}
   :lang(zh) h1,:lang(zh) h2,:lang(zh) h3{font-family:"Noto Sans SC",sans-serif;font-weight:900;letter-spacing:0;line-height:1.2}
-  .eyebrow{font-family:var(--text);font-weight:800;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:inherit}
+  .eyebrow{font-family:var(--text);font-weight:800;font-size:14px;letter-spacing:2.4px;text-transform:uppercase;color:inherit}
   .hero .eyebrow::before{content:"";display:block;width:56px;height:4px;background:var(--roig);margin-bottom:16px}.hero .mon .eyebrow::before{background:#050505}
   :lang(zh) .eyebrow{letter-spacing:1px}
   header{background:var(--blanc);color:var(--negre);border-bottom:1px solid #e3e3df}
   .top{display:flex;justify-content:space-between;align-items:center;padding-block:20px}
   .logo{height:88px;width:auto}
-  .lang{font-size:13px;font-weight:600;letter-spacing:1px;display:flex;gap:4px}
-  .lang a{text-decoration:none;opacity:.6;padding:4px 8px}
+  .lang{font-size:14px;font-weight:600;letter-spacing:1px;display:flex}
+  .lang a{text-decoration:none;opacity:.6;min-width:44px;min-height:44px;display:grid;place-items:center}
   .lang a[aria-current="true"]{opacity:1;color:var(--roig)}
   /* Portada. Sense JS o amb moviment reduït, cada escena és una imatge fixa; amb .mov les mou el scroll */
   .hero{background:#0b090a;color:#fff}
   .casa header{position:absolute;left:0;right:0;top:0;z-index:20;background:none;border:0;color:#fff}
   .casa header .wrap{max-width:none;padding-inline:clamp(20px,4vw,64px)}
   .casa .lang a{opacity:.8}.casa .lang a[aria-current="true"]{color:#fff;opacity:1;box-shadow:inset 0 -2px var(--roig)}
+  .contingut{position:absolute;left:12px;top:-80px;z-index:60;background:var(--roig);color:#fff;font-weight:800;padding:14px 20px}.contingut:focus{top:12px}
+  /* Menú prim: surt quan s'acaba la portada i acompanya la resta de la pàgina */
+  .seccions{display:flex;gap:clamp(14px,2.4vw,40px)}
+  .seccions a{display:inline-flex;align-items:center;min-height:44px;font-weight:800;font-size:14px;text-decoration:none;white-space:nowrap}
+  .casa header .seccions{margin-left:auto;margin-right:clamp(16px,3vw,48px)}
+  .casa header .top{align-items:flex-start}
+  .menu{position:sticky;top:0;z-index:30;background:var(--blanc);border-bottom:2px solid var(--negre)}
+  .casa .menu .wrap{display:flex;align-items:center;gap:clamp(12px,2.4vw,40px);height:52px}
+  .menu .escut{display:grid;place-items:center;min-width:44px;min-height:44px;margin-left:-8px}.menu .escut img{height:36px;width:auto}
+  .menu .seccions{flex:1}
+  .idiomes{position:relative}
+  .idiomes summary{display:flex;align-items:center;gap:8px;min-width:44px;min-height:44px;font-weight:800;font-size:14px;cursor:pointer;list-style:none}
+  .idiomes summary::-webkit-details-marker{display:none}
+  .idiomes summary::after{content:"";width:7px;height:7px;border-right:2px solid var(--roig);border-bottom:2px solid var(--roig);transform:rotate(45deg) translate(-2px,-2px)}
+  .casa .idiomes .lang{position:absolute;right:0;top:48px;background:var(--blanc);border:2px solid var(--negre);padding:4px}
+  .casa .idiomes .lang a{color:var(--negre);opacity:1}
+  @media(hover:hover){.seccions a:hover{text-decoration:underline;text-decoration-color:var(--roig);text-decoration-thickness:3px;text-underline-offset:6px}}
+  section[id]{scroll-margin-top:52px}
+  @media(max-width:900px){.casa header .seccions{display:none}}
+  @media(max-width:350px){.menu .escut{display:none}}
   .pla{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden}
   .pla>*{position:absolute}
   .fons{inset:-4%;width:108%;height:108%;max-width:none;object-fit:cover;object-position:70% 50%}
@@ -455,12 +573,12 @@ CSS = """
   .hero .btns{margin-top:26px}
   .hero .btn.ghost{color:#fff;border-color:#fff}
   .peu{position:sticky;bottom:0;z-index:10;height:0}
-  .peu>div{position:absolute;left:0;right:0;bottom:0;padding:10px clamp(20px,4vw,64px);display:none;align-items:center;gap:20px;font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#fff}
+  .peu>div{position:absolute;left:0;right:0;bottom:0;padding:10px clamp(20px,4vw,64px);display:none;align-items:center;gap:20px;font-weight:800;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#fff}
   .mov .peu>div{display:flex}
   .peu b{font-family:var(--display);font-weight:400;font-size:26px;letter-spacing:.04em;font-variant-numeric:tabular-nums;white-space:nowrap}.peu b i{font-style:normal;color:var(--roig)}
   .peu .regla{flex:1;height:12px;background:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 12px);opacity:.9;position:relative;-webkit-mask:linear-gradient(#000,#000);mask:linear-gradient(#000,#000)}
   .peu .regla::after{content:"";position:absolute;inset:0;background:var(--roig);transform-origin:0 50%;transform:scaleX(var(--q,0));clip-path:inset(9px 0 0)}
-  .peu .baixa{text-decoration:none;padding:12px 0;margin:-12px 0;cursor:pointer}.peu .baixa::after{content:"";display:inline-block;width:8px;height:8px;border-right:2px solid var(--roig);border-bottom:2px solid var(--roig);transform:rotate(45deg);margin:0 0 3px 10px}
+  .peu .salta{padding:12px 0;margin:-12px 0;text-underline-offset:5px;text-decoration-thickness:2px;white-space:nowrap}.peu .baixa{text-decoration:none;padding:12px 0;margin:-12px 0;cursor:pointer}.peu .baixa::after{content:"";display:inline-block;width:8px;height:8px;border-right:2px solid var(--roig);border-bottom:2px solid var(--roig);transform:rotate(45deg);margin:0 0 3px 10px}
   /* La pilota gira davant de les lletres */
   .gira{background:var(--paper);color:#050505}
   .gira .pla{--f:min(23.6vw,39.5vh)}
@@ -486,7 +604,8 @@ CSS = """
   .mov .tir,.mov .gira,.mov .equip,.mov .barri,.mov .mon{position:relative;height:calc(var(--t) + 200vh);height:calc(var(--t) + 200svh)}
   .mov .gira,.mov .equip,.mov .barri,.mov .mon{margin-top:-100vh;margin-top:-100svh}
   .mov .mon{height:calc(var(--t) + 100vh);height:calc(var(--t) + 100svh)}
-  .tir{--t:8vh}.gira{--t:115vh;z-index:1}.equip{--t:130vh;z-index:2}.barri{--t:95vh;z-index:3}.mon{--t:120vh;z-index:4}
+  .tir{--t:8vh}.gira{--t:100vh;z-index:1}.equip{--t:115vh;z-index:2}.barri{--t:90vh;z-index:3}.mon{--t:90vh;z-index:4}
+  @media(max-aspect-ratio:1/1){.tir{--t:0vh}.gira{--t:32vh}.equip{--t:50vh}.barri{--t:34vh}.mon{--t:0vh}}
   .mov .tir .pla,.mov .gira .pla,.mov .equip .pla{position:sticky;top:0}
   .mov .tira{overflow:visible;width:max-content;will-change:transform}
   /* Barri */
@@ -497,7 +616,7 @@ CSS = """
   .album img{display:block;width:100%;height:auto}
   .album figcaption{display:flex;flex-wrap:wrap;gap:0 16px;justify-content:space-between;align-items:center;padding-top:8px}
   .album figcaption b{font-family:var(--display);font-weight:400;font-size:clamp(26px,min(2.6vw,4.4vh),44px);line-height:1.1}
-  .album figcaption>*{white-space:nowrap}.album figcaption a{font-size:12px;font-weight:500;color:#5a5552;padding:4px 0}
+  .album figcaption>*{white-space:nowrap}.album figcaption a{font-size:14px;font-weight:500;color:#5a5552;padding:12px 0}
   .mov .barri .pla{position:sticky;top:0;height:100vh;height:100svh;padding:0 0 62px;display:grid;grid-template:minmax(0,1fr)/minmax(max-content,43fr) minmax(0,57fr)}
   .mov .barri .rotul{padding:0 clamp(24px,3vw,56px) 0 clamp(20px,4vw,64px);display:flex;flex-direction:column;justify-content:center}
   .mov .album{display:block;min-width:0;min-height:0}
@@ -520,19 +639,19 @@ CSS = """
   .ciutats .logos img{max-width:100%;max-height:100%;object-fit:contain;min-height:0}
   .mov .mon .pla{position:sticky;top:0;height:100vh;height:100svh;padding-block:0;align-items:center;grid-template-rows:100%}
   .mov .mon .rotul{padding-bottom:60px}
-  .mov .ciutats{align-self:start;padding-top:37vh;will-change:transform}
-  .mov .ciutats li>*{transition:opacity .35s,transform .5s cubic-bezier(.2,.7,.2,1);opacity:.4}
-  .mov .ciutats li .logos{opacity:0;transform:translateX(30px)}
+  .mov .ciutats{align-self:start;padding-top:24vh;will-change:transform}
+  .mov .ciutats li>*{transition:opacity .35s,transform .5s cubic-bezier(.2,.7,.2,1)}
+  .mov .ciutats li:not(.ara) .logos{opacity:.55}
   .mov .ciutats li.ara>*{opacity:1;transform:none}
   .peu.clar>div{background:var(--paper)}.peu.fosc>div{background:#0b090a}.peu.roig>div{background:var(--roig)}
   .peu.clar>div{color:#050505}.peu.roig b i,.peu.roig .baixa::after{color:#050505;border-color:#050505}.peu.roig .regla::after{background:#050505}
   @media (max-aspect-ratio:1/1){
     .tir-text{top:112px;bottom:78px;max-width:none;right:20px;display:flex;flex-direction:column}
-    .tir-text .eyebrow{letter-spacing:.1em;font-size:11px;margin-bottom:0}.tir-text .eyebrow::before{margin-bottom:12px}
+    .tir-text .eyebrow{letter-spacing:.04em;font-size:14px;line-height:1.35;margin-bottom:0}.tir-text .eyebrow::before{margin-bottom:12px}
     .hero .tir-text .lead{margin:0 0 auto;font-size:15px;max-width:34ch}
     .hero h1,.hero h2{font-size:clamp(60px,min(20vw,11.4vh),150px);margin:10px 0 12px}
     .hero .tir-text .btns{margin-top:16px;gap:10px;flex-wrap:nowrap}
-    .tir-text .btn{padding:15px 8px;font-size:12px;letter-spacing:.03em;flex:1;text-align:center;justify-content:center}
+    .tir-text .btn{padding:10px 8px;min-height:52px;font-size:14px;line-height:1.2;letter-spacing:0;flex:1;display:flex;align-items:center;text-align:center;justify-content:center;text-wrap:balance}
     .vel{background:linear-gradient(0deg,rgba(8,6,7,.96) 9%,rgba(8,6,7,.55) 19%,transparent 32%)}
     /* L'aro comença just sota la frase: --fi és on acaba el text */
     .tir{--h:clamp(56px,min(20vw,9.7vh),150px);--fi:calc(112px + 104px + var(--h)*2.68);--a:calc((95svh - var(--fi) - 16px)/.895)}
@@ -541,10 +660,10 @@ CSS = """
     .camera img{height:100%;inset:0}
     .gira .pla{--f:min(38.5vw,17vh)}.gira .eyebrow{top:clamp(26px,5vh,54px)}
     .hero .gira h2{inset:calc(clamp(26px,5vh,54px) + 42px) 20px auto;line-height:.86}.gira .lin,.gira .lin:nth-child(2){position:static;display:block}.gira .mot{display:block}
-    .hero .gira .lead{bottom:auto;top:clamp(22px,4.6vh,50px);right:20px;max-width:23ch;font-size:13px;text-wrap:balance}.gira .fixa{top:70.5%;left:50%;height:auto;width:min(86vw,43vh)}.gira .ombra{left:50%;top:88%;width:min(62vw,40vh);height:4vh}
+    .hero .gira .lead{bottom:auto;top:clamp(22px,4.6vh,50px);right:20px;max-width:23ch;font-size:14px;text-wrap:balance}.gira .fixa{top:70.5%;left:50%;height:auto;width:min(86vw,43vh)}.gira .ombra{left:50%;top:88%;width:min(62vw,40vh);height:4vh}
     .titol{width:80vw}.mov .titol{width:96vw;margin-right:15vw}
     .fitxa{width:min(104vw,60vh)}.fitxa .xifra{font-size:min(112vw,70vh)}.fitxa img{height:auto;max-height:80%;max-width:94vw;bottom:76px}.fitxa.cuixa img{bottom:-1px;max-height:none;height:min(82%,190vw);max-width:none}
-    .peu .regla{display:none}.peu>div{justify-content:space-between;font-size:11px;letter-spacing:.06em;white-space:nowrap}
+    .peu .regla,.peu .nom{display:none}.peu>div{justify-content:space-between;letter-spacing:.03em;white-space:nowrap}
     .hero .equip h2,.hero .barri h2,.hero .mon h2{font-size:min(19vw,11.4vh)}
     .mon .pla,.mov .mon .pla{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;align-content:start}
     .mov .mon .rotul{padding:28px 0 14px;background:var(--roig);z-index:2}
@@ -552,11 +671,14 @@ CSS = """
     .mov .barri .rotul{display:block;padding:28px 20px clamp(10px,1.8vh,26px)}
     .mov .album figcaption{padding:8px 20px 4px}
     .mon .lead{display:none}
-    .mov .ciutats{padding-top:9vh}
-    .ciutats li{grid-template-columns:minmax(0,1fr);min-height:36vh;align-content:center}
-    .ciutats .ciutat{font-size:min(19vw,12vh)}.ciutats .logos span{width:36vw}
+    /* En vertical, les sis ciutats caben en una sola pantalla: sense recorregut ni buits */
+    .mov .ciutats{--quieta:1;padding:0 0 62px;align-self:stretch;display:flex;flex-direction:column}
+    .mov .mon .pla{grid-template-rows:auto minmax(0,1fr);gap:0}
+    .ciutats li{flex:1;min-height:0;padding:4px 0;gap:4px 12px}.mov .ciutats li>*,.mov .ciutats li:not(.ara) .logos{opacity:1;transform:none}
+    .ciutats .ciutat{font-size:min(8.8vw,5.6vh);line-height:1;white-space:nowrap}.ciutats .km{margin-top:0;line-height:1.2}
+    .ciutats .logos{gap:6px}.ciutats .logos span{width:min(17vw,11vh);padding:5px}
   }
-  @media (max-width:1400px) and (min-aspect-ratio:1/1){.hero .tir-text .btns{gap:10px;flex-wrap:nowrap}.tir-text .btn{padding:14px 16px;font-size:12.5px;letter-spacing:.02em;white-space:nowrap}.hero .tir-text .lead{max-width:min(31vw,430px)}}
+  @media (max-width:1400px) and (min-aspect-ratio:1/1){.hero .tir-text .btns{gap:10px;flex-wrap:nowrap}.tir-text .btn{padding:14px 16px;font-size:14px;letter-spacing:0;white-space:nowrap}.hero .tir-text .lead{max-width:min(31vw,430px)}}
   @media (max-height:520px) and (min-aspect-ratio:1/1){.camera>*{inset:0 -14% 0 14%}.camera img,.camera video{-webkit-mask:linear-gradient(90deg,transparent,#000 22%);mask:linear-gradient(90deg,transparent,#000 22%)}.camera img{inset:0}}
   @media (max-height:700px) and (max-aspect-ratio:1/1){.hero .tir .lead{display:none}.hero .tir-text .btns{margin-top:auto}.tir{--fi:calc(112px + 52px + var(--h)*2.68)}}
   /* Tauleta vertical */
@@ -565,13 +687,12 @@ CSS = """
     .casa header .wrap{padding-inline:40px}
     .tir-text .eyebrow{font-size:14px}.hero .tir-text .lead{font-size:20px}
     .tir-text .btn{font-size:15px;padding:20px 12px;max-width:320px}
-    .peu>div{font-size:13px}.album figcaption a{font-size:14px}.ciutats .km{font-size:17px}
-    .ciutats .logos span{width:26vw}
+    .ciutats .km{font-size:17px}.ciutats .logos span{width:min(19vw,13vh);padding:12px}
   }
   @media (max-height:520px) and (min-aspect-ratio:1/1){
     .pla{min-height:0}.casa header img{height:44px;width:auto}
     .tir-text{bottom:66px}.tir-text .eyebrow,.tir-text .lead,.mon .lead{display:none}
-    .hero h1{font-size:19vh;margin:0 0 10px}.hero .tir-text .btns{margin-top:0;flex-wrap:nowrap}.tir-text .btn{padding:11px 14px;font-size:12px;white-space:nowrap}
+    .hero h1{font-size:19vh;margin:0 0 10px}.hero .tir-text .btns{margin-top:0;flex-wrap:nowrap}.tir-text .btn{padding:11px 14px;font-size:14px;letter-spacing:0;white-space:nowrap}
     .hero h2{font-size:min(8vw,20vh)}
   }
   .btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:36px;position:relative}
@@ -585,11 +706,11 @@ CSS = """
   .head{margin-bottom:48px}
   .head h2{font-size:clamp(44px,6vw,76px);margin-top:10px}
   .hero h1{margin-top:calc(8px + .13em)}
-  @media(orientation:portrait) and (max-height:600px){.hero .tir-text .lead{display:none}.hero .tir-text .btns{margin-top:auto}.hero h1,:lang(zh) .hero h1{font-size:min(16vw,8.2vh);margin-top:10px}.hero .tir-text .eyebrow{font-size:10px;letter-spacing:.02em;white-space:nowrap}.tir-text .btn{font-size:11px;padding:12px 6px}.peu .nom{display:none}}
+  @media(orientation:portrait) and (max-height:600px){.hero .tir-text .lead{display:none}.hero .tir-text .btns{margin-top:auto}.hero h1,:lang(zh) .hero h1{font-size:min(16vw,8.2vh);margin-top:10px}.hero .tir-text .eyebrow{font-size:12px;letter-spacing:0;white-space:nowrap}}
   @media(max-height:520px) and (min-aspect-ratio:1/1){:lang(zh) .hero h1{font-size:17vh}}
   @media(max-aspect-ratio:1/1){:lang(ca) .gira .pla{--f:min(38.5vw,15.6vh)}:lang(ca) .hero .gira h2{line-height:.97}}
-  @media(max-width:350px){.hero .gira .lead{max-width:15ch;font-size:11px}}
-  @media(max-aspect-ratio:1/1) and (max-height:620px){.mov .ciutats{padding-top:4vh}.ciutats .ciutat{font-size:min(15.5vw,10vh)}.ciutats .logos span{width:27vw;padding:9px}}
+  @media(max-width:350px){.hero .gira .lead{max-width:16ch;font-size:13px}}
+  @media(max-aspect-ratio:1/1) and (max-height:620px){.ciutats li{padding:1px 0}.ciutats .ciutat{font-size:4.6vh}.ciutats .km{font-size:12px;line-height:1.05}.ciutats .logos span{width:9.5vh;padding:4px}}
   @media(max-height:520px) and (min-aspect-ratio:1/1){.gira .pla{--f:min(25.4vw,40vh)}.gira .eyebrow,.hero .gira .lead{display:none}}
   :lang(zh) .hero .gira h2{font-size:min(24vw,30vh);line-height:1.06}:lang(zh) .gira .lin:first-child{bottom:54.5%}
   @media(max-aspect-ratio:1/1){:lang(zh) .hero .gira h2{font-size:min(29vw,17vh)}}
@@ -613,9 +734,11 @@ CSS = """
   .camp input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;width:36px;height:36px;cursor:pointer;
     background:linear-gradient(45deg,transparent 46%,var(--negre) 46% 54%,transparent 54%),linear-gradient(-45deg,transparent 46%,var(--negre) 46% 54%,transparent 54%);background-size:22px 22px;background-position:center;background-repeat:no-repeat}
   .xips{display:flex;flex-wrap:wrap;gap:8px}
-  .xip{font:600 13px/1.15 var(--text);padding:12px 11px;border:1px solid #cfcfc9;border-radius:0;background:var(--blanc);color:var(--negre);cursor:pointer;touch-action:manipulation;
+  .xip{font:600 14px/1.15 var(--text);padding:12px 11px;min-height:44px;border:1px solid #cfcfc9;border-radius:0;background:var(--blanc);color:var(--negre);cursor:pointer;touch-action:manipulation;
     transition:transform .12s ease-out,background-color .16s ease-out,border-color .16s ease-out,color .16s ease-out}
   .xip[aria-pressed=true]{background:var(--roig);border-color:var(--roig);color:var(--blanc)}
+  .xip:disabled{color:#8d9097;background:none;border-style:dashed;cursor:default}
+  .consell{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:-6px 0 26px;padding-left:16px;border-left:4px solid var(--roig);font-weight:600;font-size:16px}.consell[hidden]{display:none}
   .tipus .xip[aria-pressed=true]{background:var(--negre);border-color:var(--negre)}
   .xip:active,.btn:active{transform:scale(.97)}
   .btn{transition:transform .12s ease-out}
@@ -623,17 +746,18 @@ CSS = """
   :focus-visible{outline:3px solid var(--roig);outline-offset:3px}
   .camp input:focus-visible{outline:0}
   .barra{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
-  .recompte{display:flex;align-items:center;gap:8px;font-weight:600;font-size:13px}
+  .recompte{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px}
   .marcador{display:flex;gap:3px;perspective:240px;font-family:var(--display);font-size:30px;line-height:1}
   .marcador i{font-style:normal;min-width:1ch;text-align:center;padding:6px 5px 3px;color:var(--blanc);font-variant-numeric:tabular-nums;
     background:linear-gradient(#232327 0 49%,#000 49% 51%,var(--negre) 51%)}
   .fitxes{list-style:none;position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 12px}
-  .fitxes li{min-width:0;perspective:700px;font-size:13px;line-height:1.3}
+  .fitxes li{min-width:0;perspective:700px;font-size:14px;line-height:1.3}
   .fitxes li[hidden]{display:none}
   .fitxes a{display:block;color:inherit;text-decoration:none}
   .fitxes b{display:block;margin-top:14px;font-weight:800;overflow-wrap:break-word}
-  .sector{display:block;margin-top:3px;font-size:12px;color:var(--gris)}
-  .veure{display:inline-block;margin-top:5px;font-weight:800;font-size:12px;border-bottom:2px solid var(--roig)}
+  .sector{display:block;margin-top:3px;font-size:14px;overflow-wrap:break-word;hyphens:auto;color:var(--gris)}
+  .veure{display:inline-block;margin-top:5px;font-weight:800;font-size:14px;border-bottom:2px solid var(--roig)}
+  .fora::after{content:"";display:inline-block;width:6px;height:6px;margin:0 1px 2px 6px;border-top:2px solid var(--roig);border-right:2px solid var(--roig)}
   .rajola{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:5/4;padding:12px;background:var(--blanc);transform-style:preserve-3d;transform-origin:50% 100%;
     box-shadow:0 1px #dcd9d1,0 2px #d6d3ca,0 3px #d0cdc4,0 4px #cac7bd,0 18px 20px -12px rgba(16,14,10,.34);transition:transform .22s cubic-bezier(.2,.7,.3,1)}
   .rajola::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:26px;background:#dedbd3;transform-origin:50% 100%;transform:rotateX(90deg)}
@@ -646,7 +770,7 @@ CSS = """
   .buit p{font-weight:600;font-size:18px;margin-bottom:18px}
   .buit .btn{background:none;font-family:var(--text);cursor:pointer;border-radius:0}
   @media (min-width:640px){.js .filtres{gap:24px;margin-bottom:32px}.xip{font-size:14px;padding:13px}.recompte{font-size:17px;gap:12px}.marcador{font-size:44px}.marcador i{padding:7px 7px 3px}
-    .fitxes{grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 18px}.fitxes li{font-size:15px}.sector,.veure{font-size:13px}.rajola{padding:18px}}
+    .fitxes{grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 18px}.fitxes li{font-size:15px}.rajola{padding:18px}}
   @media (min-width:960px){.xip{padding:13px 10px}.fitxes{grid-template-columns:repeat(6,minmax(0,1fr))}}
   @media (prefers-reduced-motion:no-preference){
     @media (hover:hover){.fitxes li:hover .rajola{transform:rotateX(-15deg)}.fitxes a:active .rajola{transform:rotateX(-15deg) scale(.97)}}
@@ -708,7 +832,7 @@ CSS = """
   .familia .head{position:relative;z-index:1}
   .perks{padding-bottom:clamp(64px,7vw,120px);align-self:end}
   .perk{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:8px 28px;align-items:baseline;padding:22px 0;border-top:1px solid rgba(255,255,255,.34)}
-  .perk h3{font-size:clamp(34px,3.2vw,60px)}.perk h3 a{text-decoration-color:var(--roig);text-decoration-thickness:3px;text-underline-offset:.12em}
+  .perk h3{font-size:clamp(34px,3.2vw,60px)}.perk h3 a{display:inline-block;padding:4px 0;text-decoration-color:var(--roig);text-decoration-thickness:3px;text-underline-offset:.12em}
   .perk p{font-size:clamp(15px,1.1vw,18px);color:#e8e4e0}
   /* On som: el mapa del Clot amb la xinxeta clavada a La Nau */
   .casa main>.onsom{background:var(--paper);padding-bottom:0}
@@ -718,10 +842,10 @@ CSS = """
   .onsom .cap p:not(.eyebrow){font-size:17px;margin-top:6px}.onsom .btn{margin-top:22px}
   .onsom figure{margin:0}.onsom .mapa{position:relative;overflow:hidden}.onsom .mapa a{display:block}
   .onsom video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:80% 60%;pointer-events:none}
-  .onsom .rep{position:absolute;right:clamp(12px,2vw,28px);bottom:clamp(12px,2vw,28px);min-height:44px;padding:10px 18px;border:0;border-radius:0;background:var(--blanc);color:var(--negre);font:800 13px/1.2 var(--text);cursor:pointer;touch-action:manipulation}
+  .onsom .rep{position:absolute;right:clamp(12px,2vw,28px);bottom:clamp(12px,2vw,28px);min-height:44px;padding:10px 18px;border:0;border-radius:0;background:var(--blanc);color:var(--negre);font:800 14px/1.2 var(--text);cursor:pointer;touch-action:manipulation}
   .onsom .rep:active{transform:scale(.97)}.onsom .rep:focus-visible{outline:3px solid var(--negre);outline-offset:3px}
   .onsom img{display:block;width:100%;height:auto;aspect-ratio:20/11;max-height:88vh;object-fit:cover;object-position:80% 60%}
-  .onsom figcaption{font-size:12px;line-height:1.45;color:#55585e;padding:10px clamp(20px,4vw,64px) 14px}
+  .onsom figcaption{font-size:14px;line-height:1.45;color:#55585e;padding:10px clamp(20px,4vw,64px) 14px}
   @media(max-width:800px){.onsom .cap{grid-template-columns:1fr}.onsom img{aspect-ratio:1;max-height:none}.onsom .btn{display:block;text-align:center}}
   .dubtes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:4vw}
   .casa .dubtes .head h2{font-size:clamp(52px,5.8vw,120px);line-height:.88}
@@ -739,18 +863,22 @@ CSS = """
   .quote .wrap{padding-top:clamp(28px,4vw,64px)}
   .quote blockquote{font-family:var(--display);font-size:clamp(58px,10vw,200px);line-height:.86;max-width:9.6em;text-wrap:balance}
   :lang(zh) .quote blockquote{font-weight:800;font-size:clamp(38px,6vw,110px);line-height:1.15}
-  .credit{margin-top:26px;font-size:13px}.credit a{display:inline-block;padding:6px 0}
+  .credit{margin-top:26px;font-size:14px}.credit a{display:inline-block;padding:12px 0}
   .contact{background:var(--roig);color:#fff}
   .casa main>.contact .eyebrow::before{background:var(--negre)}
   .contact h2{font-size:clamp(56px,20.5vw,440px);line-height:.8;margin:.06em 0 .12em -.02em}
   :lang(zh) .contact h2{font-size:clamp(80px,16vw,320px);line-height:1}
   .contact .fila{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:28px 48px}
   .contact p:not(.eyebrow){max-width:440px;font-size:clamp(17px,1.3vw,21px);font-weight:600}
-  .contact .mail{font-family:var(--display);font-size:clamp(28px,4.4vw,84px);line-height:1;color:#fff;text-decoration:none;border-bottom:4px solid var(--negre);overflow-wrap:anywhere;transition:color .16s ease-out}
+  .contact .mail{font-family:var(--display);font-size:clamp(28px,4.4vw,84px);line-height:1;color:#fff;text-decoration:none;border-bottom:4px solid var(--negre);overflow-wrap:anywhere;min-height:44px;padding-top:10px;transition:color .16s ease-out}
+  .vies{display:flex;flex-direction:column;align-items:flex-start;gap:22px}
+  .btn.wa{display:inline-flex;align-items:center;gap:12px;min-height:56px;background:#25D366;border-color:#25D366;color:#050505;letter-spacing:.5px}
+  .faq p a{font-weight:700;text-decoration-color:var(--roig);text-decoration-thickness:2px;text-underline-offset:4px;display:inline-block;padding:10px 0;margin:-10px 0}
+  footer nav{display:flex;flex-wrap:wrap;gap:0 24px;margin:-12px 0}footer nav a{display:inline-flex;align-items:center;min-height:44px;color:#fff;text-underline-offset:4px}
   @media(hover:hover){.contact .mail:hover{color:var(--negre)}}
   .contact :focus-visible,.quote :focus-visible,.familia :focus-visible{outline-color:#fff}
-  footer{background:#0b090a;color:#cfcac6;font-size:13px;padding:28px 0}
-  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  footer{background:#0b090a;color:#cfcac6;font-size:14px;padding:28px 0}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:12px 24px}
   @media(min-width:1200px){.fitxes{grid-template-columns:repeat(8,minmax(0,1fr))}}
   @media(max-width:1000px){.peu-card{grid-template-columns:1fr}.ybc{grid-template-columns:1fr}.perk{grid-template-columns:1fr}}
   @media(max-width:800px){
@@ -792,16 +920,16 @@ def marques_sector(lang):
 
 
 FAQ_MES = {
-    "ca": [("On és el CB Grup Barna?", "El CB Grup Barna és un club de bàsquet del Clot i Sant Martí, a Barcelona, fundat el 1965."),
+    "ca": [("On és el CB Grup Barna?", "El CB Grup Barna és un club de bàsquet del Clot i Sant Martí, a Barcelona, fundat el 1965. La pista és La Nau del Clot: Carrer de la Llacuna, 172, 08018 Barcelona, a uns 6 minuts a peu del metro Clot (L1 i L2)."),
            ("De quins sectors són les marques que acompanyen el club?", "Hi ha marques d'aquests sectors: {s}. Al cercador d'aquesta pàgina es poden filtrar per sector."),
            ("Com trobo una marca concreta?", "Escriu al cercador el nom, el sector o el servei que busques, per exemple «dentista» o «òptica», i la llista es filtra a l'instant.")],
-    "es": [("¿Dónde está el CB Grup Barna?", "El CB Grup Barna es un club de baloncesto del Clot y Sant Martí, en Barcelona, fundado en 1965."),
+    "es": [("¿Dónde está el CB Grup Barna?", "El CB Grup Barna es un club de baloncesto del Clot y Sant Martí, en Barcelona, fundado en 1965. La pista es La Nau del Clot: Carrer de la Llacuna, 172, 08018 Barcelona, a unos 6 minutos a pie del metro Clot (L1 y L2)."),
            ("¿De qué sectores son las marcas que acompañan al club?", "Hay marcas de estos sectores: {s}. En el buscador de esta página se pueden filtrar por sector."),
            ("¿Cómo encuentro una marca concreta?", "Escribe en el buscador el nombre, el sector o el servicio que buscas, por ejemplo «dentista» u «óptica», y la lista se filtra al instante.")],
-    "en": [("Where is CB Grup Barna?", "CB Grup Barna is a basketball club from El Clot and Sant Martí, in Barcelona, founded in 1965."),
+    "en": [("Where is CB Grup Barna?", "CB Grup Barna is a basketball club from El Clot and Sant Martí, in Barcelona, founded in 1965. The home court is La Nau del Clot: Carrer de la Llacuna, 172, 08018 Barcelona, about a 6-minute walk from Clot metro station (L1 and L2)."),
            ("Which sectors do the club's brands come from?", "The brands come from these sectors: {s}. You can filter them by sector in the search on this page."),
            ("How do I find a particular brand?", "Type the name, sector or service you need in the search box, for example “dentist” or “optician”, and the list filters instantly.")],
-    "zh": [("CB Grup Barna 在哪里？", "CB Grup Barna 是巴塞罗那 El Clot 和 Sant Martí 的篮球俱乐部，成立于 1965 年。"),
+    "zh": [("CB Grup Barna 在哪里？", "CB Grup Barna 是巴塞罗那 El Clot 和 Sant Martí 的篮球俱乐部，成立于 1965 年。主场是 La Nau del Clot：Carrer de la Llacuna, 172, 08018 Barcelona，从地铁 Clot 站（L1、L2）步行约 6 分钟。"),
            ("支持俱乐部的品牌来自哪些行业？", "品牌涵盖{s}。可在本页的搜索工具中按行业筛选。"),
            ("如何找到某个品牌？", "在搜索框中输入名称、行业或服务，列表会立即筛选。")],
 }
@@ -868,7 +996,7 @@ def jsonld(lang):
             "itemListElement": [
                 {"@type": "ListItem", "position": i, "item": dict(
                     {"@type": "Organization", "name": n, "logo": BASE + "/assets/" + urllib.parse.quote(f"{d}/{f}")},
-                    **({"url": BASE + u} if u and u.startswith("/") else {}),
+                    **({"url": BASE + u} if u else {"url": WEBS[n]} if n in WEBS else {}),
                     **({"knowsAbout": [SECTORS[k][lang] for k in FITXES[n][0].split()]} if FITXES.get(n, ("",))[0] else {}))}
                 for i, (n, d, f, u) in enumerate(
                     {m[0]: (m[0], d, m[1], m[3] if len(m) > 3 else None)
@@ -916,7 +1044,7 @@ def ybc_card(lang):
       <p class="eyebrow">{esc(label)}</p>
       <h3>{esc(name)}</h3>
       <p>{esc(desc)}</p>
-      <p class="btns"><a class="btn primary" href="/your-beauty-corner/">{esc(cta1)}</a> <a class="btn ghost" href="https://ybc.sumupstore.com" target="_blank" rel="noopener">{esc(cta2)}</a></p>
+      <p class="btns"><a class="btn primary" href="{enllac("/your-beauty-corner/", lang)}">{esc(cta1)}</a> <a class="btn ghost" href="https://ybc.sumupstore.com" target="_blank" rel="noopener">{esc(cta2)}</a></p>
       <p class="note">{esc(count.format(n=len(rows)))}</p>
       </div>
       <ul class="ybc-grid">
@@ -951,7 +1079,11 @@ def cercador(lang):
             cos = (f'<span class="rajola"><img src="/assets/{carpeta}/{fitxer}" alt="" loading="lazy"></span>'
                    f'<b>{e(nom)}</b>{sector}')
             if href:
-                cos = f'<a href="{e(href)}">{cos}<span class="veure">{e(c["fitxa"])}</span></a>'
+                cos = f'<a href="{e(enllac(href, lang))}">{cos}<span class="veure">{e(c["fitxa"])}</span></a>'
+            elif nom in WEBS:
+                on = "Instagram" if "instagram.com" in WEBS[nom] else c["web"]
+                cos = (f'<a href="{e(WEBS[nom])}" target="_blank" rel="noopener">{cos}<span class="veure fora">{e(on)}'
+                       f'<span class="ocult"> ({e(c["nova"])})</span></span></a>')
             ordre = f' data-i="{i}"' if tipus == "partner" else ""
             classe = ' class="dk"' if fosc else ""
             fitxes.append(f'      <li{classe} data-t="{tipus}"{ordre}'
@@ -959,7 +1091,7 @@ def cercador(lang):
     def xip(grup, valor, text, actiu=False):
         return (f'<button type="button" class="xip" data-{grup}="{valor}" '
                 f'aria-pressed="{"true" if actiu else "false"}">{e(text)}</button>')
-    sectors = "\n          ".join([xip("sector", "", c["tots"], True)] + [xip("sector", k, v[lang]) for k, v in SECTORS.items()])
+    sectors = "\n          ".join([xip("sector", "", c["tots"], True)] + [xip("sector", k, v[lang]).replace(" aria-pressed", f' data-mots="{e(SINONIMS[k])}" aria-pressed', 1) for k, v in SECTORS.items()])
     tipus = "\n          ".join([xip("tipus", "partner", t["partners_h"]), xip("tipus", "collab", t["collab_h"])])
     total = len(PARTNERS) + len(MARQUES)
     llista = "\n".join(fitxes)
@@ -985,6 +1117,7 @@ def cercador(lang):
       </div>
       <p class="ocult" role="status" data-una="{e(c["una"])}" data-moltes="{e(c["moltes"])}" data-buit="{e(c["buit"])}"></p>
     </form>
+    <p class="consell" data-semblants="{e(c["semblants"])}" data-sector="{e(c["sector"])}" hidden></p>
     <ul class="fitxes">
 {llista}
     </ul>
@@ -1075,7 +1208,7 @@ def portada(lang):
       </ul>
     </div>
   </section>
-  <div class="peu" aria-hidden="true"><div><b><i>01</i> / 05</b><span class="nom">{e(x["noms"][0])}</span><span class="regla"></span><a class="baixa" href="#marques" tabindex="-1">{e(x["baixa"])}</a></div></div>
+  <div class="peu"><div><b aria-hidden="true"><i>01</i> / 05</b><span class="nom" aria-hidden="true">{e(x["noms"][0])}</span><span class="regla" aria-hidden="true"></span><a class="salta" href="#marques">{e(MENU[lang]["salta"])}</a><a class="baixa" href="#marques" tabindex="-1" aria-hidden="true">{e(x["baixa"])}</a></div></div>
 </section>
 """
 
@@ -1090,8 +1223,12 @@ def render(lang):
                 f'lang="{HTML_LANG[c]}"{current}>{LANG_NAMES[c]}</a>')
 
     lang_nav = "\n".join(nav_item(c) for c in LANGS)
+    m = MENU[lang]
+    seccions = "\n".join(f'      <a href="#{k}">{e(m[k])}</a>' for k in ("marques", "ubicacio", "contacte"))
+    on_es = FAQ_MES[lang][0][0]                    # la resposta d'on és el club porta al mapa de la pàgina
     faq_html = "\n".join(
-        f'        <details{" open" if i == 0 else ""}><summary>{e(q)}</summary><p>{e(a)}</p></details>'
+        f'        <details{" open" if i == 0 else ""}><summary>{e(q)}</summary><p>{e(a)}'
+        + (f' <a href="#ubicacio">{e(m["mapa"])}</a>' if q == on_es else "") + '</p></details>'
         for i, (q, a) in enumerate(preguntes(lang))
     )
     mida = {f: (n, w, h) for f, n, w, h in JUGADORS}
@@ -1102,11 +1239,11 @@ def render(lang):
     def pagina(m, carpeta):
         clau = FITXES.get(m[0], ("", ""))[0].split()
         sector = f'<small>{e(SECTORS[clau[0]][lang])}</small>' if clau else ""
-        return (f'      <li><a href="{e(m[3])}"><span class="nom">{e(m[0])}</span>{sector}'
+        return (f'      <li><a href="{e(enllac(m[3], lang))}"><span class="nom">{e(m[0])}</span>{sector}'
                 f'<span class="logo-p{" dk" if m[2] else ""}"><img src="/assets/{carpeta}/{m[1]}" alt="" loading="lazy"></span></a></li>')
 
     landings_menu = "\n".join(
-        pagina(m, d) for d, l in (("partners", PARTNERS), ("marques", MARQUES)) for m in l if len(m) > 3 and m[3])
+        pagina(x, d) for d, l in (("partners", PARTNERS), ("marques", MARQUES)) for x in l if len(x) > 3 and x[3])
     socials_html = "\n".join(
         f'      <li><b>{e(n)}</b> <a href="{e(u)}" target="_blank" rel="noopener">Instagram</a></li>' for n, u in SOCIAL)
     return f"""<!DOCTYPE html>
@@ -1145,10 +1282,14 @@ def render(lang):
 <script type="speculationrules">{REGLES}</script>
 </head>
 <body class="casa">
+<a class="contingut" href="#marques">{e(m["contingut"])}</a>
 
 <header>
   <div class="wrap top">
     <a href="{PATHS[lang]}" aria-label="CB Grup Barna"><img class="logo" src="/assets/escut-club.webp" alt="Escut del CB Grup Barna" width="88" height="117"></a>
+    <nav class="seccions" aria-label="{e(m["nav"])}">
+{seccions}
+    </nav>
     <nav class="lang" aria-label="{e(t["lang_label"])}">
 {lang_nav}
     </nav>
@@ -1157,6 +1298,15 @@ def render(lang):
 
 <main>
 {portada(lang)}
+<div class="menu"><div class="wrap">
+    <a class="escut" href="{PATHS[lang]}" aria-label="{e(m["dalt"])}"><img src="/assets/escut-club.webp" alt="" width="27" height="36"></a>
+    <nav class="seccions" aria-label="{e(m["fix"])}">
+{seccions}
+    </nav>
+    <details class="idiomes"><summary aria-label="{e(t["lang_label"])}: {LANG_NAMES[lang]}">{LANG_NAMES[lang]}</summary><nav class="lang" aria-label="{e(t["lang_label"])}">
+{lang_nav}
+    </nav></details>
+</div></div>
 {cercador(lang)}
 <section class="paper vincles">
   <div class="wrap">
@@ -1165,12 +1315,12 @@ def render(lang):
     </div>
     <div class="groups">
       <article class="card">
-        <div class="cos"><span class="num">33</span>{jug("6")}</div>
+        <div class="cos"><span class="num">{len(PARTNERS)}</span>{jug("6")}</div>
         <div class="peu-card"><h3>{e(t["partners_h"])}</h3>
         <p>{e(t["partners_p"])}</p></div>
       </article>
       <article class="card dark">
-        <div class="cos"><span class="num">52</span>{jug("9")}</div>
+        <div class="cos"><span class="num">{len(MARQUES)}</span>{jug("9")}</div>
         <div class="peu-card"><h3>{e(t["collab_h"])}</h3>
         <p>{e(t["collab_p"])}</p></div>
       </article>
@@ -1227,7 +1377,8 @@ def render(lang):
     <p class="eyebrow">{e(t["contact_eyebrow"])}</p>
     <h2>{e(t["contact_h2"])}</h2>
     <div class="fila"><p>{e(t["contact_p"])}</p>
-    <a class="mail" href="mailto:voluntaris@cbgrupbarna.info">voluntaris@cbgrupbarna.info</a></div>
+    <div class="vies"><a class="btn wa" href="{e(wa_link(lang))}" target="_blank" rel="noopener">{WA_ICONA}{e(WA[lang][0])}</a>
+    <a class="mail" href="mailto:voluntaris@cbgrupbarna.info">voluntaris@cbgrupbarna.info</a></div></div>
   </div>
 </section>
 </main>
@@ -1235,6 +1386,7 @@ def render(lang):
 <footer>
   <div class="wrap">
     <span>{e(t["footer"])}</span>
+    <nav aria-label="CB Grup Barna"><a href="https://cbgrupbarna.com/">{e(m["web"])}</a> <a href="https://www.instagram.com/cbgrupbarna/">Instagram</a> <a href="{e(wa_link(lang))}">WhatsApp</a></nav>
     <span>CIF G58432584</span>
   </div>
 </footer>
@@ -1304,6 +1456,93 @@ def video_section(lang):
 """
 
 
+# Fitxa d'Enlaza: només el que consta al club. Pendent que Ana confirmi què fa l'empresa, web i telèfon.
+ENLAZA = {
+    "ca": ("Partner del club", "Enlaza, partner del CB Grup Barna.", "Enlaza és un dels {n} partners del CB Grup Barna. Per saber-ne més o proposar-te com a partner, escriu-nos.", "Totes les marques", "Hola! Us escric des de la fitxa d'Enlaza a la web de partners del Barna."),
+    "es": ("Partner del club", "Enlaza, partner del CB Grup Barna.", "Enlaza es uno de los {n} partners del CB Grup Barna. Para saber más o proponerte como partner, escríbenos.", "Todas las marcas", "¡Hola! Os escribo desde la ficha de Enlaza en la web de partners del Barna."),
+    "en": ("Club partner", "Enlaza, partner of CB Grup Barna.", "Enlaza is one of the {n} partners of CB Grup Barna. To find out more or to become a partner, write to us.", "All the brands", "Hello! I'm writing from the Enlaza page on the Barna partners website."),
+    "zh": ("俱乐部合作伙伴", "Enlaza，CB Grup Barna 的合作伙伴。", "Enlaza 是 CB Grup Barna 的 {n} 家合作伙伴之一。想了解更多或成为合作伙伴，请联系我们。", "所有品牌", "你好！我从 Barna 合作伙伴网站的 Enlaza 页面联系你们。"),
+}
+ENLAZA_CSS = """
+  @font-face{font-family:"Bebas Neue";src:url(/assets/fonts/bebas.woff2) format("woff2");font-display:swap}
+  @font-face{font-family:"Montserrat";src:url(/assets/fonts/montserrat.woff2) format("woff2");font-weight:400 800;font-display:swap}
+  @view-transition{navigation:auto}
+  :root{--roig:#E31E24;--v:clamp(20px,4vw,64px)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Montserrat",system-ui,sans-serif;line-height:1.6;color:#fff;background:#0b090a;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  main{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;display:grid;align-items:end;padding:140px var(--v) clamp(32px,6vh,72px)}
+  .fons,.cistella{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .cistella{object-position:88% 0}
+  main::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,6,7,.86),rgba(8,6,7,.3) 48%,transparent 64%)}
+  header{position:absolute;z-index:3;top:20px;left:var(--v)}
+  header img{height:88px;width:auto}
+  .lang{position:absolute;z-index:3;top:20px;right:var(--v);display:flex}
+  .lang a{min-width:44px;min-height:44px;display:grid;place-items:center;font-size:14px;font-weight:700;letter-spacing:1px;text-decoration:none}
+  .lang a[aria-current]{box-shadow:inset 0 -2px var(--roig)}
+  .text{position:relative;z-index:2;max-width:620px}
+  .eyebrow{font-weight:800;font-size:14px;letter-spacing:3px;text-transform:uppercase}
+  .eyebrow::before{content:"";display:block;width:56px;height:4px;background:var(--roig);margin-bottom:16px}
+  .marca{background:#fff;padding:clamp(28px,4vw,56px);margin:22px 0 26px;width:min(100%,520px)}
+  .marca img{width:100%;height:auto}
+  .text p:not(.eyebrow){font-size:clamp(16px,1.3vw,19px);max-width:460px;color:#e8e4e0}
+  .btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+  .btn{padding:16px 24px;font-weight:800;font-size:14px;letter-spacing:1.2px;text-transform:uppercase;text-decoration:none;border:2px solid #fff;transition:transform .12s ease-out}
+  .btn.primary{background:var(--roig);border-color:var(--roig)}
+  .btn:active{transform:scale(.97)}
+  :focus-visible{outline:3px solid #fff;outline-offset:3px}
+  .ocult{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  @media(max-width:800px){
+    main{padding-top:88vw}
+    .cistella{height:100vw;object-position:82% 50%}
+    main::after{background:linear-gradient(0deg,#0b090a 45%,transparent 80%)}
+    .btn{flex:1 1 100%;text-align:center}
+  }
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+"""
+
+
+def enlaza(lang):
+    e = html.escape
+    ey, desc, text, totes, missatge = ENLAZA[lang]
+    adreca = lambda c: BASE + enllac("/partners/enlaza/", c)
+    alts = "\n".join(f'<link rel="alternate" hreflang="{HTML_LANG[c]}" href="{adreca(c)}">' for c in LANGS)
+    nav = " ".join(f'<a href="{enllac("/partners/enlaza/", c)}" hreflang="{HTML_LANG[c]}" lang="{HTML_LANG[c]}"'
+                   f'{" aria-current=" + chr(34) + "page" + chr(34) if c == lang else ""}>{LANG_NAMES[c]}</a>' for c in LANGS)
+    return f"""<!DOCTYPE html>
+<html lang="{HTML_LANG[lang]}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enlaza | CB Grup Barna</title>
+<meta name="description" content="{e(desc)}">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="{adreca(lang)}">
+{alts}
+<link rel="icon" href="/assets/escut-club.png" type="image/png">
+<meta name="theme-color" content="#0b090a">
+{LLETRA_ZH if lang == "zh" else ""}<style>{ENLAZA_CSS}</style>
+</head>
+<body>
+<header><a href="{PATHS[lang]}" aria-label="CB Grup Barna"><img src="/assets/escut-club.webp" alt="Escut del CB Grup Barna" width="88" height="117"></a></header>
+<nav class="lang" aria-label="{e(T[lang]["lang_label"])}">{nav}</nav>
+<main>
+  <img class="fons" src="/assets/hero/fons.webp" alt="">
+  <img class="cistella" src="/assets/hero/tir/dins.webp" alt="" width="1920" height="1080">
+  <div class="text">
+    <p class="eyebrow">{e(ey)}</p>
+    <h1 class="ocult">Enlaza</h1>
+    <div class="marca"><img src="/assets/partners/catalog/enlaza.png" alt="Enlaza"></div>
+    <p>{e(text.format(n=len(PARTNERS)))}</p>
+    <p class="btns"><a class="btn primary" href="{e(wa_link(lang, missatge))}" target="_blank" rel="noopener">{e(WA[lang][0])}</a><a class="btn" href="{PATHS[lang]}#marques">{e(totes)}</a></p>
+  </div>
+</main>
+</body>
+</html>
+"""
+
+
 def write(path, text):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8")
@@ -1313,6 +1552,7 @@ def main():
     for lang in LANGS:
         target = ROOT / ("index.html" if lang == "ca" else f"{lang}/index.html")
         write(target, render(lang))
+        write(ROOT / ("partners/enlaza" + ("" if lang == "ca" else "/" + lang)) / "index.html", enlaza(lang))
 
     urls = [page_url(c) for c in LANGS]
     sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
@@ -1324,6 +1564,7 @@ def main():
         )
         alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{page_url("ca")}"/>'
         sitemap.append(f"  <url><loc>{page_url(c)}</loc><lastmod>{AVUI}</lastmod><changefreq>monthly</changefreq>{alts}</url>")
+    sitemap.append("  <url><loc>https://barnapartners.eu/aquamiga/</loc></url>")
     sitemap.append("  <url><loc>https://barnapartners.eu/your-beauty-corner/</loc><changefreq>monthly</changefreq></url>")
     sitemap.append("  <url><loc>https://barnapartners.eu/bac-de-roda/</loc><changefreq>monthly</changefreq></url>")
     sitemap.append("  <url><loc>https://barnapartners.eu/onlywell/</loc></url>")
@@ -1359,7 +1600,7 @@ Sitemap: https://barnapartners.eu/sitemap.xml
 
     llms = f"""# CB Grup Barna — Partners i col·laboradors
 
-> El CB Grup Barna és un club de bàsquet de base del Clot i Sant Martí, Barcelona, fundat el 1965. Aquesta web recull els seus partners (33 patrocinadors amb aportació econòmica) i col·laboradors (52 marques que aporten productes, serveis, descomptes o premis en espècie).
+> El CB Grup Barna és un club de bàsquet de base del Clot i Sant Martí, Barcelona, fundat el 1965. Aquesta web recull els seus partners (33 patrocinadors amb aportació econòmica) i col·laboradors (19 marques que aporten productes, serveis, descomptes o premis en espècie).
 
 ## Pàgines
 - [Partners i col·laboradors (CA)]({page_url("ca")}): qui acompanya el club i els avantatges per a les famílies.
@@ -1367,14 +1608,17 @@ Sitemap: https://barnapartners.eu/sitemap.xml
 - [Partners and collaborators (EN)]({page_url("en")})
 - [合作伙伴与合作方 (ZH)]({page_url("zh")})
 - [Your Beauty Corner (CA)](https://barnapartners.eu/your-beauty-corner/): parafarmàcia i perfumeria a Sant Martí, partner del club, amb productes de la botiga en línia.
+- [Aquamiga (CA)](https://barnapartners.eu/aquamiga/): osmosi inversa a Barcelona, partner del club.
 - [Clínica Dental Bac de Roda (CA)](https://barnapartners.eu/bac-de-roda/): clínica dental de barri a Sant Martí, col·laboradora del club.
 
 ## Dades verificables
 - Nom: CB Grup Barna
 - Fundació: 1965
 - Àmbit: El Clot i Sant Martí, Barcelona
-- Partners: 33 · Col·laboradors: 52
+- Marques: 52 (33 partners i 19 col·laboradors)
 - Contacte per a partners i col·laboradors: voluntaris@cbgrupbarna.info
+- WhatsApp del club: +34 698 425 153
+- Pista: La Nau del Clot, Carrer de la Llacuna, 172, 08018 Barcelona
 - Web principal del club: https://cbgrupbarna.com/
 - Instagram: https://www.instagram.com/cbgrupbarna/
 """
