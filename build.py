@@ -716,7 +716,10 @@ CSS = """
   .onsom h2{font-size:clamp(64px,8vw,150px);line-height:.88;margin-top:12px}
   .onsom address{font-style:normal;font-weight:800;font-size:clamp(18px,1.6vw,24px);line-height:1.35}.onsom address span{white-space:nowrap}
   .onsom .cap p:not(.eyebrow){font-size:17px;margin-top:6px}.onsom .btn{margin-top:22px}
-  .onsom figure{margin:0;position:relative}.onsom figure a{display:block;overflow:hidden}
+  .onsom figure{margin:0}.onsom .mapa{position:relative;overflow:hidden}.onsom .mapa a{display:block}
+  .onsom video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:80% 60%;pointer-events:none}
+  .onsom .rep{position:absolute;right:clamp(12px,2vw,28px);bottom:clamp(12px,2vw,28px);min-height:44px;padding:10px 18px;border:0;border-radius:0;background:var(--blanc);color:var(--negre);font:800 13px/1.2 var(--text);cursor:pointer;touch-action:manipulation}
+  .onsom .rep:active{transform:scale(.97)}.onsom .rep:focus-visible{outline:3px solid var(--negre);outline-offset:3px}
   .onsom img{display:block;width:100%;height:auto;aspect-ratio:20/11;max-height:88vh;object-fit:cover;object-position:80% 60%}
   .onsom figcaption{font-size:12px;line-height:1.45;color:#55585e;padding:10px clamp(20px,4vw,64px) 14px}
   @media(max-width:800px){.onsom .cap{grid-template-columns:1fr}.onsom img{aspect-ratio:1;max-height:none}.onsom .btn{display:block;text-align:center}}
@@ -1243,17 +1246,31 @@ def render(lang):
 
 # On som: mapa estàtic (render propi) amb la xinxeta a La Nau.
 ONSOM = {
-    "ca": ("Ubicació", "On som", "La Nau del Clot, la nostra pista. A uns 6 minuts a peu del metro Clot (L1 i L2).", "Com arribar-hi", "Mapa del Clot amb una xinxeta vermella clavada a La Nau, entre el Mercat del Clot, el Parc del Clot i la seu del Districte de Sant Martí"),
-    "es": ("Ubicación", "Dónde estamos", "La Nau del Clot, nuestra pista. A unos 6 minutos a pie del metro Clot (L1 y L2).", "Cómo llegar", "Mapa del Clot con una chincheta roja clavada en La Nau, entre el Mercat del Clot, el Parc del Clot y la sede del Distrito de Sant Martí"),
-    "en": ("Location", "Where we are", "La Nau del Clot, our home court. About a 6-minute walk from Clot metro station (L1 and L2).", "Get directions", "Map of El Clot with a red pin on La Nau, between the Clot market, the Clot park and the Sant Martí district hall"),
-    "zh": ("位置", "我们在这里", "La Nau del Clot，我们的主场。从地铁 Clot 站（L1、L2）步行约 6 分钟。", "如何前往", "克洛特地图，红色图钉标出 La Nau 的位置，位于克洛特市场、克洛特公园和圣马蒂区政府之间"),
+    "ca": ("Ubicació", "On som", "La Nau del Clot, la nostra pista. A uns 6 minuts a peu del metro Clot (L1 i L2).", "Com arribar-hi", "Mapa del Clot amb una xinxeta vermella clavada a La Nau, entre el Mercat del Clot, el Parc del Clot i la seu del Districte de Sant Martí", "Pausa", "Continua", "Torna-ho a veure"),
+    "es": ("Ubicación", "Dónde estamos", "La Nau del Clot, nuestra pista. A unos 6 minutos a pie del metro Clot (L1 y L2).", "Cómo llegar", "Mapa del Clot con una chincheta roja clavada en La Nau, entre el Mercat del Clot, el Parc del Clot y la sede del Distrito de Sant Martí", "Pausa", "Continuar", "Ver otra vez"),
+    "en": ("Location", "Where we are", "La Nau del Clot, our home court. About a 6-minute walk from Clot metro station (L1 and L2).", "Get directions", "Map of El Clot with a red pin on La Nau, between the Clot market, the Clot park and the Sant Martí district hall", "Pause", "Resume", "Watch again"),
+    "zh": ("位置", "我们在这里", "La Nau del Clot，我们的主场。从地铁 Clot 站（L1、L2）步行约 6 分钟。", "如何前往", "克洛特地图，红色图钉标出 La Nau 的位置，位于克洛特市场、克洛特公园和圣马蒂区政府之间", "暂停", "继续", "重新播放"),
 }
 ONSOM_MAPS = "https://www.google.com/maps/search/?api=1&amp;query=La+Nau+del+Clot+Carrer+de+la+Llacuna+172+Barcelona"
 
 
+# La xinxeta cau i es clava un cop, quan el mapa entra en pantalla. Sense JS, amb
+# moviment reduït, estalvi de dades o autoplay bloquejat queda la imatge final.
+ONSOM_JS = """(()=>{const m=document.querySelector('.onsom .mapa'),c=navigator.connection;
+if(!m||!('IntersectionObserver'in window)||matchMedia('(prefers-reduced-motion:reduce)').matches||(c&&c.saveData))return;
+const k=matchMedia('(max-width:800px)').matches?'-m':'',v=document.createElement('video'),b=document.createElement('button'),d=m.dataset;
+v.muted=true;v.playsInline=true;v.preload='none';v.tabIndex=-1;v.setAttribute('aria-hidden','true');v.src='/assets/ubicacio/xinxeta'+k+'.mp4';
+b.type='button';b.className='rep';b.textContent=d.pausa;let fora=false;
+const treu=()=>{v.remove();b.remove()},play=()=>v.play().catch(e=>{if(e.name!=='AbortError')treu()});
+v.onerror=treu;v.onplay=()=>{b.textContent=d.pausa};v.onpause=()=>{b.textContent=v.ended?d.repeteix:d.segueix};v.onended=()=>{b.textContent=d.repeteix};
+b.onclick=()=>{fora=false;v.paused?play():v.pause()};
+new IntersectionObserver(([x],o)=>{if(x.isIntersecting){o.disconnect();v.poster='/assets/ubicacio/inici'+k+'.webp';v.preload='auto';m.append(v,b)}},{rootMargin:'150% 0px'}).observe(m);
+let vist=false;new IntersectionObserver(([x])=>{if(x.isIntersecting){if(!vist||fora){vist=true;fora=false;play()}}else if(!v.paused){fora=true;v.pause()}},{threshold:.45}).observe(m)})()"""
+
+
 def onsom_section(lang):
     e = html.escape
-    ey, h, p, b, alt = ONSOM[lang]
+    ey, h, p, b, alt, pausa, segueix, repeteix = ONSOM[lang]
     return f"""<section id="ubicacio" class="onsom">
   <div class="wrap cap">
     <div><p class="eyebrow">{e(ey)}</p>
@@ -1262,8 +1279,9 @@ def onsom_section(lang):
     <p>{e(p)}</p>
     <a class="btn primary" href="{ONSOM_MAPS}" target="_blank" rel="noopener">{e(b)}</a></div>
   </div>
-  <figure><a href="{ONSOM_MAPS}" target="_blank" rel="noopener" tabindex="-1"><picture><source media="(max-width:800px)" srcset="/assets/ubicacio/mapa-m.webp" width="1000" height="1000"><img src="/assets/ubicacio/mapa.webp" alt="{e(alt)}" width="2000" height="1100" loading="lazy"></picture></a>
-  <figcaption>© Institut Cartogràfic i Geològic de Catalunya, CC BY 4.0 · © OpenStreetMap contributors, ODbL</figcaption></figure>
+  <figure><div class="mapa" data-pausa="{e(pausa)}" data-segueix="{e(segueix)}" data-repeteix="{e(repeteix)}"><a href="{ONSOM_MAPS}" target="_blank" rel="noopener" tabindex="-1"><picture><source media="(max-width:800px)" srcset="/assets/ubicacio/mapa-m.webp" width="1000" height="1000"><img src="/assets/ubicacio/mapa.webp" alt="{e(alt)}" width="2000" height="1100" loading="lazy"></picture></a></div>
+  <figcaption>© Institut Cartogràfic i Geològic de Catalunya, CC BY 4.0 · © OpenStreetMap contributors, ODbL · Ajuntament de Barcelona, CC BY</figcaption></figure>
+  <script>{ONSOM_JS}</script>
 </section>
 
 """

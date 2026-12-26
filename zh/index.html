@@ -1097,7 +1097,10 @@
   .onsom h2{font-size:clamp(64px,8vw,150px);line-height:.88;margin-top:12px}
   .onsom address{font-style:normal;font-weight:800;font-size:clamp(18px,1.6vw,24px);line-height:1.35}.onsom address span{white-space:nowrap}
   .onsom .cap p:not(.eyebrow){font-size:17px;margin-top:6px}.onsom .btn{margin-top:22px}
-  .onsom figure{margin:0;position:relative}.onsom figure a{display:block;overflow:hidden}
+  .onsom figure{margin:0}.onsom .mapa{position:relative;overflow:hidden}.onsom .mapa a{display:block}
+  .onsom video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:80% 60%;pointer-events:none}
+  .onsom .rep{position:absolute;right:clamp(12px,2vw,28px);bottom:clamp(12px,2vw,28px);min-height:44px;padding:10px 18px;border:0;border-radius:0;background:var(--blanc);color:var(--negre);font:800 13px/1.2 var(--text);cursor:pointer;touch-action:manipulation}
+  .onsom .rep:active{transform:scale(.97)}.onsom .rep:focus-visible{outline:3px solid var(--negre);outline-offset:3px}
   .onsom img{display:block;width:100%;height:auto;aspect-ratio:20/11;max-height:88vh;object-fit:cover;object-position:80% 60%}
   .onsom figcaption{font-size:12px;line-height:1.45;color:#55585e;padding:10px clamp(20px,4vw,64px) 14px}
   @media(max-width:800px){.onsom .cap{grid-template-columns:1fr}.onsom img{aspect-ratio:1;max-height:none}.onsom .btn{display:block;text-align:center}}
@@ -1430,8 +1433,18 @@
     <p>La Nau del Clot，我们的主场。从地铁 Clot 站（L1、L2）步行约 6 分钟。</p>
     <a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=La+Nau+del+Clot+Carrer+de+la+Llacuna+172+Barcelona" target="_blank" rel="noopener">如何前往</a></div>
   </div>
-  <figure><a href="https://www.google.com/maps/search/?api=1&amp;query=La+Nau+del+Clot+Carrer+de+la+Llacuna+172+Barcelona" target="_blank" rel="noopener" tabindex="-1"><picture><source media="(max-width:800px)" srcset="/assets/ubicacio/mapa-m.webp" width="1000" height="1000"><img src="/assets/ubicacio/mapa.webp" alt="克洛特地图，红色图钉标出 La Nau 的位置，位于克洛特市场、克洛特公园和圣马蒂区政府之间" width="2000" height="1100" loading="lazy"></picture></a>
-  <figcaption>© Institut Cartogràfic i Geològic de Catalunya, CC BY 4.0 · © OpenStreetMap contributors, ODbL</figcaption></figure>
+  <figure><div class="mapa" data-pausa="暂停" data-segueix="继续" data-repeteix="重新播放"><a href="https://www.google.com/maps/search/?api=1&amp;query=La+Nau+del+Clot+Carrer+de+la+Llacuna+172+Barcelona" target="_blank" rel="noopener" tabindex="-1"><picture><source media="(max-width:800px)" srcset="/assets/ubicacio/mapa-m.webp" width="1000" height="1000"><img src="/assets/ubicacio/mapa.webp" alt="克洛特地图，红色图钉标出 La Nau 的位置，位于克洛特市场、克洛特公园和圣马蒂区政府之间" width="2000" height="1100" loading="lazy"></picture></a></div>
+  <figcaption>© Institut Cartogràfic i Geològic de Catalunya, CC BY 4.0 · © OpenStreetMap contributors, ODbL · Ajuntament de Barcelona, CC BY</figcaption></figure>
+  <script>(()=>{const m=document.querySelector('.onsom .mapa'),c=navigator.connection;
+if(!m||!('IntersectionObserver'in window)||matchMedia('(prefers-reduced-motion:reduce)').matches||(c&&c.saveData))return;
+const k=matchMedia('(max-width:800px)').matches?'-m':'',v=document.createElement('video'),b=document.createElement('button'),d=m.dataset;
+v.muted=true;v.playsInline=true;v.preload='none';v.tabIndex=-1;v.setAttribute('aria-hidden','true');v.src='/assets/ubicacio/xinxeta'+k+'.mp4';
+b.type='button';b.className='rep';b.textContent=d.pausa;let fora=false;
+const treu=()=>{v.remove();b.remove()},play=()=>v.play().catch(e=>{if(e.name!=='AbortError')treu()});
+v.onerror=treu;v.onplay=()=>{b.textContent=d.pausa};v.onpause=()=>{b.textContent=v.ended?d.repeteix:d.segueix};v.onended=()=>{b.textContent=d.repeteix};
+b.onclick=()=>{fora=false;v.paused?play():v.pause()};
+new IntersectionObserver(([x],o)=>{if(x.isIntersecting){o.disconnect();v.poster='/assets/ubicacio/inici'+k+'.webp';v.preload='auto';m.append(v,b)}},{rootMargin:'150% 0px'}).observe(m);
+let vist=false;new IntersectionObserver(([x])=>{if(x.isIntersecting){if(!vist||fora){vist=true;fora=false;play()}}else if(!v.paused){fora=true;v.pause()}},{threshold:.45}).observe(m)})()</script>
 </section>
 
 <section id="contacte" class="contact">
