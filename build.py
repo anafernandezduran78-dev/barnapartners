@@ -710,6 +710,22 @@ CSS = """
   .perk{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:8px 28px;align-items:baseline;padding:22px 0;border-top:1px solid rgba(255,255,255,.34)}
   .perk h3{font-size:clamp(34px,3.2vw,60px)}.perk h3 a{text-decoration-color:var(--roig);text-decoration-thickness:3px;text-underline-offset:.12em}
   .perk p{font-size:clamp(15px,1.1vw,18px);color:#e8e4e0}
+  /* La Nau en 3D: la pista a sang i una placa blanca que la trepitja */
+  .casa main>.nau{padding:0;position:relative;background:var(--paper)}
+  .nau .vista{display:block;overflow:hidden;height:clamp(420px,52vw,900px)}
+  .nau .vista img{width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+  .nau .wrap{position:relative}
+  .nau .placa{background:var(--blanc);width:min(560px,100%);margin-top:clamp(-340px,-24vw,-190px);padding:clamp(28px,3.4vw,52px);position:relative}
+  .nau h2{font-size:clamp(56px,7vw,112px);line-height:.9;margin:12px 0 18px}.nau h2 em{font-style:normal;color:var(--roig)}
+  :lang(zh) .nau h2{font-size:clamp(40px,4.6vw,72px);line-height:1.15}
+  .nau .placa>p:not(.eyebrow){font-size:17px}
+  .nau address span{white-space:nowrap}.nau address{font-style:normal;font-weight:700;margin-top:14px}
+  .nau .btns{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:26px}
+  .nau .mapa{font-weight:700;padding:10px 0;text-underline-offset:5px}
+  .nau small{display:block;margin-top:14px;font-size:13px;color:#55585e}
+  .casa main>.nau{padding-bottom:clamp(48px,6vw,100px)}
+  @media(max-width:800px){.nau .vista{height:86vw}.nau .placa{margin-top:-56px}.nau .btn{width:100%;text-align:center}}
+  @media(prefers-reduced-motion:no-preference){@media(hover:hover){.nau .vista img{transition:transform .5s cubic-bezier(.2,.7,.3,1)}.nau .vista:hover img{transform:scale(1.025)}}}
   .dubtes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:4vw}
   .casa .dubtes .head h2{font-size:clamp(52px,5.8vw,120px);line-height:.88}
   :lang(zh) .casa .dubtes .head h2,.casa:lang(zh) .dubtes .head h2{font-size:clamp(36px,3.8vw,72px);line-height:1.15}
@@ -1173,7 +1189,7 @@ def render(lang):
   </div>
 </section>
 
-<section class="familia">
+{nau_section(lang)}<section class="familia">
   <img class="fons" src="/assets/hero/fons.webp" alt="" loading="lazy">
   <div class="wrap">
     <div class="head">
@@ -1231,6 +1247,36 @@ def render(lang):
 """
 
 
+# La Nau en 3D: la-nau/ és una web estàtica a part (three.js). Només té textos en CA i ES.
+NAU = {
+    "ca": ("On juguem", "Entra a<br><em>La Nau</em>", "La nostra pista, en 3D. Baixa del mapa del Clot fins al parquet i passeja-t'hi com si hi fossis.", "Veure La Nau en 3D", "Com arribar-hi", "La pista de La Nau del Clot, recreada en 3D: parquet, marcador i grades vermelles", ""),
+    "es": ("Dónde jugamos", "Entra en<br><em>La Nau</em>", "Nuestra pista, en 3D. Baja del mapa del Clot hasta el parqué y paséate como si estuvieras allí.", "Ver La Nau en 3D", "Cómo llegar", "La pista de La Nau del Clot, recreada en 3D: parqué, marcador y gradas rojas", ""),
+    "en": ("Where we play", "Step inside<br><em>La Nau</em>", "Our court, in 3D. Travel from the map of El Clot down to the floor and look around as if you were there.", "See La Nau in 3D", "Get directions", "The court at La Nau del Clot, recreated in 3D: wooden floor, scoreboard and red stands", "The 3D tour has captions in Catalan and Spanish."),
+    "zh": ("我们的主场", "走进<br><em>La Nau</em>", "3D 呈现我们的球场：从克洛特地图一路来到木地板，身临其境地参观。", "观看 La Nau 3D", "如何前往", "La Nau del Clot 球场的 3D 重现：木地板、记分牌和红色看台", "3D 导览的文字为加泰罗尼亚语和西班牙语。"),
+}
+NAU_MAPA = "https://www.google.com/maps/search/?api=1&amp;query=La+Nau+del+Clot+Carrer+de+la+Llacuna+172+Barcelona"
+
+
+def nau_section(lang):
+    e = html.escape
+    ey, h, p, b, m, alt, nota = NAU[lang]
+    nota = f'<small>{e(nota)}</small>' if nota else ""
+    href = f"/la-nau/?lang={'ca' if lang == 'ca' else 'es'}"
+    return f"""<section id="la-nau" class="nau">
+  <a class="vista" href="{href}" tabindex="-1"><picture><source media="(max-width:800px)" srcset="/la-nau/portada-m.webp"><img src="/la-nau/portada.webp" alt="{e(alt)}" width="2000" height="1125" loading="lazy"></picture></a>
+  <div class="wrap"><div class="placa">
+    <p class="eyebrow">{e(ey)}</p>
+    <h2>{h}</h2>
+    <p>{e(p)}</p>
+    <address>Carrer de la Llacuna, 172 · <span>08018 Barcelona</span></address>
+    <div class="btns"><a class="btn primary" href="{href}">{e(b)}</a><a class="mapa" href="{NAU_MAPA}" target="_blank" rel="noopener">{e(m)}</a></div>
+    {nota}
+  </div></div>
+</section>
+
+"""
+
+
 def video_section(lang):
     """Vídeo de renovacions: només a la versió catalana (el vídeo és en CA)."""
     if lang != "ca":
@@ -1271,6 +1317,7 @@ def main():
     sitemap.append("  <url><loc>https://barnapartners.eu/your-beauty-corner/</loc><changefreq>monthly</changefreq></url>")
     sitemap.append("  <url><loc>https://barnapartners.eu/bac-de-roda/</loc><changefreq>monthly</changefreq></url>")
     sitemap.append("  <url><loc>https://barnapartners.eu/onlywell/</loc></url>")
+    sitemap.append("  <url><loc>https://barnapartners.eu/la-nau/</loc></url>")
     sitemap.append("</urlset>")
     write(ROOT / "sitemap.xml", "\n".join(sitemap) + "\n")
 
@@ -1318,6 +1365,7 @@ Sitemap: https://barnapartners.eu/sitemap.xml
 - Fundació: 1965
 - Àmbit: El Clot i Sant Martí, Barcelona
 - Partners: 33 · Col·laboradors: 52
+- On juguem: La Nau del Clot, Carrer de la Llacuna, 172, 08018 Barcelona (recorregut 3D: https://barnapartners.eu/la-nau/)
 - Contacte per a partners i col·laboradors: voluntaris@cbgrupbarna.info
 - Web principal del club: https://cbgrupbarna.com/
 - Instagram: https://www.instagram.com/cbgrupbarna/
