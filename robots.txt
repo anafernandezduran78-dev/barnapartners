@@ -1,7 +1,7 @@
 User-agent: *
 Allow: /
 
-# Bots d'cerca i d'IA: permesos explícitament (GEO)
+# Bots de cerca i d'IA: permesos explícitament (GEO)
 User-agent: GPTBot
 Allow: /
 User-agent: OAI-SearchBot

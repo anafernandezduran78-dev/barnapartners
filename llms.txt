@@ -1,21 +1,23 @@
 # CB Grup Barna — Partners i col·laboradors
 
-> El CB Grup Barna és un club de bàsquet de base del Clot i Sant Martí, Barcelona, fundat el 1965. Aquesta web recull els seus partners (33 patrocinadors amb aportació econòmica) i col·laboradors (19 marques que aporten productes, serveis, descomptes o premis en espècie).
+> El CB Grup Barna és un club de bàsquet de base del Clot i Sant Martí, Barcelona, fundat el 1965. Aquesta web recull els seus partners (33 patrocinadors amb aportació econòmica) i col·laboradors (20 marques que aporten productes, serveis, descomptes o premis en espècie).
 
 ## Pàgines
 - [Partners i col·laboradors (CA)](https://barnapartners.eu/): qui acompanya el club i els avantatges per a les famílies.
 - [Partners i colaboradores (ES)](https://barnapartners.eu/es/)
 - [Partners and collaborators (EN)](https://barnapartners.eu/en/)
 - [合作伙伴与合作方 (ZH)](https://barnapartners.eu/zh/)
+- [Patrocina el Barna](https://barnapartners.eu/patrocina/): com fer-se partner o col·laborador, què rep l'empresa i descomptes per a famílies.
 - [Your Beauty Corner (CA)](https://barnapartners.eu/your-beauty-corner/): parafarmàcia i perfumeria a Sant Martí, partner del club, amb productes de la botiga en línia.
 - [Aquamiga (CA)](https://barnapartners.eu/aquamiga/): osmosi inversa a Barcelona, partner del club.
-- [Clínica Dental Bac de Roda (CA)](https://barnapartners.eu/bac-de-roda/): clínica dental de barri a Sant Martí, col·laboradora del club.
+- [Clínica Dental Bac de Roda (CA)](https://barnapartners.eu/bac-de-roda/): clínica dental de barri a Sant Martí, partner del club.
+- [Onlywell (CA)](https://barnapartners.eu/onlywell/): fabricant de cinta esportiva de Shenzhen, col·laborador del club.
 
 ## Dades verificables
 - Nom: CB Grup Barna
 - Fundació: 1965
 - Àmbit: El Clot i Sant Martí, Barcelona
-- Marques: 52 (33 partners i 19 col·laboradors)
+- Marques: 53 (33 partners i 20 col·laboradors)
 - Contacte per a partners i col·laboradors: voluntaris@cbgrupbarna.info
 - WhatsApp del club: +34 698 425 153
 - Pista: La Nau del Clot, Carrer de la Llacuna, 172, 08018 Barcelona
@@ -23,8 +25,8 @@
 - Instagram: https://www.instagram.com/cbgrupbarna/
 
 ## Marques per sector
-- Esport: OSHEE, GBK · Globasket, Panteres Grogues, Time Chamber, Wilson, Compex, GBK Teamswear, Fisaude, Keepgoing, Todotrofeo, Onlywell
-- Salut i bellesa: Your Beauty Corner, Armand Òptics, Clínica Bac de Roda, Compex, Elite Bags / Bags Up, Nova Farmàcia Clot, Fisaude, Armony, FARDI, Clínica Podològica M.O., Onlywell
+- Esport: OSHEE, GBK · Globasket, Panteres Grogues, Time Chamber, Wilson, Compex, GBK Teamswear, Fisaude, Keepgoing, Todotrofeo, Onlywell, ZAMST
+- Salut i bellesa: Your Beauty Corner, Armand Òptics, Clínica Bac de Roda, Compex, Elite Bags / Bags Up, Nova Farmàcia Clot, Fisaude, Armony, FARDI, Clínica Podològica M.O., Onlywell, ZAMST
 - Restauració i alimentació: OSHEE, Melosa, Ovella Negra, Frutitas, Keepgoing, Quely
 - Educació: Today School, ESEI
 - Cultura i oci: Ovella Negra, Editorial Mediterrània, Acuarela Discos, Kasba Music, Kamiiso, Duomo Ediciones, Aloud Music, Four Points
@@ -32,16 +34,70 @@
 - Tecnologia: EUNO Display, Instax Fujifilm, Roamix, Zoho, Salesforce, Claude, BLUETTI
 - Serveis i llar: Aquamiga, Romeo Abogados, Manual Color, Foto Jané, Stikets, Bayeco
 
+## Què fa cada marca
+- Aquamiga (partner): Osmosi inversa per a casa, amb instal·lació i manteniment.
+- OSHEE (partner): Begudes isotòniques i per a esportistes. https://oshee.eu/
+- Eix Clot (partner): Associació de comerciants del Clot i el Camp de l'Arpa. https://www.eixclot.cat/
+- Eix Comercial Sant Martí (partner): Associació de comerços de Sant Martí. https://www.santmartieix.com/
+- Encants Glòries (partner): Mercat dels Encants, a Glòries. https://encants.cat/
+- Fundació Mullor (partner): Fundació social de Barcelona. https://www.fundaciomullor.org/
+- Romeo Abogados (partner): Despatx d'advocats. https://romeoabogados.com/
+- Westfield Glòries (partner): Centre comercial a Glòries, seu del torneig 3x3 del club. https://www.westfield.com/es/spain/glories
+- Loteria Clot (partner): Administració de loteria al Clot.
+- Your Beauty Corner (partner): Parafarmàcia, perfumeria i drogueria a Sant Martí.
+- GBK · Globasket (partner): Torneigs internacionals de bàsquet juvenil. https://globasket.com/
+- Panteres Grogues (partner): Club esportiu LGTBI+ de Barcelona. https://www.panteresgrogues.org/
+- Time Chamber (partner): Acadèmia d'entrenament de bàsquet. https://www.timechamber.es/
+- Wilson (partner): Pilotes i material esportiu. https://www.wilson.com/
+- Today School (partner): Escola d'anglès. https://todayschool.es/
+- ESEI (partner): Escola de negocis internacional a Barcelona. https://www.eseibusinessschool.com/
+- Melosa (partner): Hamburgueseria.
+- Ovella Negra (partner): Cerveseria i espai d'oci. https://ovellanegramarina.com/
+- Manual Color (partner): Impressió de gran format i retolació. https://www.manualcolor.com/
+- Armand Òptics (partner): Òptica: ulleres i salut visual. https://armandoptics.com/
+- Clínica Bac de Roda (partner): Clínica dental a Sant Martí.
+- Compex (partner): Estimulació muscular per entrenar i recuperar-se. https://www.compex.com/
+- Elite Bags / Bags Up (partner): Bosses i maletins sanitaris. https://www.elitebags.es/
+- Nova Farmàcia Clot (partner): Farmàcia al Clot. https://www.instagram.com/novafarmaciaclot/
+- EUNO Display (partner): Pantalles i cartelleria digital. https://eunodisplay.com/
+- Foto Jané (partner): Botiga i estudi de fotografia. https://www.fotojane.es/
+- Instax Fujifilm (partner): Càmeres i impressores instantànies. https://www.instax.com/
+- Roamix (partner): Targetes eSIM amb dades per viatjar. https://roamix.app/
+- Zoho (partner): Programes de gestió i CRM per a empreses. https://www.zoho.com/
+- Salesforce (partner): Plataforma de CRM i dades. https://www.salesforce.com/
+- Claude (partner): Assistent d'intel·ligència artificial d'Anthropic. https://claude.com/
+- GBK Teamswear (partner): Roba i equipacions esportives.
+- Editorial Mediterrània (col·laborador): Editorial de llibres. https://editorialmediterrania.com/
+- Acuarela Discos (col·laborador): Discogràfica independent. https://www.acuareladiscos.com/
+- Kasba Music (col·laborador): Discogràfica i agència de concerts. https://www.kasbamusic.com/
+- Fisaude (col·laborador): Material de fisioteràpia i salut. https://tienda.fisaude.com/
+- Kamiiso (col·laborador): Cinta decorativa washi i papereria.
+- Armony (col·laborador): Sabons i higiene corporal.
+- FARDI (col·laborador): Laboratori farmacèutic.
+- Duomo Ediciones (col·laborador): Editorial de llibres. https://www.duomoediciones.com/
+- BLUETTI (col·laborador): Bateries portàtils i energia solar. https://www.bluettipower.eu/
+- Frutitas (col·laborador): Snacks i gominoles de fruita. https://frutitas.eu/
+- Aloud Music (col·laborador): Discogràfica independent. https://aloudmusic.com/
+- Four Points (col·laborador): Hotel de la cadena Four Points by Sheraton.
+- Stikets (col·laborador): Etiquetes personalitzades per a roba i objectes. https://www.stikets.com/
+- Clínica Podològica M.O. (col·laborador): Clínica de podologia.
+- Keepgoing (col·laborador): Nutrició esportiva. https://www.keepgoing.es/
+- Todotrofeo (col·laborador): Trofeus i medalles. https://www.todotrofeo.com/
+- Onlywell (col·laborador): Fabricant de cinta i embenats esportius.
+- ZAMST (col·laborador): Turmelleres, genolleres i proteccions esportives. https://zamst.es/
+- Bayeco (col·laborador): Productes de neteja per a la llar. https://bayeco.com/
+- Quely (col·laborador): Galetes de Mallorca. https://www.quely.es/
+
 ## Preguntes freqüents
 
 ### Qui són els partners del CB Grup Barna?
 Els partners són 33 patrocinadors que aporten una contribució econòmica al club. Si a més cedeixen producte o premis, continuen en aquest grup.
 
 ### Què és un col·laborador?
-Un col·laborador és una de les 19 marques que aporten productes, serveis, descomptes, entrades o premis per a sorteigs. És un intercanvi en espècie, sense patrocini econòmic.
+Un col·laborador és una de les 20 marques que aporten productes, serveis, descomptes, entrades o premis per a sorteigs. És un intercanvi en espècie, sense patrocini econòmic.
 
 ### Quins avantatges tenen les famílies del club?
-Algunes marques partners i col·laboradores tenen avantatges per a les famílies del CB Grup Barna. Escriu al club per WhatsApp o per correu i et diem quins hi ha ara.
+Aquamiga fa un 10 % de descompte amb el codi BARNA-AQUAMIGA, ZAMST un 10 % a zamst.es per als socis i Your Beauty Corner té descomptes especials per als socis. Escriu al club i et diem com aplicar-los i si n'hi ha de nous.
 
 ### Com em puc fer partner o col·laborador?
 Escriu a voluntaris@cbgrupbarna.info o al WhatsApp del club, 698 425 153. T'expliquem com funciona el vincle i què hi guanya la teva marca.
@@ -54,3 +110,21 @@ Hi ha marques d'aquests sectors: esport, salut i bellesa, restauració i aliment
 
 ### Com trobo una marca concreta?
 Escriu al cercador el nom, el sector o el servei que busques, per exemple «dentista» o «òptica», i la llista es filtra a l'instant.
+
+### Com pot una empresa patrocinar el CB Grup Barna?
+Escriu al club per WhatsApp, al 698 425 153, o a voluntaris@cbgrupbarna.info. Explica'ns què fa la teva empresa i què voldries aportar, i preparem una proposta.
+
+### Quant costa patrocinar el club?
+No hi ha una tarifa única: l'import depèn de l'acord amb cada empresa. Demana una proposta i te la passem per escrit. També pots col·laborar amb producte o serveis, sense aportació econòmica.
+
+### Què rep la meva empresa?
+La teva marca surt al directori de partners, amb logotip, descripció i enllaç, en català, castellà, anglès i xinès. Alguns partners també tenen una pàgina pròpia, com Aquamiga o la Clínica Bac de Roda. La resta es concreta a l'acord.
+
+### Quina diferència hi ha entre partner i col·laborador?
+El partner fa una aportació econòmica. El col·laborador aporta productes, serveis, descomptes, entrades o premis per a sorteigs. Avui hi ha 33 partners i 20 col·laboradors.
+
+### A qui arriba el patrocini?
+Als jugadors, jugadores i famílies d'un club de bàsquet de base del Clot i Sant Martí, a Barcelona, fundat el 1965. La pista és La Nau del Clot, al Carrer de la Llacuna, 172.
+
+### Quins comerços del barri fan costat al club?
+Entre d'altres, Eix Clot, Eix Comercial Sant Martí, Your Beauty Corner, Clínica Bac de Roda, Nova Farmàcia Clot, Loteria Clot i Encants Glòries.

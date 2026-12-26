@@ -9,14 +9,18 @@ Per afegir una marca: el logotip a assets/ i una línia a PARTNERS o MARQUES,
 i el seu sector a FITXES perquè surti al filtre.
 
 Ús: python3 build.py   (regenera index.html, es/, en/, zh/, robots.txt,
-sitemap.xml i llms.txt)
+sitemap.xml i llms.txt). Després: python3 prerender.py (pàgines de
+partners per idioma). Els textos de les marques són a textos_marques.py.
 """
 import datetime
 import json
 import urllib.parse
 import pathlib
 import html
+import re
 import unicodedata
+
+from textos_marques import DESC, PATROCINA
 
 BASE = "https://barnapartners.eu"
 AVUI = datetime.date.today().isoformat()
@@ -29,7 +33,7 @@ OG_LOCALE = {"ca": "ca_ES", "es": "es_ES", "en": "en_GB", "zh": "zh_CN"}
 T = {
     "ca": {
         "title": "Partners i col·laboradors | CB Grup Barna",
-        "description": "Qui acompanya el CB Grup Barna: 52 marques (33 partners i 19 col·laboradors) del club de bàsquet del Clot i Sant Martí, Barcelona, i els avantatges per a les famílies.",
+        "description": "Qui acompanya el CB Grup Barna: {N} marques ({P} partners i {C} col·laboradors) del club de bàsquet del Clot i Sant Martí, Barcelona, i els avantatges per a les famílies.",
         "eyebrow": "Partners i col·laboradors · Ser Barna",
         "h1": 'Qui fa<br>possible<br><em>el Barna</em>',
         "lead": "Empreses i marques que acompanyen el club de bàsquet del Clot i Sant Martí. Els partners hi aporten suport econòmic; els col·laboradors, producte, serveis i premis. Totes tenen un vincle directe amb les famílies del club.",
@@ -53,11 +57,11 @@ T = {
         "faq_h2": "Tot sobre partners<br>i col·laboradors",
         "faq": [
             ("Qui són els partners del CB Grup Barna?",
-             "Els partners són 33 patrocinadors que aporten una contribució econòmica al club. Si a més cedeixen producte o premis, continuen en aquest grup."),
+             "Els partners són {P} patrocinadors que aporten una contribució econòmica al club. Si a més cedeixen producte o premis, continuen en aquest grup."),
             ("Què és un col·laborador?",
-             "Un col·laborador és una de les 19 marques que aporten productes, serveis, descomptes, entrades o premis per a sorteigs. És un intercanvi en espècie, sense patrocini econòmic."),
+             "Un col·laborador és una de les {C} marques que aporten productes, serveis, descomptes, entrades o premis per a sorteigs. És un intercanvi en espècie, sense patrocini econòmic."),
             ("Quins avantatges tenen les famílies del club?",
-             "Algunes marques partners i col·laboradores tenen avantatges per a les famílies del CB Grup Barna. Escriu al club per WhatsApp o per correu i et diem quins hi ha ara."),
+             "Aquamiga fa un 10 % de descompte amb el codi BARNA-AQUAMIGA, ZAMST un 10 % a zamst.es per als socis i Your Beauty Corner té descomptes especials per als socis. Escriu al club i et diem com aplicar-los i si n'hi ha de nous."),
             ("Com em puc fer partner o col·laborador?",
              "Escriu a voluntaris@cbgrupbarna.info o al WhatsApp del club, 698 425 153. T'expliquem com funciona el vincle i què hi guanya la teva marca."),
         ],
@@ -70,7 +74,7 @@ T = {
     },
     "es": {
         "title": "Partners y colaboradores | CB Grup Barna",
-        "description": "Quién acompaña al CB Grup Barna: 52 marcas (33 partners y 19 colaboradores) del club de baloncesto del Clot y Sant Martí, Barcelona, y las ventajas para las familias.",
+        "description": "Quién acompaña al CB Grup Barna: {N} marcas ({P} partners y {C} colaboradores) del club de baloncesto del Clot y Sant Martí, Barcelona, y las ventajas para las familias.",
         "eyebrow": "Partners y colaboradores · Ser Barna",
         "h1": 'Quién hace<br>posible<br><em>el Barna</em>',
         "lead": "Empresas y marcas que acompañan al club de baloncesto del Clot y Sant Martí. Los partners aportan apoyo económico; los colaboradores, producto, servicios y premios. Todos tienen un vínculo directo con las familias del club.",
@@ -94,11 +98,11 @@ T = {
         "faq_h2": "Todo sobre partners<br>y colaboradores",
         "faq": [
             ("¿Quiénes son los partners del CB Grup Barna?",
-             "Los partners son 33 patrocinadores que aportan una contribución económica al club. Si además ceden producto o premios, siguen en este grupo."),
+             "Los partners son {P} patrocinadores que aportan una contribución económica al club. Si además ceden producto o premios, siguen en este grupo."),
             ("¿Qué es un colaborador?",
-             "Un colaborador es una de las 19 marcas que aportan productos, servicios, descuentos, entradas o premios para sorteos. Es un intercambio en especie, sin patrocinio económico."),
+             "Un colaborador es una de las {C} marcas que aportan productos, servicios, descuentos, entradas o premios para sorteos. Es un intercambio en especie, sin patrocinio económico."),
             ("¿Qué ventajas tienen las familias del club?",
-             "Algunas marcas partners y colaboradoras tienen ventajas para las familias del CB Grup Barna. Escribe al club por WhatsApp o por correo y te decimos cuáles hay ahora."),
+             "Aquamiga hace un 10 % de descuento con el código BARNA-AQUAMIGA, ZAMST un 10 % en zamst.es para los socios y Your Beauty Corner tiene descuentos especiales para los socios. Escribe al club y te decimos cómo aplicarlos y si hay nuevos."),
             ("¿Cómo me hago partner o colaborador?",
              "Escribe a voluntaris@cbgrupbarna.info o al WhatsApp del club, 698 425 153. Te explicamos cómo funciona el vínculo y qué gana tu marca."),
         ],
@@ -111,7 +115,7 @@ T = {
     },
     "en": {
         "title": "Partners and collaborators | CB Grup Barna",
-        "description": "Who supports CB Grup Barna: 52 brands (33 partners and 19 collaborators) behind the Clot and Sant Martí basketball club in Barcelona, and the perks for club families.",
+        "description": "Who supports CB Grup Barna: {N} brands ({P} partners and {C} collaborators) behind the Clot and Sant Martí basketball club in Barcelona, and the perks for club families.",
         "eyebrow": "Partners and collaborators · Ser Barna",
         "h1": 'Who makes<br>it possible<br><em>for Barna</em>',
         "lead": "Companies and brands that support the Clot and Sant Martí basketball club. Partners contribute financial support; collaborators contribute products, services and prizes. All of them have a direct link with the club's families.",
@@ -135,11 +139,11 @@ T = {
         "faq_h2": "Everything about partners<br>and collaborators",
         "faq": [
             ("Who are the partners of CB Grup Barna?",
-             "Partners are 33 sponsors who make a financial contribution to the club. If they also provide products or prizes, they stay in this group."),
+             "Partners are {P} sponsors who make a financial contribution to the club. If they also provide products or prizes, they stay in this group."),
             ("What is a collaborator?",
-             "A collaborator is one of the 19 brands that provide products, services, discounts, tickets or raffle prizes. It is an in-kind exchange, without financial sponsorship."),
+             "A collaborator is one of the {C} brands that provide products, services, discounts, tickets or raffle prizes. It is an in-kind exchange, without financial sponsorship."),
             ("What perks do club families get?",
-             "Some partner and collaborator brands offer perks to CB Grup Barna families. Write to the club on WhatsApp or by email and we will tell you what is available now."),
+             "Aquamiga gives 10% off with the code BARNA-AQUAMIGA, ZAMST gives club members 10% off at zamst.es, and Your Beauty Corner has special discounts for club members. Write to the club to find out how to apply them and whether there are new ones."),
             ("How do I become a partner or collaborator?",
              "Write to voluntaris@cbgrupbarna.info or to the club's WhatsApp, +34 698 425 153. We will explain how the partnership works and what your brand gains."),
         ],
@@ -152,7 +156,7 @@ T = {
     },
     "zh": {
         "title": "合作伙伴与合作方 | CB Grup Barna",
-        "description": "支持 CB Grup Barna 的合作伙伴与合作方：巴塞罗那克洛特与圣马蒂篮球俱乐部的 52 个品牌（33 家合作伙伴和 19 家合作方），以及为俱乐部家庭提供的专属权益。",
+        "description": "支持 CB Grup Barna 的合作伙伴与合作方：巴塞罗那克洛特与圣马蒂篮球俱乐部的 {N} 个品牌（{P} 家合作伙伴和 {C} 家合作方），以及为俱乐部家庭提供的专属权益。",
         "eyebrow": "合作伙伴与合作方 · Ser Barna",
         "h1": '是谁让<br><em>Barna</em><br>成为可能',
         "lead": "这些企业与品牌支持克洛特与圣马蒂篮球俱乐部。合作伙伴提供资金支持；合作方则提供产品、服务与奖品。他们都与俱乐部的家庭保持直接联系。",
@@ -176,11 +180,11 @@ T = {
         "faq_h2": "关于合作伙伴<br>与合作方的一切",
         "faq": [
             ("CB Grup Barna 的合作伙伴是谁？",
-             "合作伙伴是 33 家向俱乐部提供资金赞助的赞助商。如果他们同时提供产品或奖品，仍归入此类。"),
+             "合作伙伴是 {P} 家向俱乐部提供资金赞助的赞助商。如果他们同时提供产品或奖品，仍归入此类。"),
             ("什么是合作方？",
-             "合作方是 19 个品牌之一，提供产品、服务、折扣、门票或抽奖奖品。这是以实物交换为主的合作，不含资金赞助。"),
+             "合作方是 {C} 个品牌之一，提供产品、服务、折扣、门票或抽奖奖品。这是以实物交换为主的合作，不含资金赞助。"),
             ("俱乐部家庭可以享有哪些权益？",
-             "部分合作伙伴与合作方品牌为 CB Grup Barna 的家庭提供优惠。请通过 WhatsApp 或邮件联系俱乐部，了解目前有哪些优惠。"),
+             "使用优惠码 BARNA-AQUAMIGA 可享 Aquamiga 10% 折扣；俱乐部会员在 zamst.es 购买 ZAMST 享 10% 折扣；Your Beauty Corner 为会员提供专属折扣。使用方法和最新优惠请联系俱乐部。"),
             ("如何成为合作伙伴或合作方？",
              "请发邮件至 voluntaris@cbgrupbarna.info，或通过俱乐部 WhatsApp +34 698 425 153 联系我们。我们会向你说明合作方式以及你的品牌能获得的回报。"),
         ],
@@ -215,6 +219,7 @@ MARQUES = [
     ("Keepgoing", "keepgoing.png", False),
     ("Todotrofeo", "todotrofeo.webp", True),
     ("Onlywell", "onlywell.webp", True, "/onlywell/"),
+    ("ZAMST", "zamst.svg", True),
     ("Bayeco", "bayeco.jpg", False),
     ("Quely", "quely.svg", False),
 ]
@@ -306,21 +311,52 @@ WEBS = {
     "Stikets": "https://www.stikets.com/",
     "Keepgoing": "https://www.keepgoing.es/",
     "Todotrofeo": "https://www.todotrofeo.com/",
+    "ZAMST": "https://zamst.es/",
     "Bayeco": "https://bayeco.com/",
     "Quely": "https://www.quely.es/",
 }
 
-# Idiomes de cada pàgina de partner: per carpeta (/es/) o amb ?lang=. Els que no hi són s'obren en anglès.
+# Els recomptes dels textos surten de les llistes: {N} marques, {P} partners, {C} col·laboradors.
+def _compta(x):
+    if isinstance(x, str):
+        for k, v in (("{N}", len(PARTNERS) + len(MARQUES)), ("{P}", len(PARTNERS)), ("{C}", len(MARQUES))):
+            x = x.replace(k, str(v))
+        return x
+    if isinstance(x, dict):
+        return {k: _compta(v) for k, v in x.items()}
+    return type(x)(_compta(v) for v in x) if isinstance(x, (list, tuple)) else x
+
+
+T = _compta(T)
+
+
+def desc(nom, lang):
+    return DESC[nom][LANGS.index(lang)] if nom in DESC else ""
+
+
+def mida(ruta):
+    """width i height d'una imatge, perquè la pàgina no salti mentre carrega."""
+    f = ROOT / ruta.lstrip("/")
+    if f.suffix == ".svg":
+        cap = re.search(r"<svg[^>]*>", f.read_text(encoding="utf-8"), re.S).group(0)
+        vb = re.search(r'viewBox="([^"]+)"', cap)
+        w, h = vb.group(1).replace(",", " ").split()[2:] if vb else re.findall(r'\b(?:width|height)="([\d.]+)', cap)[:2]
+    else:
+        from PIL import Image
+        with Image.open(f) as im:
+            w, h = im.size
+    return f' width="{round(float(w))}" height="{round(float(h))}"'
+
+
+# Idiomes de cada pàgina de partner: per carpeta (/es/) . Els que no hi són s'obren en anglès.
 IDIOMES = {"/bac-de-roda/": ("carpeta", "ca es en"), "/partners/enlaza/": ("carpeta", "ca es en zh"),
-           "/your-beauty-corner/": ("lang", "ca es en"), "/aquamiga/": ("lang", "ca es en"), "/onlywell/": ("lang", "ca es en zh")}
+           "/your-beauty-corner/": ("carpeta", "ca es en"), "/aquamiga/": ("carpeta", "ca es en"), "/onlywell/": ("carpeta", "ca es en zh")}
 
 
 def enllac(href, lang):
     """La pàgina del partner, en l'idioma de qui la visita."""
-    com, idiomes = IDIOMES[href]
+    _, idiomes = IDIOMES[href]
     l = lang if lang in idiomes.split() else "en"
-    if com == "lang":
-        return f"{href}?lang={l}"
     return href if l == "ca" else f"{href}{l}/"
 
 
@@ -423,6 +459,7 @@ FITXES = {
     "Keepgoing": ("esport menjar", "nutricio nutricion esportiva deportiva nutrition 运动营养"),
     "Todotrofeo": ("esport", "trofeus trofeos trophies medalles medallas 奖杯"),
     "Onlywell": ("esport salut", "tape cinta embenat vendaje 胶带"),
+    "ZAMST": ("esport salut", "turmellera tobillera genollera rodillera proteccio proteccion ankle knee brace support 护踝 护膝"),
     "Bayeco": ("serveis", "neteja limpieza cleaning 清洁"),
     "Kamiiso": ("cultura", "washi tape cinta adhesiva decorativa papereria papeleria stationery manualitats manualidades crafts 和纸胶带 文具"),
     "Armony": ("salut", "sabo sabons jabon jabones soap higiene neteja limpieza corporal gel cos cuerpo body 香皂 身体清洁"),
@@ -636,7 +673,7 @@ CSS = """
   .ciutats .km{display:block;font-weight:800;font-size:14px;letter-spacing:.06em;margin-top:8px;font-variant-numeric:tabular-nums}
   .ciutats .logos{display:flex;gap:10px}
   .ciutats .logos span{background:#fff;width:clamp(120px,11.5vw,190px);aspect-ratio:3/2;display:grid;place-items:center;padding:14px}
-  .ciutats .logos img{max-width:100%;max-height:100%;object-fit:contain;min-height:0}
+  .ciutats .logos img{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;min-height:0}
   .mov .mon .pla{position:sticky;top:0;height:100vh;height:100svh;padding-block:0;align-items:center;grid-template-rows:100%}
   .mov .mon .rotul{padding-bottom:60px}
   .mov .ciutats{align-self:start;padding-top:24vh;will-change:transform}
@@ -756,6 +793,8 @@ CSS = """
   .fitxes a{display:block;color:inherit;text-decoration:none}
   .fitxes b{display:block;margin-top:14px;font-weight:800;overflow-wrap:break-word}
   .sector{display:block;margin-top:3px;font-size:14px;overflow-wrap:break-word;hyphens:auto;color:var(--gris)}
+  @media(max-width:640px){.menu .patro{display:none}}
+  .que{display:block;margin-top:5px;font-size:14px;line-height:1.35;overflow-wrap:break-word;hyphens:auto}
   .veure{display:inline-block;margin-top:5px;font-weight:800;font-size:14px;border-bottom:2px solid var(--roig)}
   .fora::after{content:"";display:inline-block;width:6px;height:6px;margin:0 1px 2px 6px;border-top:2px solid var(--roig);border-right:2px solid var(--roig)}
   .rajola{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:5/4;padding:12px;background:var(--blanc);transform-style:preserve-3d;transform-origin:50% 100%;
@@ -819,7 +858,7 @@ CSS = """
   .ybc p{max-width:480px}.ybc .btns{margin:26px 0 18px;gap:12px}.ybc .note{font-size:14px;color:#5b5f66}
   .ybc-grid{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1vw,18px)}
   .ybc-grid a{display:block;text-decoration:none;font-size:14px;line-height:1.35}
-  .ybc-grid img{width:100%;aspect-ratio:3/4;object-fit:cover;margin-bottom:10px}
+  .ybc-grid img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;margin-bottom:10px}
   .ybc-grid b{display:block;color:#c8151b;margin-top:2px}
   .xarxes{margin-top:clamp(56px,6vw,100px);display:flex;flex-wrap:wrap;align-items:baseline;gap:14px 40px}
   .socials{list-style:none;display:flex;flex-wrap:wrap;gap:4px 32px}
@@ -945,6 +984,10 @@ def page_url(lang):
     return BASE + PATHS[lang]
 
 
+ADRECA = {"@type": "PostalAddress", "streetAddress": "Carrer de la Llacuna, 172", "postalCode": "08018",
+          "addressLocality": "Barcelona", "addressCountry": "ES"}
+
+
 def jsonld(lang):
     t = T[lang]
     faq_entities = [
@@ -966,10 +1009,9 @@ def jsonld(lang):
             "email": "voluntaris@cbgrupbarna.info",
             "sameAs": ["https://www.instagram.com/cbgrupbarna/"],
             "areaServed": {"@type": "City", "name": "Barcelona"},
-            "location": {
-                "@type": "Place",
-                "name": "El Clot i Sant Martí, Barcelona",
-            },
+            "telephone": "+34698425153",
+            "address": ADRECA,
+            "location": {"@type": "Place", "name": "La Nau del Clot", "address": ADRECA},
         },
         {
             "@type": "WebPage",
@@ -997,6 +1039,8 @@ def jsonld(lang):
                 {"@type": "ListItem", "position": i, "item": dict(
                     {"@type": "Organization", "name": n, "logo": BASE + "/assets/" + urllib.parse.quote(f"{d}/{f}")},
                     **({"url": BASE + u} if u else {"url": WEBS[n]} if n in WEBS else {}),
+                    **({"description": desc(n, lang)} if desc(n, lang) else {}),
+                    **({"sameAs": [x for k, x in SOCIAL if k == n]} if n in dict(SOCIAL) else {}),
                     **({"knowsAbout": [SECTORS[k][lang] for k in FITXES[n][0].split()]} if FITXES.get(n, ("",))[0] else {}))}
                 for i, (n, d, f, u) in enumerate(
                     {m[0]: (m[0], d, m[1], m[3] if len(m) > 3 else None)
@@ -1018,8 +1062,8 @@ def hreflang_links():
 YBC_TXT = {
     "ca": ("Partner destacat", "Your Beauty Corner", "Parafarmàcia, perfumeria i drogueria a Sant Martí (C/ Cantàbria, 33). Cestes de regal i productes de la botiga en línia. Els socis tenen descomptes especials en compra.", "{n} productes disponibles amb foto a la botiga", "Fitxa del partner", "Veure la botiga"),
     "es": ("Partner destacado", "Your Beauty Corner", "Parafarmacia, perfumería y droguería en Sant Martí (C/ Cantàbria, 33). Cestas de regalo y productos de la tienda online. Los socios tienen descuentos especiales en compra.", "{n} productos disponibles con foto en la tienda", "Ficha del partner", "Ver la tienda"),
-    "en": ("Featured partner", "Your Beauty Corner", "Pharmacy, perfumery and drugstore in Sant Martí (C/ Cantàbria, 33). Gift baskets and products from the online shop. Partners get special discounts on purchases.", "{n} available products with photo in the shop", "Partner profile", "Visit the shop"),
-    "zh": ("精选合作伙伴", "Your Beauty Corner", "位于圣马蒂的药房、香水与日用品店（Cantàbria 街 33 号）。礼品篮及网店产品。合作伙伴享有专属购买折扣。", "店内 {n} 件有图商品", "合作伙伴页面", "访问店铺"),
+    "en": ("Featured partner", "Your Beauty Corner", "Parapharmacy, perfumery and drugstore in Sant Martí (C/ Cantàbria, 33). Gift baskets and products from the online shop. Club members get special discounts on purchases.", "{n} available products with photo in the shop", "Partner profile", "Visit the shop"),
+    "zh": ("精选合作伙伴", "Your Beauty Corner", "位于圣马蒂的药妆、香水与日用品店（Cantàbria 街 33 号）。礼品篮及网店产品。俱乐部会员享有专属购买折扣。", "店内 {n} 件有图商品", "合作伙伴页面", "访问店铺"),
 }
 
 
@@ -1035,7 +1079,7 @@ def ybc_card(lang):
     triats = [r for k in YBC_TRIA for r in rows if r[0] == k] or rows[:4]
     lis = "\n".join(
         f'        <li><a href="https://ybc.sumupstore.com/product/{esc(slug)}" target="_blank" rel="noopener">'
-        f'<img src="https://images.sumup.com/{esc(img)}" alt="{esc(pn)}" loading="lazy">'
+        f'<img src="https://images.sumup.com/{esc(img)}" alt="{esc(pn)}" width="300" height="400" loading="lazy">'
         f'<span>{esc(pn)}</span> <b>{esc(pr)} €</b></a></li>'
         for slug, pn, pr, img in triats
     )
@@ -1072,12 +1116,12 @@ def cercador(lang):
             href = m[3] if len(m) > 3 else None
             claus, paraules = FITXES.get(nom, ("", ""))
             claus = claus.split()
-            text = norm(" ".join([nom, paraules, t["partners_h" if tipus == "partner" else "collab_h"]]
+            text = norm(" ".join([nom, paraules, desc(nom, lang), t["partners_h" if tipus == "partner" else "collab_h"]]
                                  + [SECTORS[k][x] for k in claus for x in LANGS]))
             text = " ".join(dict.fromkeys(text.split()))
             sector = f'<span class="sector">{e(SECTORS[claus[0]][lang])}</span>' if claus else ""
-            cos = (f'<span class="rajola"><img src="/assets/{carpeta}/{fitxer}" alt="" loading="lazy"></span>'
-                   f'<b>{e(nom)}</b>{sector}')
+            cos = (f'<span class="rajola"><img src="/assets/{carpeta}/{fitxer}" alt=""{mida(f"/assets/{carpeta}/{fitxer}")} loading="lazy"></span>'
+                   f'<b>{e(nom)}</b>{sector}' + (f'<span class="que">{e(desc(nom, lang))}</span>' if desc(nom, lang) else ""))
             if href:
                 cos = f'<a href="{e(enllac(href, lang))}">{cos}<span class="veure">{e(c["fitxa"])}</span></a>'
             elif nom in WEBS:
@@ -1144,7 +1188,7 @@ def portada(lang):
     logo = {m[0]: m[1] for m in PARTNERS}, {m[0]: m[1] for m in MARQUES}
     def img(m):
         d, f = ("partners", logo[0][m]) if m in logo[0] else ("marques", logo[1][m])
-        return f'<span><img src="/assets/{d}/{f}" alt="{e(m)}" loading="lazy"></span>'
+        return f'<span><img src="/assets/{d}/{f}" alt="{e(m)}"{mida(f"/assets/{d}/{f}")} loading="lazy"></span>'
     sep = "," if lang in ("en", "zh") else "."
     ciutats = "\n".join(
         f'''        <li><div><span class="ciutat">{e(c[lang])}</span><span class="km">{f"{k:,}".replace(",", sep)} km</span></div><div class="logos">{"".join(img(m) for m in ms)}</div></li>'''
@@ -1169,7 +1213,7 @@ def portada(lang):
         <p class="lead">{e(lead)}</p>
         <div class="btns">
           <a class="btn primary" href="#marques">{e(t["btn1"])}</a>
-          <a class="btn ghost" href="#contacte">{e(t["btn2"])}</a>
+          <a class="btn ghost" href="{patro_url(lang)}">{e(t["btn2"])}</a>
         </div>
       </div>
     </div>
@@ -1224,23 +1268,23 @@ def render(lang):
 
     lang_nav = "\n".join(nav_item(c) for c in LANGS)
     m = MENU[lang]
-    seccions = "\n".join(f'      <a href="#{k}">{e(m[k])}</a>' for k in ("marques", "ubicacio", "contacte"))
+    seccions = "\n".join(f'      <a href="#{k}">{e(m[k])}</a>' for k in ("marques", "ubicacio", "contacte")) + f'\n      <a class="patro" href="{patro_url(lang)}">{e(PATROCINA[lang]["menu"])}</a>'
     on_es = FAQ_MES[lang][0][0]                    # la resposta d'on és el club porta al mapa de la pàgina
     faq_html = "\n".join(
         f'        <details{" open" if i == 0 else ""}><summary>{e(q)}</summary><p>{e(a)}'
         + (f' <a href="#ubicacio">{e(m["mapa"])}</a>' if q == on_es else "") + '</p></details>'
         for i, (q, a) in enumerate(preguntes(lang))
     )
-    mida = {f: (n, w, h) for f, n, w, h in JUGADORS}
+    mides = {f: (n, w, h) for f, n, w, h in JUGADORS}
     def jug(f):
-        n, w, h = mida[f]
+        n, w, h = mides[f]
         return f'<img class="j{f}" src="/assets/hero/jug/{f}.webp" alt="{e(ESCENES[lang]["num"].format(n))}" width="{w}" height="{h}" loading="lazy">'
 
     def pagina(m, carpeta):
         clau = FITXES.get(m[0], ("", ""))[0].split()
         sector = f'<small>{e(SECTORS[clau[0]][lang])}</small>' if clau else ""
         return (f'      <li><a href="{e(enllac(m[3], lang))}"><span class="nom">{e(m[0])}</span>{sector}'
-                f'<span class="logo-p{" dk" if m[2] else ""}"><img src="/assets/{carpeta}/{m[1]}" alt="" loading="lazy"></span></a></li>')
+                f'<span class="logo-p{" dk" if m[2] else ""}"><img src="/assets/{carpeta}/{m[1]}" alt=""{mida(f"/assets/{carpeta}/{m[1]}")} loading="lazy"></span></a></li>')
 
     landings_menu = "\n".join(
         pagina(x, d) for d, l in (("partners", PARTNERS), ("marques", MARQUES)) for x in l if len(x) > 3 and x[3])
@@ -1279,6 +1323,7 @@ def render(lang):
 <style>{CSS}</style>
 <script>{JS_INICI}</script>
 <script src="/assets/home.js" defer></script>
+<script src="/assets/estadistiques.js" data-clics defer></script>
 <script type="speculationrules">{REGLES}</script>
 </head>
 <body class="casa">
@@ -1337,16 +1382,16 @@ def render(lang):
 </section>
 
 <section class="familia">
-  <img class="fons" src="/assets/hero/fons.webp" alt="" loading="lazy">
+  <img class="fons" src="/assets/hero/fons.webp" alt=""{mida("/assets/hero/fons.webp")} loading="lazy">
   <div class="wrap">
     <div class="head">
       <p class="eyebrow">{e(t["perks_eyebrow"])}</p>
       <h2>{t["perks_h2"]}</h2>
     </div>
     <div class="perks">
-      <div class="perk"><h3>{e(t["perk1_h"])}</h3><p>{e(t["perk1_p"])}</p></div>
+      <div class="perk"><h3><a href="{patro_url(lang)}#descomptes">{e(t["perk1_h"])}</a></h3><p>{e(t["perk1_p"])}</p></div>
       <div class="perk"><h3><a href="#marques">{e(t["perk2_h"])}</a></h3><p>{e(t["perk2_p"])}</p></div>
-      <div class="perk"><h3><a href="#contacte">{e(t["perk3_h"])}</a></h3><p>{e(t["perk3_p"])}</p></div>
+      <div class="perk"><h3><a href="{patro_url(lang)}">{e(t["perk3_h"])}</a></h3><p>{e(t["perk3_p"])}</p></div>
     </div>
     <div class="cos">{jug("14")}</div>
   </div>
@@ -1523,6 +1568,7 @@ def enlaza(lang):
 <link rel="icon" href="/assets/escut-club.png" type="image/png">
 <meta name="theme-color" content="#0b090a">
 {LLETRA_ZH if lang == "zh" else ""}<style>{ENLAZA_CSS}</style>
+<script src="/assets/estadistiques.js" data-clics defer></script>
 </head>
 <body>
 <header><a href="{PATHS[lang]}" aria-label="CB Grup Barna"><img src="/assets/escut-club.webp" alt="Escut del CB Grup Barna" width="88" height="117"></a></header>
@@ -1543,6 +1589,125 @@ def enlaza(lang):
 """
 
 
+PATRO_CSS = """
+  main{background:#f4f3ee;color:#0b090a}
+  .logo{flex:none}@media(max-width:640px){header .seccions{display:none}}
+  .pat{padding:clamp(56px,9vh,110px) 0 clamp(24px,4vw,48px)}
+  .pat h1{font-family:var(--display);font-weight:400;font-size:clamp(68px,13vw,190px);line-height:.88;margin:18px 0 26px}.pat h1 em{font-style:normal;color:#E31E24}
+  .pat .btns{display:flex;flex-wrap:wrap;gap:14px}.pat .btn.ghost{color:#0b090a;border-color:#0b090a}
+  .pat .lead{max-width:640px;font-size:clamp(17px,1.5vw,21px);line-height:1.55;margin-bottom:28px}
+  .resp{display:grid;gap:clamp(26px,3vw,44px) clamp(24px,5vw,80px)}
+  .resp h3{font-size:clamp(19px,1.7vw,24px);line-height:1.25;margin-bottom:10px}.resp p{font-size:16px;line-height:1.6;max-width:62ch}
+  .ofertes{list-style:none;margin:24px 0 14px;border-top:2px solid #0b090a}.ofertes li{padding:18px 0;border-bottom:1px solid #cfcfc9;display:grid;gap:4px;font-size:16px}
+  @media(min-width:800px){.resp{grid-template-columns:1fr 1fr}.ofertes li{grid-template-columns:280px 1fr}}
+"""
+
+
+def patro_url(lang):
+    return "/patrocina/" + ("" if lang == "ca" else lang + "/")
+
+
+def patrocina(lang):
+    e, x, t, m = html.escape, PATROCINA[lang], T[lang], MENU[lang]
+    n = dict(n=len(PARTNERS) + len(MARQUES), p=len(PARTNERS), c=len(MARQUES))
+    url, faq = BASE + patro_url(lang), [(q, a.format(**n)) for q, a in x["faq"]]
+    alts = "\n".join(f'<link rel="alternate" hreflang="{h}" href="{BASE + patro_url(c)}">'
+                     for c, h in [*HTML_LANG.items(), ("ca", "x-default")])
+    nav = "\n".join(f'      <a href="{patro_url(c)}" hreflang="{HTML_LANG[c]}" lang="{HTML_LANG[c]}"'
+                    f'{" aria-current=" + chr(34) + "page" + chr(34) if c == lang else ""}>{LANG_NAMES[c]}</a>' for c in LANGS)
+    d = datetime.date.fromisoformat(OFERTES_DATA)
+    data = f"{d.year}/{d.month}/{d.day}" if lang == "zh" else f"{d.day}/{d.month}/{d.year}"
+    schema = json.dumps({"@context": "https://schema.org", "@graph": [
+        {"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": x["title"], "description": x["desc"],
+         "inLanguage": HTML_LANG[lang], "isPartOf": {"@id": BASE + "/#website"}, "about": {"@id": BASE + "/#club"}},
+        {"@type": "SportsClub", "@id": BASE + "/#club", "name": "CB Grup Barna", "url": "https://cbgrupbarna.com/",
+         "foundingDate": "1965", "email": "voluntaris@cbgrupbarna.info", "telephone": "+34698425153", "address": ADRECA},
+        {"@type": "FAQPage", "@id": url + "#faq", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": t["title"].split(" | ")[0], "item": page_url(lang)},
+            {"@type": "ListItem", "position": 2, "name": x["nom"], "item": url}]}]}, ensure_ascii=False, indent=2)
+    respostes = "\n".join(f'      <article><h3>{e(q)}</h3><p>{e(a)}</p></article>' for q, a in faq)
+    ofertes = "\n".join(f'      <li><b>{e(a)}</b><span>{e(b)}</span></li>' for a, b in x["ofertes"])
+    return f"""<!DOCTYPE html>
+<html lang="{HTML_LANG[lang]}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{e(x["title"])}</title>
+<meta name="description" content="{e(x["desc"])}">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="{url}">
+{alts}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CB Grup Barna">
+<meta property="og:title" content="{e(x["title"])}">
+<meta property="og:description" content="{e(x["desc"])}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{BASE}/assets/og-portada.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="{OG_LOCALE[lang]}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/escut-club.png" type="image/png">
+<meta name="theme-color" content="#0b090a">
+<link rel="preload" href="/assets/fonts/bebas.woff2" as="font" type="font/woff2" crossorigin>
+{LLETRA_ZH if lang == "zh" else ""}<script type="application/ld+json">
+{schema}
+</script>
+<style>{CSS}{PATRO_CSS}</style>
+<script src="/assets/estadistiques.js" data-clics defer></script>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <a href="{PATHS[lang]}" aria-label="CB Grup Barna"><img class="logo" src="/assets/escut-club.webp" alt="Escut del CB Grup Barna" width="88" height="117"></a>
+    <nav class="seccions" aria-label="{e(m["nav"])}">
+      <a href="{PATHS[lang]}#marques">{e(m["marques"])}</a>
+      <a href="{PATHS[lang]}#contacte">{e(m["contacte"])}</a>
+    </nav>
+    <nav class="lang" aria-label="{e(t["lang_label"])}">
+{nav}
+    </nav>
+  </div>
+</header>
+<main>
+<div class="pat"><div class="wrap">
+  <p class="eyebrow">{e(x["eyebrow"])}</p>
+  <h1>{x["h1"]}</h1>
+  <p class="lead">{e(x["lead"].format(**n))}</p>
+  <div class="btns"><a class="btn primary" href="{e(wa_link(lang, x["wa"]))}" target="_blank" rel="noopener">{e(x["cta"])}</a> <a class="btn ghost" href="{PATHS[lang]}#marques">{e(x["torna"])}</a></div>
+</div></div>
+<section class="paper"><div class="wrap">
+    <div class="head"><h2>{x["h2"]}</h2></div>
+    <div class="resp">
+{respostes}
+    </div>
+</div></section>
+<section class="paper" id="descomptes"><div class="wrap">
+    <div class="head"><h2>{x["desc_h"]}</h2></div>
+    <p>{e(x["desc_p"])}</p>
+    <ul class="ofertes">
+{ofertes}
+    </ul>
+    <p><small>{e(x["act"].format(d=data))}</small></p>
+</div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>{e(t["footer"])}</span>
+    <nav aria-label="CB Grup Barna"><a href="https://cbgrupbarna.com/">{e(m["web"])}</a> <a href="https://www.instagram.com/cbgrupbarna/">Instagram</a> <a href="mailto:voluntaris@cbgrupbarna.info">voluntaris@cbgrupbarna.info</a></nav>
+    <span>CIF G58432584</span>
+  </div>
+</footer>
+</body>
+</html>
+"""
+
+
+OFERTES_DATA = "2026-12-26"      # canvia-la quan es revisin els descomptes de PATROCINA
+
+
 def write(path, text):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8")
@@ -1552,29 +1717,27 @@ def main():
     for lang in LANGS:
         target = ROOT / ("index.html" if lang == "ca" else f"{lang}/index.html")
         write(target, render(lang))
+        write(ROOT / patro_url(lang).strip("/") / "index.html", patrocina(lang))
         write(ROOT / ("partners/enlaza" + ("" if lang == "ca" else "/" + lang)) / "index.html", enlaza(lang))
 
     urls = [page_url(c) for c in LANGS]
     sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"'
                ' xmlns:xhtml="http://www.w3.org/1999/xhtml">']
-    for c in LANGS:
-        alts = "".join(
-            f'<xhtml:link rel="alternate" hreflang="{HTML_LANG[x]}" href="{page_url(x)}"/>' for x in LANGS
-        )
-        alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{page_url("ca")}"/>'
-        sitemap.append(f"  <url><loc>{page_url(c)}</loc><lastmod>{AVUI}</lastmod><changefreq>monthly</changefreq>{alts}</url>")
-    sitemap.append("  <url><loc>https://barnapartners.eu/aquamiga/</loc></url>")
-    sitemap.append("  <url><loc>https://barnapartners.eu/your-beauty-corner/</loc><changefreq>monthly</changefreq></url>")
-    sitemap.append("  <url><loc>https://barnapartners.eu/bac-de-roda/</loc><changefreq>monthly</changefreq></url>")
-    sitemap.append("  <url><loc>https://barnapartners.eu/onlywell/</loc></url>")
+    # Una entrada per pàgina i idioma, amb totes les seves versions. Enlaza i MOV hi entraran quan es puguin indexar.
+    pagines = [(LANGS, page_url), (LANGS, lambda c: BASE + patro_url(c))]
+    pagines += [(idiomes.split(), lambda c, h=h: BASE + enllac(h, c)) for h, (_, idiomes) in IDIOMES.items() if h != "/partners/enlaza/"]
+    for idiomes, adreca in pagines:
+        alts = "".join(f'<xhtml:link rel="alternate" hreflang="{HTML_LANG[x]}" href="{adreca(x)}"/>' for x in idiomes)
+        alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{adreca("ca")}"/>'
+        sitemap += [f"  <url><loc>{adreca(c)}</loc><lastmod>{AVUI}</lastmod>{alts}</url>" for c in idiomes]
     sitemap.append("</urlset>")
     write(ROOT / "sitemap.xml", "\n".join(sitemap) + "\n")
 
     robots = """User-agent: *
 Allow: /
 
-# Bots d'cerca i d'IA: permesos explícitament (GEO)
+# Bots de cerca i d'IA: permesos explícitament (GEO)
 User-agent: GPTBot
 Allow: /
 User-agent: OAI-SearchBot
@@ -1600,22 +1763,24 @@ Sitemap: https://barnapartners.eu/sitemap.xml
 
     llms = f"""# CB Grup Barna — Partners i col·laboradors
 
-> El CB Grup Barna és un club de bàsquet de base del Clot i Sant Martí, Barcelona, fundat el 1965. Aquesta web recull els seus partners (33 patrocinadors amb aportació econòmica) i col·laboradors (19 marques que aporten productes, serveis, descomptes o premis en espècie).
+> El CB Grup Barna és un club de bàsquet de base del Clot i Sant Martí, Barcelona, fundat el 1965. Aquesta web recull els seus partners ({len(PARTNERS)} patrocinadors amb aportació econòmica) i col·laboradors ({len(MARQUES)} marques que aporten productes, serveis, descomptes o premis en espècie).
 
 ## Pàgines
 - [Partners i col·laboradors (CA)]({page_url("ca")}): qui acompanya el club i els avantatges per a les famílies.
 - [Partners i colaboradores (ES)]({page_url("es")})
 - [Partners and collaborators (EN)]({page_url("en")})
 - [合作伙伴与合作方 (ZH)]({page_url("zh")})
+- [Patrocina el Barna]({BASE}/patrocina/): com fer-se partner o col·laborador, què rep l'empresa i descomptes per a famílies.
 - [Your Beauty Corner (CA)](https://barnapartners.eu/your-beauty-corner/): parafarmàcia i perfumeria a Sant Martí, partner del club, amb productes de la botiga en línia.
 - [Aquamiga (CA)](https://barnapartners.eu/aquamiga/): osmosi inversa a Barcelona, partner del club.
-- [Clínica Dental Bac de Roda (CA)](https://barnapartners.eu/bac-de-roda/): clínica dental de barri a Sant Martí, col·laboradora del club.
+- [Clínica Dental Bac de Roda (CA)](https://barnapartners.eu/bac-de-roda/): clínica dental de barri a Sant Martí, partner del club.
+- [Onlywell (CA)](https://barnapartners.eu/onlywell/): fabricant de cinta esportiva de Shenzhen, col·laborador del club.
 
 ## Dades verificables
 - Nom: CB Grup Barna
 - Fundació: 1965
 - Àmbit: El Clot i Sant Martí, Barcelona
-- Marques: 52 (33 partners i 19 col·laboradors)
+- Marques: {len(PARTNERS) + len(MARQUES)} ({len(PARTNERS)} partners i {len(MARQUES)} col·laboradors)
 - Contacte per a partners i col·laboradors: voluntaris@cbgrupbarna.info
 - WhatsApp del club: +34 698 425 153
 - Pista: La Nau del Clot, Carrer de la Llacuna, 172, 08018 Barcelona
@@ -1623,7 +1788,10 @@ Sitemap: https://barnapartners.eu/sitemap.xml
 - Instagram: https://www.instagram.com/cbgrupbarna/
 """
     llms += "\n## Marques per sector\n" + "".join(f"- {s}: {', '.join(m)}\n" for s, m in marques_sector("ca") if m)
-    llms += "\n## Preguntes freqüents\n" + "".join(f"\n### {q}\n{a}\n" for q, a in preguntes("ca"))
+    llms += "\n## Què fa cada marca\n" + "".join(
+        f"- {m[0]} ({k}): {desc(m[0], 'ca')}{' ' + WEBS[m[0]] if m[0] in WEBS else ''}\n"
+        for k, l in (("partner", PARTNERS), ("col·laborador", MARQUES)) for m in l if desc(m[0], "ca"))
+    llms += "\n## Preguntes freqüents\n" + "".join(f"\n### {q}\n{a}\n" for q, a in preguntes("ca") + [(q, a.format(n=len(PARTNERS) + len(MARQUES), p=len(PARTNERS), c=len(MARQUES))) for q, a in PATROCINA["ca"]["faq"]])
     write(ROOT / "llms.txt", llms)
     print("OK:", ", ".join(urls))
 
