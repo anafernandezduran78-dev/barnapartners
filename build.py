@@ -710,6 +710,16 @@ CSS = """
   .perk{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:8px 28px;align-items:baseline;padding:22px 0;border-top:1px solid rgba(255,255,255,.34)}
   .perk h3{font-size:clamp(34px,3.2vw,60px)}.perk h3 a{text-decoration-color:var(--roig);text-decoration-thickness:3px;text-underline-offset:.12em}
   .perk p{font-size:clamp(15px,1.1vw,18px);color:#e8e4e0}
+  /* On som: el mapa del Clot amb la xinxeta clavada a La Nau */
+  .casa main>.onsom{background:var(--paper);padding-bottom:0}
+  .onsom .cap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 4vw;align-items:end;padding-bottom:clamp(32px,4vw,64px)}
+  .onsom h2{font-size:clamp(64px,8vw,150px);line-height:.88;margin-top:12px}
+  .onsom address{font-style:normal;font-weight:800;font-size:clamp(18px,1.6vw,24px);line-height:1.35}.onsom address span{white-space:nowrap}
+  .onsom .cap p:not(.eyebrow){font-size:17px;margin-top:6px}.onsom .btn{margin-top:22px}
+  .onsom figure{margin:0;position:relative}.onsom figure a{display:block;overflow:hidden}
+  .onsom img{display:block;width:100%;height:auto;aspect-ratio:20/11;max-height:88vh;object-fit:cover;object-position:80% 60%}
+  .onsom figcaption{font-size:12px;line-height:1.45;color:#55585e;padding:10px clamp(20px,4vw,64px) 14px}
+  @media(max-width:800px){.onsom .cap{grid-template-columns:1fr}.onsom img{aspect-ratio:1;max-height:none}.onsom .btn{display:block;text-align:center}}
   .dubtes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:4vw}
   .casa .dubtes .head h2{font-size:clamp(52px,5.8vw,120px);line-height:.88}
   :lang(zh) .casa .dubtes .head h2,.casa:lang(zh) .dubtes .head h2{font-size:clamp(36px,3.8vw,72px);line-height:1.15}
@@ -1209,7 +1219,7 @@ def render(lang):
   </div>
 </section>
 
-<section id="contacte" class="contact">
+{onsom_section(lang)}<section id="contacte" class="contact">
   <div class="wrap">
     <p class="eyebrow">{e(t["contact_eyebrow"])}</p>
     <h2>{e(t["contact_h2"])}</h2>
@@ -1228,6 +1238,34 @@ def render(lang):
 
 </body>
 </html>
+"""
+
+
+# On som: mapa estàtic (render propi) amb la xinxeta a La Nau.
+ONSOM = {
+    "ca": ("Ubicació", "On som", "La Nau del Clot, la nostra pista. A uns 6 minuts a peu del metro Clot (L1 i L2).", "Com arribar-hi", "Mapa del Clot amb una xinxeta vermella clavada a La Nau, entre el Mercat del Clot, el Parc del Clot i la seu del Districte de Sant Martí"),
+    "es": ("Ubicación", "Dónde estamos", "La Nau del Clot, nuestra pista. A unos 6 minutos a pie del metro Clot (L1 y L2).", "Cómo llegar", "Mapa del Clot con una chincheta roja clavada en La Nau, entre el Mercat del Clot, el Parc del Clot y la sede del Distrito de Sant Martí"),
+    "en": ("Location", "Where we are", "La Nau del Clot, our home court. About a 6-minute walk from Clot metro station (L1 and L2).", "Get directions", "Map of El Clot with a red pin on La Nau, between the Clot market, the Clot park and the Sant Martí district hall"),
+    "zh": ("位置", "我们在这里", "La Nau del Clot，我们的主场。从地铁 Clot 站（L1、L2）步行约 6 分钟。", "如何前往", "克洛特地图，红色图钉标出 La Nau 的位置，位于克洛特市场、克洛特公园和圣马蒂区政府之间"),
+}
+ONSOM_MAPS = "https://www.google.com/maps/search/?api=1&amp;query=La+Nau+del+Clot+Carrer+de+la+Llacuna+172+Barcelona"
+
+
+def onsom_section(lang):
+    e = html.escape
+    ey, h, p, b, alt = ONSOM[lang]
+    return f"""<section id="ubicacio" class="onsom">
+  <div class="wrap cap">
+    <div><p class="eyebrow">{e(ey)}</p>
+    <h2>{e(h)}</h2></div>
+    <div><address>Carrer de la Llacuna, 172 · <span>08018 Barcelona</span></address>
+    <p>{e(p)}</p>
+    <a class="btn primary" href="{ONSOM_MAPS}" target="_blank" rel="noopener">{e(b)}</a></div>
+  </div>
+  <figure><a href="{ONSOM_MAPS}" target="_blank" rel="noopener" tabindex="-1"><picture><source media="(max-width:800px)" srcset="/assets/ubicacio/mapa-m.webp" width="1000" height="1000"><img src="/assets/ubicacio/mapa.webp" alt="{e(alt)}" width="2000" height="1100" loading="lazy"></picture></a>
+  <figcaption>© Institut Cartogràfic i Geològic de Catalunya, CC BY 4.0 · © OpenStreetMap contributors, ODbL</figcaption></figure>
+</section>
+
 """
 
 
