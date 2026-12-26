@@ -252,9 +252,7 @@ location.replace('/your-beauty-corner/'+(ok&&l!=='ca'?l+'/':'')+(s?'?'+s:'')+loc
       <div><dt data-t="fkWhat">Qué es</dt><dd data-t="fkWhatV">Parafarmacia, perfumería y droguería de barrio, con tienda online y cestas de regalo.</dd></div>
       <div><dt data-t="fkAddr">Dirección</dt><dd>C/ Cantàbria, 33 · 08020 Barcelona</dd></div>
       <div><dt data-t="fkPhone">Teléfono</dt><dd>93 673 98 05</dd></div>
-      <div><dt data-t="fkWa">WhatsApp</dt><dd data-t="fkWaV">+34 676 86 61 07 (pendiente de confirmar)</dd></div>
       <div><dt data-t="fkCats">Categorías</dt><dd data-t="fkCatsV">Perfumes, maquillaje, corporal, facial, capilar, solares, parafarmacia, bebé, hogar y droguería</dd></div>
-      <div><dt data-t="fkHours">Horario</dt><dd data-t="hoursPending">Pendiente de confirmar con el comercio</dd></div>
       <div><dt data-t="fkUpd">Datos actualizados</dt><dd>2 dic 2026</dd></div>
     </dl>
   </div>
@@ -321,7 +319,6 @@ location.replace('/your-beauty-corner/'+(ok&&l!=='ca'?l+'/':'')+(s?'?'+s:'')+loc
     <dl class="facts">
       <div><dt data-t="lAddr">Dirección</dt><dd>C/ Cantàbria, 33 · 08020 Barcelona</dd></div>
       <div><dt data-t="lPhone">Teléfono</dt><dd><a href="tel:+34936739805" data-kpi="call_click">93 673 98 05</a></dd></div>
-      <div><dt data-t="lHours">Horario</dt><dd data-t="hoursPending">Pendiente de confirmar con el comercio</dd></div>
       <div><dt data-t="lWeb">Tienda online</dt><dd><a href="https://ybc.sumupstore.com" target="_blank" rel="noopener" data-kpi="shop_click" data-shop="ficha">ybc.sumupstore.com</a></dd></div>
       <div><dt data-t="lIg">Instagram</dt><dd><a href="https://www.instagram.com/your_beauty_corner_s.l/" target="_blank" rel="noopener">@your_beauty_corner_s.l</a></dd></div>
       <div><dt data-t="lMail">Correo</dt><dd><a href="mailto:yourbeautycornersl@gmail.com">yourbeautycornersl@gmail.com</a></dd></div>
@@ -330,7 +327,7 @@ location.replace('/your-beauty-corner/'+(ok&&l!=='ca'?l+'/':'')+(s?'?'+s:'')+loc
   </div>
 </section>
 
-<section id="formulari" style="background:var(--white)">
+<section id="formulari" hidden="" style="background:var(--white)">
   <div class="wrap">
     <h2 data-t="formH">Escríbenos</h2>
     <p class="answer" data-t="formA">Déjanos tu nombre y cómo contactarte, y te respondemos. Solo usamos tus datos para responder a tu consulta.</p>
@@ -597,7 +594,7 @@ function validate(){
 }
 form.addEventListener('input', validate);
 form.addEventListener('change', validate);
-if(CONFIG.sfOid){ document.getElementById('sfOid').value = CONFIG.sfOid; }
+if(CONFIG.sfOid){ document.getElementById('formulari').hidden = false; document.getElementById('sfOid').value = CONFIG.sfOid; }
 form.addEventListener('submit', e=>{
   if(!CONFIG.sfOid || form.website.value){ e.preventDefault(); return; }
   if(!form.checkValidity()){ e.preventDefault(); return; }

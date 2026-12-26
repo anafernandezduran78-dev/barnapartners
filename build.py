@@ -268,7 +268,7 @@ PARTNERS = [
 
 
 # Web oficial (o Instagram) de cada marca sense pàgina pròpia. Només adreces comprovades una a una (26/12/2026).
-# Sense web trobada: Loteria Clot, Melosa, GBK Teamswear, Kamiiso, Armony, FARDI, Four Points, Clínica Podològica M.O.
+# Sense web trobada: Loteria Clot, GBK Teamswear, Kamiiso, Armony, FARDI, Four Points, Clínica Podològica M.O.
 WEBS = {
     "OSHEE": "https://oshee.eu/",
     "Eix Clot": "https://www.eixclot.cat/",
@@ -278,6 +278,7 @@ WEBS = {
     "Romeo Abogados": "https://romeoabogados.com/",
     "Westfield Glòries": "https://www.westfield.com/es/spain/glories",
     "GBK · Globasket": "https://globasket.com/",
+    "Melosa": "https://melosa.co/",
     "Panteres Grogues": "https://www.panteresgrogues.org/",
     "Time Chamber": "https://www.timechamber.es/",
     "Wilson": "https://www.wilson.com/",

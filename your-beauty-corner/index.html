@@ -252,9 +252,7 @@ location.replace('/your-beauty-corner/'+(ok&&l!=='ca'?l+'/':'')+(s?'?'+s:'')+loc
       <div><dt data-t="fkWhat">Què és</dt><dd data-t="fkWhatV">Parafarmàcia, perfumeria i drogueria de barri, amb botiga en línia i cestes de regal.</dd></div>
       <div><dt data-t="fkAddr">Adreça</dt><dd>C/ Cantàbria, 33 · 08020 Barcelona</dd></div>
       <div><dt data-t="fkPhone">Telèfon</dt><dd>93 673 98 05</dd></div>
-      <div><dt data-t="fkWa">WhatsApp</dt><dd data-t="fkWaV">+34 676 86 61 07 (pendent de confirmar)</dd></div>
       <div><dt data-t="fkCats">Categories</dt><dd data-t="fkCatsV">Perfums, maquillatge, corporal, facial, capilar, solars, parafarmàcia, bebè, llar i drogueria</dd></div>
-      <div><dt data-t="fkHours">Horari</dt><dd data-t="hoursPending">Pendent de confirmar amb el comerç</dd></div>
       <div><dt data-t="fkUpd">Dades actualitzades</dt><dd>2 dic 2026</dd></div>
     </dl>
   </div>
@@ -321,7 +319,6 @@ location.replace('/your-beauty-corner/'+(ok&&l!=='ca'?l+'/':'')+(s?'?'+s:'')+loc
     <dl class="facts">
       <div><dt data-t="lAddr">Adreça</dt><dd>C/ Cantàbria, 33 · 08020 Barcelona</dd></div>
       <div><dt data-t="lPhone">Telèfon</dt><dd><a href="tel:+34936739805" data-kpi="call_click">93 673 98 05</a></dd></div>
-      <div><dt data-t="lHours">Horari</dt><dd data-t="hoursPending">Pendent de confirmar amb el comerç</dd></div>
       <div><dt data-t="lWeb">Botiga en línia</dt><dd><a href="https://ybc.sumupstore.com" target="_blank" rel="noopener" data-kpi="shop_click" data-shop="ficha">ybc.sumupstore.com</a></dd></div>
       <div><dt data-t="lIg">Instagram</dt><dd><a href="https://www.instagram.com/your_beauty_corner_s.l/" target="_blank" rel="noopener">@your_beauty_corner_s.l</a></dd></div>
       <div><dt data-t="lMail">Correu</dt><dd><a href="mailto:yourbeautycornersl@gmail.com">yourbeautycornersl@gmail.com</a></dd></div>
@@ -330,7 +327,7 @@ location.replace('/your-beauty-corner/'+(ok&&l!=='ca'?l+'/':'')+(s?'?'+s:'')+loc
   </div>
 </section>
 
-<section id="formulari" style="background:var(--white)">
+<section id="formulari" hidden="" style="background:var(--white)">
   <div class="wrap">
     <h2 data-t="formH">Escriu-nos</h2>
     <p class="answer" data-t="formA">Deixa'ns el teu nom i com contactar-te, i et responem. Només fem servir les dades per respondre la teva consulta.</p>
@@ -597,7 +594,7 @@ function validate(){
 }
 form.addEventListener('input', validate);
 form.addEventListener('change', validate);
-if(CONFIG.sfOid){ document.getElementById('sfOid').value = CONFIG.sfOid; }
+if(CONFIG.sfOid){ document.getElementById('formulari').hidden = false; document.getElementById('sfOid').value = CONFIG.sfOid; }
 form.addEventListener('submit', e=>{
   if(!CONFIG.sfOid || form.website.value){ e.preventDefault(); return; }
   if(!form.checkValidity()){ e.preventDefault(); return; }

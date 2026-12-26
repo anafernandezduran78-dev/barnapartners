@@ -289,7 +289,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.12);padding-top:16px}
         <h2 id="h-offer" data-i="offerH">Avantatge per a famílies i seguidors del CB Grup Barna</h2>
         <p data-i="offerP">Digues que vens del Barna i fes servir aquest codi en demanar el pressupost:</p>
         <div class="code" id="offerCode">BARNA-AQUAMIGA</div>
-        <dl class="offer-grid" id="offerGrid"><div class="offer-item"><dt>Descompte</dt><dd>10 %</dd></div><div class="offer-item"><dt>Serveis inclosos</dt><dd>Equip, instal·lació, manteniment, filtres i assistència</dd></div><div class="offer-item"><dt>Caducitat</dt><dd>Pendent</dd></div><div class="offer-item"><dt>Com acreditar que ets del club</dt><dd>Nom del jugador/a i equip, o seguir @cbgrupbarna</dd></div><div class="offer-item"><dt>Condicions</dt><dd>Permanència i trasllat: pendent de confirmar</dd></div><div class="offer-item"><dt>Estat</dt><dd>Actiu</dd></div></dl>
+        <dl class="offer-grid" id="offerGrid"><div class="offer-item"><dt>Descompte</dt><dd>10 %</dd></div><div class="offer-item"><dt>Serveis inclosos</dt><dd>Equip, instal·lació, manteniment, filtres i assistència</dd></div><div class="offer-item"><dt>Com acreditar que ets del club</dt><dd>Nom del jugador/a i equip, o seguir @cbgrupbarna</dd></div><div class="offer-item"><dt>Condicions</dt><dd>Permanència i trasllat: segons la instal·lació, es confirmen al pressupost</dd></div><div class="offer-item"><dt>Estat</dt><dd>Actiu</dd></div></dl>
       </div>
     </div>
   </section>
@@ -492,7 +492,7 @@ ca:{
   a1:"Amb Aquamiga, el preu depèn de la instal·lació i es confirma en el pressupost. La quota inclou l'equip, la instal·lació, el manteniment preventiu, el canvi de filtres i l'assistència tècnica. La instal·lació es fa sota la pica en una o dues hores, sense obres. Els equips compleixen la norma UNE 149101 i tenen 24 mesos de garantia.",
   offerBadge:"Família Barna", pending:"PROPOSTA · pendent d'aprovar per Aquamiga i per l'Ana",
   offerH:"Avantatge per a famílies i seguidors del CB Grup Barna", offerP:"Digues que vens del Barna i fes servir aquest codi en demanar el pressupost:",
-  oDesc:"Descompte", oInc:"Serveis inclosos", oIncV:"Equip, instal·lació, manteniment, filtres i assistència", oCad:"Caducitat", oHow:"Com acreditar que ets del club", oHowV:"Nom del jugador/a i equip, o seguir @cbgrupbarna", oCond:"Condicions", oCondV:"Permanència i trasllat: pendent de confirmar", oLink:"Enllaç", oState:"Estat", oStateP:"Pendent d'aprovar (Ana + Aquamiga)", oStateA:"Actiu", pendingV:"Pendent",
+  oDesc:"Descompte", oInc:"Serveis inclosos", oIncV:"Equip, instal·lació, manteniment, filtres i assistència", oCad:"Caducitat", oHow:"Com acreditar que ets del club", oHowV:"Nom del jugador/a i equip, o seguir @cbgrupbarna", oCond:"Condicions", oCondV:"Permanència i trasllat: segons la instal·lació, es confirmen al pressupost", oLink:"Enllaç", oState:"Estat", oStateP:"Pendent d'aprovar (Ana + Aquamiga)", oStateA:"Actiu", pendingV:"Pendent",
   k2:"Calculadora", calcH:"Quant gastes ara en aigua embotellada?", calcL1:"Litres d'aigua embotellada per setmana", calcL2:"Preu mitjà per litre",
   calcNote:"Estimació orientativa amb ampolles d'1,5 L. No inclou el teu temps ni els viatges carregant garrafes.",
   r1:"gast anual en aigua embotellada", r2:"amb Aquamiga, segons la instal·lació", r3:"kg d'aigua que deixes de carregar l'any", r4:"ampolles de plàstic evitades l'any", r5:"d'estalvi estimat el primer any", r5n:"No t'estalvies diners, però sí pes i plàstic",
@@ -616,7 +616,7 @@ en:{
   a1:"With Aquamiga, the price depends on the installation and is confirmed in your quote. The fee includes the system, installation, preventive maintenance, filter changes and technical support. It is installed under the sink in one to two hours, with no building work. Systems meet the UNE 149101 standard and have a 24-month warranty.",
   offerBadge:"Barna family", pending:"PROPOSAL · pending approval by Aquamiga and Ana",
   offerH:"A perk for CB Grup Barna families and followers", offerP:"Say you come from the Barna and use this code when asking for your quote:",
-  oDesc:"Discount", oInc:"Services included", oIncV:"System, installation, maintenance, filters and support", oCad:"Expires", oHow:"How to show you're part of the club", oHowV:"Player's name and team, or follow @cbgrupbarna", oCond:"Conditions", oCondV:"Minimum term and relocation: to be confirmed", oLink:"Link", oState:"Status", oStateP:"Pending approval (Ana + Aquamiga)", oStateA:"Active", pendingV:"Pending",
+  oDesc:"Discount", oInc:"Services included", oIncV:"System, installation, maintenance, filters and support", oCad:"Expires", oHow:"How to show you're part of the club", oHowV:"Player's name and team, or follow @cbgrupbarna", oCond:"Conditions", oCondV:"Minimum term and relocation: depending on installation, confirmed in the quote", oLink:"Link", oState:"Status", oStateP:"Pending approval (Ana + Aquamiga)", oStateA:"Active", pendingV:"Pending",
   k2:"Calculator", calcH:"How much do you spend on bottled water now?", calcL1:"Litres of bottled water per week", calcL2:"Average price per litre",
   calcNote:"Rough estimate using 1.5 L bottles. It does not count your time or the trips carrying bottles.",
   r1:"yearly spend on bottled water", r2:"with Aquamiga, depending on installation", r3:"kg of water you stop carrying each year", r4:"plastic bottles avoided each year", r5:"estimated savings in year one", r5n:"You don't save money, but you do save weight and plastic",
@@ -714,7 +714,7 @@ function renderOffer(t){
   if(!live) document.querySelector('[data-i=formP]').textContent=t.formPx;
   document.querySelector('#legal [data-i=legal]').hidden=!live;
   document.getElementById('offerCode').textContent=V.codi;
-  const rows=[[t.oDesc,V.descompte||P],[t.oInc,t.oIncV],[t.oCad,V.caducitat||P],[t.oHow,t.oHowV],[t.oCond,t.oCondV],[t.oState,V.aprovada?t.oStateA:t.oStateP]];
+  const rows=[[t.oDesc,V.descompte||P],[t.oInc,t.oIncV],...(V.caducitat?[[t.oCad,V.caducitat]]:[]),[t.oHow,t.oHowV],[t.oCond,t.oCondV],[t.oState,V.aprovada?t.oStateA:t.oStateP]];
   document.getElementById('offerGrid').innerHTML=rows.map(r=>`<div class="offer-item"><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join('');
 }
 
