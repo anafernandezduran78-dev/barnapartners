@@ -1428,7 +1428,7 @@ def render(lang):
 <footer>
   <div class="wrap">
     <span>{e(t["footer"])}</span>
-    <nav aria-label="CB Grup Barna"><a href="https://cbgrupbarna.com/">{e(m["web"])}</a> <a href="https://www.instagram.com/cbgrupbarna/">Instagram</a> <a href="{e(wa_link(lang))}">WhatsApp</a></nav>
+    <nav aria-label="CB Grup Barna"><a href="/innovacio/">Innovació / Innovation</a> <a href="https://cbgrupbarna.com/">{e(m["web"])}</a> <a href="https://www.instagram.com/cbgrupbarna/">Instagram</a> <a href="{e(wa_link(lang))}">WhatsApp</a></nav>
     <span>CIF G58432584</span>
   </div>
 </footer>
@@ -1942,6 +1942,7 @@ def main():
         alts = "".join(f'<xhtml:link rel="alternate" hreflang="{HTML_LANG[l]}" href="{adr[l]}"/>' for l in ls)
         alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{adr["ca"]}"/>'
         sitemap += [f"  <url><loc>{adr[l]}</loc><lastmod>{FITXES_DATA}</lastmod><changefreq>monthly</changefreq>{alts}</url>" for l in ls]
+    sitemap.append(f"  <url><loc>{BASE}/innovacio/</loc><lastmod>2026-12-27</lastmod></url>")
     sitemap.append("</urlset>")
     write(ROOT / "sitemap.xml", "\n".join(sitemap) + "\n")
 
@@ -1977,6 +1978,7 @@ Sitemap: https://barnapartners.eu/sitemap.xml
 > El CB Grup Barna és un club de bàsquet de base del Clot i Sant Martí, Barcelona, fundat el 1965. Aquesta web recull els seus partners (30 patrocinadors amb aportació econòmica) i col·laboradors (22 marques que aporten productes, serveis, descomptes o premis en espècie).
 
 ## Pàgines
+- [Barna Partners: innovació en patrocini esportiu](https://barnapartners.eu/innovacio/): ecosistema digital del CB Grup Barna que connecta bàsquet de base, comerç local, famílies i visibilitat SEO, GEO i AEO.
 - [Partners i col·laboradors (CA)]({page_url("ca")}): qui acompanya el club i els avantatges per a les famílies.
 - [Partners i colaboradores (ES)]({page_url("es")})
 - [Partners and collaborators (EN)]({page_url("en")})
