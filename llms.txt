@@ -1,6 +1,6 @@
 # CB Grup Barna — Partners i col·laboradors
 
-> El CB Grup Barna és un club de bàsquet de base del Clot i Sant Martí, Barcelona, fundat el 1965. Aquesta web recull els seus partners (33 patrocinadors amb aportació econòmica) i col·laboradors (19 marques que aporten productes, serveis, descomptes o premis en espècie).
+> El CB Grup Barna és un club de bàsquet de base del Clot i Sant Martí, Barcelona, fundat el 1965. Aquesta web recull els seus partners (30 patrocinadors amb aportació econòmica) i col·laboradors (22 marques que aporten productes, serveis, descomptes o premis en espècie).
 
 ## Pàgines
 - [Partners i col·laboradors (CA)](https://barnapartners.eu/): qui acompanya el club i els avantatges per a les famílies.
@@ -16,7 +16,7 @@
 - Nom: CB Grup Barna
 - Fundació: 1965
 - Àmbit: El Clot i Sant Martí, Barcelona
-- Marques: 52 (33 partners i 19 col·laboradors)
+- Marques: 52 (30 partners i 22 col·laboradors)
 - Contacte per a partners i col·laboradors: voluntaris@cbgrupbarna.info
 - WhatsApp del club: +34 698 425 153
 - Pista: La Nau del Clot, Carrer de la Llacuna, 172, 08018 Barcelona
@@ -30,16 +30,16 @@
 - Educació: Today School, ESEI
 - Cultura i oci: Ovella Negra, Editorial Mediterrània, Acuarela Discos, Kasba Music, Kamiiso, Duomo Ediciones, Aloud Music, Four Points
 - Comerç i entitats: Eix Clot, Eix Comercial Sant Martí, Encants Glòries, Fundació Mullor, Westfield Glòries, Loteria Clot
-- Tecnologia: EUNO Display, Instax Fujifilm, Roamix, Zoho, Salesforce, Claude, BLUETTI
+- Tecnologia: EUNO Display, Instax Fujifilm, Roamix, BLUETTI, Zoho, Salesforce, Claude
 - Serveis i llar: Aquamiga, Romeo Abogados, Manual Color, Foto Jané, Stikets, Bayeco
 
 ## Preguntes freqüents
 
 ### Qui són els partners del CB Grup Barna?
-Els partners són 33 patrocinadors que aporten una contribució econòmica al club. Si a més cedeixen producte o premis, continuen en aquest grup.
+Els partners són 30 patrocinadors que aporten una contribució econòmica al club. Si a més cedeixen producte o premis, continuen en aquest grup.
 
 ### Què és un col·laborador?
-Un col·laborador és una de les 19 marques que aporten productes, serveis, descomptes, entrades o premis per a sorteigs. És un intercanvi en espècie, sense patrocini econòmic.
+Un col·laborador és una de les 22 marques que aporten productes, serveis, descomptes, entrades o premis per a sorteigs. És un intercanvi en espècie, sense patrocini econòmic.
 
 ### Quins avantatges tenen les famílies del club?
 Les famílies del CB Grup Barna tenen un 10 % de descompte a Aquamiga (osmosi inversa) amb el codi BARNA-AQUAMIGA, i els socis, descomptes especials en compra a Your Beauty Corner (parafarmàcia i perfumeria a Sant Martí). Per saber quins altres avantatges hi ha ara, escriu al club per WhatsApp.

@@ -30,7 +30,7 @@ OG_LOCALE = {"ca": "ca_ES", "es": "es_ES", "en": "en_GB", "zh": "zh_CN"}
 T = {
     "ca": {
         "title": "Partners del CB Grup Barna, club de bàsquet a Barcelona",
-        "description": "Les 52 marques que acompanyen el CB Grup Barna, club de bàsquet del Clot i Sant Martí (Barcelona): 33 partners, 19 col·laboradors i avantatges.",
+        "description": "Les 52 marques que acompanyen el CB Grup Barna, club de bàsquet del Clot i Sant Martí (Barcelona): 30 partners, 22 col·laboradors i avantatges.",
         "eyebrow": "Partners i col·laboradors · Ser Barna",
         "h1": 'Qui fa<br>possible<br><em>el Barna</em>',
         "lead": "Empreses i marques que acompanyen el club de bàsquet del Clot i Sant Martí. Els partners hi aporten suport econòmic; els col·laboradors, producte, serveis i premis. Totes tenen un vincle directe amb les famílies del club.",
@@ -54,9 +54,9 @@ T = {
         "faq_h2": "Tot sobre partners<br>i col·laboradors",
         "faq": [
             ("Qui són els partners del CB Grup Barna?",
-             "Els partners són 33 patrocinadors que aporten una contribució econòmica al club. Si a més cedeixen producte o premis, continuen en aquest grup."),
+             "Els partners són 30 patrocinadors que aporten una contribució econòmica al club. Si a més cedeixen producte o premis, continuen en aquest grup."),
             ("Què és un col·laborador?",
-             "Un col·laborador és una de les 19 marques que aporten productes, serveis, descomptes, entrades o premis per a sorteigs. És un intercanvi en espècie, sense patrocini econòmic."),
+             "Un col·laborador és una de les 22 marques que aporten productes, serveis, descomptes, entrades o premis per a sorteigs. És un intercanvi en espècie, sense patrocini econòmic."),
             ("Quins avantatges tenen les famílies del club?",
              "Les famílies del CB Grup Barna tenen un 10 % de descompte a Aquamiga (osmosi inversa) amb el codi BARNA-AQUAMIGA, i els socis, descomptes especials en compra a Your Beauty Corner (parafarmàcia i perfumeria a Sant Martí). Per saber quins altres avantatges hi ha ara, escriu al club per WhatsApp."),
             ("Com em puc fer partner o col·laborador?",
@@ -71,7 +71,7 @@ T = {
     },
     "es": {
         "title": "Partners del CB Grup Barna, club de baloncesto en Barcelona",
-        "description": "Las 52 marcas que acompañan al CB Grup Barna, club de baloncesto del Clot y Sant Martí (Barcelona): 33 partners, 19 colaboradores y ventajas.",
+        "description": "Las 52 marcas que acompañan al CB Grup Barna, club de baloncesto del Clot y Sant Martí (Barcelona): 30 partners, 22 colaboradores y ventajas.",
         "eyebrow": "Partners y colaboradores · Ser Barna",
         "h1": 'Quién hace<br>posible<br><em>el Barna</em>',
         "lead": "Empresas y marcas que acompañan al club de baloncesto del Clot y Sant Martí. Los partners aportan apoyo económico; los colaboradores, producto, servicios y premios. Todos tienen un vínculo directo con las familias del club.",
@@ -95,9 +95,9 @@ T = {
         "faq_h2": "Todo sobre partners<br>y colaboradores",
         "faq": [
             ("¿Quiénes son los partners del CB Grup Barna?",
-             "Los partners son 33 patrocinadores que aportan una contribución económica al club. Si además ceden producto o premios, siguen en este grupo."),
+             "Los partners son 30 patrocinadores que aportan una contribución económica al club. Si además ceden producto o premios, siguen en este grupo."),
             ("¿Qué es un colaborador?",
-             "Un colaborador es una de las 19 marcas que aportan productos, servicios, descuentos, entradas o premios para sorteos. Es un intercambio en especie, sin patrocinio económico."),
+             "Un colaborador es una de las 22 marcas que aportan productos, servicios, descuentos, entradas o premios para sorteos. Es un intercambio en especie, sin patrocinio económico."),
             ("¿Qué ventajas tienen las familias del club?",
              "Las familias del CB Grup Barna tienen un 10 % de descuento en Aquamiga (ósmosis inversa) con el código BARNA-AQUAMIGA, y los socios, descuentos especiales en compra en Your Beauty Corner (parafarmacia y perfumería en Sant Martí). Para saber qué otras ventajas hay ahora, escribe al club por WhatsApp."),
             ("¿Cómo me hago partner o colaborador?",
@@ -112,7 +112,7 @@ T = {
     },
     "en": {
         "title": "Partners of CB Grup Barna, basketball club in Barcelona",
-        "description": "The 52 brands behind CB Grup Barna, the basketball club of El Clot and Sant Martí in Barcelona: 33 partners, 19 collaborators and family perks.",
+        "description": "The 52 brands behind CB Grup Barna, the basketball club of El Clot and Sant Martí in Barcelona: 30 partners, 22 collaborators and family perks.",
         "eyebrow": "Partners and collaborators · Ser Barna",
         "h1": 'Who makes<br>it possible<br><em>for Barna</em>',
         "lead": "Companies and brands that support the Clot and Sant Martí basketball club. Partners contribute financial support; collaborators contribute products, services and prizes. All of them have a direct link with the club's families.",
@@ -136,9 +136,9 @@ T = {
         "faq_h2": "Everything about partners<br>and collaborators",
         "faq": [
             ("Who are the partners of CB Grup Barna?",
-             "Partners are 33 sponsors who make a financial contribution to the club. If they also provide products or prizes, they stay in this group."),
+             "Partners are 30 sponsors who make a financial contribution to the club. If they also provide products or prizes, they stay in this group."),
             ("What is a collaborator?",
-             "A collaborator is one of the 19 brands that provide products, services, discounts, tickets or raffle prizes. It is an in-kind exchange, without financial sponsorship."),
+             "A collaborator is one of the 22 brands that provide products, services, discounts, tickets or raffle prizes. It is an in-kind exchange, without financial sponsorship."),
             ("What perks do club families get?",
              "CB Grup Barna families get 10% off at Aquamiga (reverse osmosis) with the code BARNA-AQUAMIGA, and members get special discounts on purchases at Your Beauty Corner (parapharmacy and perfumery in Sant Martí). To find out which other perks are available now, message the club on WhatsApp."),
             ("How do I become a partner or collaborator?",
@@ -153,7 +153,7 @@ T = {
     },
     "zh": {
         "title": "CB Grup Barna 合作伙伴 | 巴塞罗那篮球俱乐部",
-        "description": "支持 CB Grup Barna 的合作伙伴与合作方：巴塞罗那克洛特与圣马蒂篮球俱乐部的 52 个品牌（33 家合作伙伴和 19 家合作方），以及为俱乐部家庭提供的专属权益。",
+        "description": "支持 CB Grup Barna 的合作伙伴与合作方：巴塞罗那克洛特与圣马蒂篮球俱乐部的 52 个品牌（30 家合作伙伴和 22 家合作方），以及为俱乐部家庭提供的专属权益。",
         "eyebrow": "合作伙伴与合作方 · Ser Barna",
         "h1": '是谁让<br><em>Barna</em><br>成为可能',
         "lead": "这些企业与品牌支持克洛特与圣马蒂篮球俱乐部。合作伙伴提供资金支持；合作方则提供产品、服务与奖品。他们都与俱乐部的家庭保持直接联系。",
@@ -177,9 +177,9 @@ T = {
         "faq_h2": "关于合作伙伴<br>与合作方的一切",
         "faq": [
             ("CB Grup Barna 的合作伙伴是谁？",
-             "合作伙伴是 33 家向俱乐部提供资金赞助的赞助商。如果他们同时提供产品或奖品，仍归入此类。"),
+             "合作伙伴是 30 家向俱乐部提供资金赞助的赞助商。如果他们同时提供产品或奖品，仍归入此类。"),
             ("什么是合作方？",
-             "合作方是 19 个品牌之一，提供产品、服务、折扣、门票或抽奖奖品。这是以实物交换为主的合作，不含资金赞助。"),
+             "合作方是 22 个品牌之一，提供产品、服务、折扣、门票或抽奖奖品。这是以实物交换为主的合作，不含资金赞助。"),
             ("俱乐部家庭可以享有哪些权益？",
              "CB Grup Barna 的家庭在 Aquamiga（反渗透净水）使用代码 BARNA-AQUAMIGA 可享 10% 折扣；会员在 Your Beauty Corner（圣马蒂的药妆与香水店）购物享有专属折扣。想了解目前的其他优惠，请通过 WhatsApp 联系俱乐部。"),
             ("如何成为合作伙伴或合作方？",
@@ -218,6 +218,9 @@ MARQUES = [
     ("Onlywell", "onlywell.webp", False, "/onlywell/"),
     ("Bayeco", "bayeco.jpg", False),
     ("Quely", "quely.svg", False),
+    ("Zoho", "zoho.png", False),
+    ("Salesforce", "salesforce.png", False),
+    ("Claude", "anthropic.png", False),
 ]
 
 # Xarxes socials dels partners (només els verificats al projecte).
@@ -229,7 +232,7 @@ SOCIAL = [
 LANDINGS_H = {"ca": "Pàgines dels partners", "es": "Páginas de los partners", "en": "Partner pages", "zh": "合作伙伴页面"}
 SOC_H = {"ca": "Xarxes dels partners", "es": "Redes de los partners", "en": "Partners on social media", "zh": "合作伙伴的社交媒体"}
 
-# Partners del club (partners.json, 33). Logos a assets/partners/.
+# Partners del club (30). Logos a assets/partners/.
 PARTNERS = [
     ("Aquamiga", "catalog/aquamiga.svg", False, "/aquamiga/"),
     ("OSHEE", "catalog/oshee.png", False, None),
@@ -260,9 +263,6 @@ PARTNERS = [
     ("Foto Jané", "foto-jane.png", False, None),
     ("Instax Fujifilm", "catalog/instax-fujifilm.png", False, None),
     ("Roamix", "catalog/roamix.png", False, None),
-    ("Zoho", "catalog/zoho.png", False, None),
-    ("Salesforce", "catalog/salesforce.png", False, None),
-    ("Claude", "catalog/anthropic.png", False, None),
     ("GBK Teamswear", "catalog/gbk-teamswear.png", False, None),
 ]
 
@@ -1612,7 +1612,7 @@ Sitemap: https://barnapartners.eu/sitemap.xml
 
     llms = f"""# CB Grup Barna — Partners i col·laboradors
 
-> El CB Grup Barna és un club de bàsquet de base del Clot i Sant Martí, Barcelona, fundat el 1965. Aquesta web recull els seus partners (33 patrocinadors amb aportació econòmica) i col·laboradors (19 marques que aporten productes, serveis, descomptes o premis en espècie).
+> El CB Grup Barna és un club de bàsquet de base del Clot i Sant Martí, Barcelona, fundat el 1965. Aquesta web recull els seus partners (30 patrocinadors amb aportació econòmica) i col·laboradors (22 marques que aporten productes, serveis, descomptes o premis en espècie).
 
 ## Pàgines
 - [Partners i col·laboradors (CA)]({page_url("ca")}): qui acompanya el club i els avantatges per a les famílies.
@@ -1628,7 +1628,7 @@ Sitemap: https://barnapartners.eu/sitemap.xml
 - Nom: CB Grup Barna
 - Fundació: 1965
 - Àmbit: El Clot i Sant Martí, Barcelona
-- Marques: 52 (33 partners i 19 col·laboradors)
+- Marques: 52 (30 partners i 22 col·laboradors)
 - Contacte per a partners i col·laboradors: voluntaris@cbgrupbarna.info
 - WhatsApp del club: +34 698 425 153
 - Pista: La Nau del Clot, Carrer de la Llacuna, 172, 08018 Barcelona
