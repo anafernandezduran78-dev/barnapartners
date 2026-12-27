@@ -1622,7 +1622,7 @@ Sitemap: https://barnapartners.eu/sitemap.xml
 - [Your Beauty Corner (CA)](https://barnapartners.eu/your-beauty-corner/): parafarmàcia i perfumeria a Sant Martí, partner del club, amb productes de la botiga en línia.
 - [Aquamiga (CA)](https://barnapartners.eu/aquamiga/): osmosi inversa a Barcelona, partner del club. També [ES](https://barnapartners.eu/aquamiga/es/) i [EN](https://barnapartners.eu/aquamiga/en/).
 - [Onlywell (CA)](https://barnapartners.eu/onlywell/): fabricant de cinta esportiva de Shenzhen, col·laborador del club. També [ES](https://barnapartners.eu/onlywell/es/), [EN](https://barnapartners.eu/onlywell/en/) i [ZH](https://barnapartners.eu/onlywell/zh/).
-- [Clínica Dental Bac de Roda (CA)](https://barnapartners.eu/bac-de-roda/): clínica dental de barri a Sant Martí, col·laboradora del club.
+- [Clínica Dental Bac de Roda (CA)](https://barnapartners.eu/bac-de-roda/): clínica dental de barri a Sant Martí, partner del club.
 
 ## Dades verificables
 - Nom: CB Grup Barna
