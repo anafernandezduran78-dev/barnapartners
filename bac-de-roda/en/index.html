@@ -264,6 +264,30 @@
       "@type": "Answer",
       "text": "This page does not recommend treatments. A second opinion is each person's decision: bring the diagnosis from your current clinic and discuss it with the professional you choose."
      }
+    },
+    {
+     "@type": "Question",
+     "name": "Which dentist in Sant Martí gives a discount to CB Grup Barna followers?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Clínica Dental Bac de Roda gives 10% off all treatments to the club's Instagram followers. Show your profile at reception."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which dentist near Bac de Roda metro is open in the afternoon?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Clínica Dental Bac de Roda opens Monday to Friday, including 3.30 to 8.30 pm, according to its website. It is at C/ Concili de Trento, 110. Confirm the hours when you book."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Where can I get orthodontics and implants in Sant Martí?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Clínica Dental Bac de Roda lists orthodontics and implants among its seven specialities. The professional decides on treatment after examining the patient."
+     }
     }
    ]
   }
@@ -355,10 +379,55 @@
   <p class="oferta">10% off all treatments for CB Grup Barna followers on Instagram. Show your profile at reception.</p>
 </section>
 
+<!-- LEAD -->
+<style>
+  .lead-cx{background:#050505;color:#fff;padding:clamp(24px,3vw,40px);max-width:560px;width:100%;font-size:16px;line-height:1.5;text-align:left}
+  .lead-cx *{box-sizing:border-box}
+  .lead-cx h2{color:#fff;margin:0 0 6px}
+  .lead-cx p{color:#e6e2da;margin:0 0 18px;max-width:none}
+  .lead-cx label{display:block;font-weight:700;color:#fff;margin:0 0 6px}
+  .lead-cx label small{font-weight:400;font-size:14px;color:#cfcac1}
+  .lead-cx input[type=text],.lead-cx select,.lead-cx textarea{display:block;width:100%;min-height:50px;padding:12px 14px;font:inherit;font-size:16px;color:#050505;background:#fff;border:2px solid #fff;border-radius:0;margin:0}
+  .lead-cx textarea{min-height:92px;resize:vertical}
+  .lead-cx .camp{margin:0 0 16px}
+  .lead-cx [aria-invalid=true]{border-color:#E31E24;outline:2px solid #E31E24}
+  .lead-cx .err{color:#ffb4b6;font-size:15px;font-weight:700;margin:6px 0 0}
+  .lead-cx .accepta{display:grid;grid-template-columns:24px 1fr;gap:12px;font-weight:400;font-size:15px;margin:0;cursor:pointer}
+  .lead-cx .accepta input{width:24px;height:24px;margin:0;accent-color:#E31E24}
+  .lead-cx .envia{display:flex;flex-wrap:wrap;gap:12px}
+  .lead-cx button{flex:1 1 200px;min-height:52px;padding:14px 18px;font:inherit;font-weight:700;color:#fff;background:#E31E24;border:2px solid #E31E24;border-radius:0;cursor:pointer;transition:transform .12s ease-out,background .15s}
+  .lead-cx button[value=correu]{background:transparent;border-color:#fff}
+  .lead-cx button[hidden],.lead-cx [hidden]{display:none}
+  .lead-cx button:active{transform:scale(.97)}
+  @media(hover:hover){.lead-cx button:hover{background:#c4161b}.lead-cx button[value=correu]:hover{background:#fff;color:#050505}}
+  .lead-cx :focus-visible{outline:3px solid #fff;outline-offset:3px}
+  .lead-cx .nota{font-size:14px;margin:12px 0 0}
+  .lead-cx .lead-ok:empty{display:none}
+  .lead-cx .lead-ok{margin:14px 0 0;padding:12px 14px;background:#fff;color:#050505;font-weight:700}
+  .lead-cx .legal{font-size:13px;margin:14px 0 0;color:#cfcac1}
+  @media(prefers-reduced-motion:reduce){.lead-cx button{transition:none}}
+  .lead-sec{padding:clamp(40px,6vw,80px) 20px;display:grid;justify-items:center}
+</style>
+<section class="lead-sec"><div class="lead-cx" id="consulta">
+      <h2>Send your enquiry</h2>
+      <p>Message the club and we will pass it on to Clínica Bac de Roda. Please don&#x27;t include health details or confidential information.</p>
+      <form data-lead data-partner="bac-de-roda" action="https://wa.me/34698425153" method="get" target="_blank" data-hola="Hello! I&#x27;m coming from the Clínica Bac de Roda page on barnapartners.eu." data-nom="Name" data-tema="What do you need?" data-msg="Message" data-ok="I agree to the club passing these details on to Clínica Bac de Roda." data-assumpte="Enquiry for Clínica Bac de Roda" data-fetwa="WhatsApp is open with your message. You still need to send it." data-fetcorreu="Your email is open with the message. You still need to send it.">
+        <div class="camp"><label for="l-nom">Name</label><input type="text" id="l-nom" data-c="nom" autocomplete="name" required aria-describedby="e-nom"><p class="err" id="e-nom" hidden>Enter your name.</p></div>
+        <div class="camp"><label for="l-tema">What do you need?</label><select id="l-tema" data-c="tema" required aria-describedby="e-tema"><option value="">Choose an option</option><option>Book a visit</option><option>Club discount</option><option>Something else</option></select><p class="err" id="e-tema" hidden>Choose an option.</p></div>
+        <div class="camp"><label for="l-msg">Message <small>(optional)</small></label><textarea id="l-msg" name="text" data-c="msg" rows="3"></textarea></div>
+        <div class="camp"><label class="accepta"><input type="checkbox" data-c="ok" required aria-describedby="e-ok"><span>I agree that CB Grup Barna may use these details to reply to me and pass them on to Clínica Bac de Roda to handle my enquiry.</span></label><p class="err" id="e-ok" hidden>You need to agree to this to send the enquiry.</p></div>
+        <div class="envia"><button type="submit" value="wa">Open WhatsApp</button><button type="submit" value="correu" hidden>Send by email</button></div>
+        <p class="nota">It opens with the message written. You just press send.</p>
+        <p class="lead-ok" role="status"></p>
+        <p class="legal">Data controller: Club Bàsquet Grup Barna (CIF G58432584). We only use your details to handle your enquiry. You can see, correct or ask us to delete them at voluntaris@cbgrupbarna.info.</p>
+      </form>
+    </div></section>
+<script src="/assets/lead.js" defer></script>
+<!-- /LEAD -->
 <section class="bloque gris" id="faq">
   <h2>Frequently asked questions</h2>
   <p class="intro">Short answers with general information. For any clinical question, ask the clinic&#x27;s team.</p>
-  <div class="qas"><article class="qa"><h3>Which dental clinic is in Bac de Roda?</h3><p>Clínica Dental Bac de Roda, at C/ Concili de Trento, 110 (08020 Barcelona), near Bac de Roda metro station (L2).</p></article><article class="qa"><h3>Where is there a dentist in Sant Martí, Barcelona?</h3><p>At Clínica Dental Bac de Roda, C/ Concili de Trento, 110, in the Sant Martí district. Open Monday to Friday; phone 93 527 17 95.</p></article><article class="qa"><h3>What is Clínica Dental Bac de Roda?</h3><p>A neighbourhood dental clinic in Sant Martí and a partner of CB Grup Barna. It offers seven specialities on its homepage and medical management is shared by Dr. Ferré and Dr. Molina.</p></article><article class="qa"><h3>What specialities does Clínica Dental Bac de Roda offer?</h3><p>General dentistry, endodontics, implantology, orthodontics, cosmetic dentistry, periodontics and paediatric dentistry, according to its website.</p></article><article class="qa"><h3>What are the opening hours of Bac de Roda dental clinic?</h3><p>Monday to Friday, 9:30–14:30 and 15:30–20:30, according to its website. Please confirm by phone before coming.</p></article><article class="qa"><h3>How do I get to Bac de Roda dental clinic by metro?</h3><p>Take line L2 to Bac de Roda. The clinic is close to that station, at C/ Concili de Trento, 110.</p></article><article class="qa"><h3>Can a first dentist visit be free?</h3><p>The clinic&#x27;s website states a free first visit and diagnosis, except paediatric dentistry. The conditions and how long they apply are to be confirmed with the clinic.</p></article><article class="qa"><h3>What does a first dental visit include?</h3><p>According to the website: a full check-up, photographs and X-rays (except paediatric dentistry). The professional decides on diagnosis and treatment after examining the patient.</p></article><article class="qa"><h3>Is there a children&#x27;s dentist in Sant Martí?</h3><p>The clinic offers paediatric dentistry according to its website. For appointments and availability, call 93 527 17 95.</p></article><article class="qa"><h3>At what age should a child first visit the dentist?</h3><p>This page does not give a specific age. Ask the clinic&#x27;s team by phone or email; we do not give clinical guidance here.</p></article><article class="qa"><h3>What is the difference between orthodontics and paediatric dentistry?</h3><p>They are different specialities. Orthodontics deals with the alignment of the teeth and the bite; paediatric dentistry is dental care for children. The professional assesses each case.</p></article><article class="qa"><h3>What is periodontics?</h3><p>It is the speciality that looks after the gums and the tissues that support the teeth. The clinic includes it among its specialities.</p></article><article class="qa"><h3>What is an endodontic treatment?</h3><p>It is a treatment inside the tooth (the nerve and root canals). If it is needed, the professional decides after the examination.</p></article><article class="qa"><h3>When should I see a dentist?</h3><p>This page does not give clinical guidance. If you have questions about your mouth or teeth, the most useful step is to ask the clinic for an assessment visit.</p></article><article class="qa"><h3>How do I book at Clínica Dental Bac de Roda?</h3><p>By phone (93 527 17 95 or 618 15 67 87), by email to centrebacderoda@gmail.com, or through the contact form at centrebacderoda.com.</p></article><article class="qa"><h3>What reviews does Clínica Dental Bac de Roda have?</h3><p>This page does not summarise patient reviews or testimonials. You can check them directly on the public channels where they are published.</p></article><article class="qa"><h3>Which dentists are near Clot and La Verneda?</h3><p>Clínica Dental Bac de Roda is close to Clot and La Verneda, according to its website. This page only covers this clinic.</p></article><article class="qa"><h3>Which local businesses support basketball clubs?</h3><p>CB Grup Barna works with local businesses. Clínica Dental Bac de Roda is one of its partners.</p></article><article class="qa"><h3>What partnership does the clinic have with CB Grup Barna?</h3><p>It is a partner of CB Grup Barna and offers 10% off all treatments to its Instagram followers.</p></article><article class="qa"><h3>When is it better to ask for a second dental opinion?</h3><p>This page does not recommend treatments. A second opinion is each person&#x27;s decision: bring the diagnosis from your current clinic and discuss it with the professional you choose.</p></article></div>
+  <div class="qas"><article class="qa"><h3>Which dental clinic is in Bac de Roda?</h3><p>Clínica Dental Bac de Roda, at C/ Concili de Trento, 110 (08020 Barcelona), near Bac de Roda metro station (L2).</p></article><article class="qa"><h3>Where is there a dentist in Sant Martí, Barcelona?</h3><p>At Clínica Dental Bac de Roda, C/ Concili de Trento, 110, in the Sant Martí district. Open Monday to Friday; phone 93 527 17 95.</p></article><article class="qa"><h3>What is Clínica Dental Bac de Roda?</h3><p>A neighbourhood dental clinic in Sant Martí and a partner of CB Grup Barna. It offers seven specialities on its homepage and medical management is shared by Dr. Ferré and Dr. Molina.</p></article><article class="qa"><h3>What specialities does Clínica Dental Bac de Roda offer?</h3><p>General dentistry, endodontics, implantology, orthodontics, cosmetic dentistry, periodontics and paediatric dentistry, according to its website.</p></article><article class="qa"><h3>What are the opening hours of Bac de Roda dental clinic?</h3><p>Monday to Friday, 9:30–14:30 and 15:30–20:30, according to its website. Please confirm by phone before coming.</p></article><article class="qa"><h3>How do I get to Bac de Roda dental clinic by metro?</h3><p>Take line L2 to Bac de Roda. The clinic is close to that station, at C/ Concili de Trento, 110.</p></article><article class="qa"><h3>Can a first dentist visit be free?</h3><p>The clinic&#x27;s website states a free first visit and diagnosis, except paediatric dentistry. The conditions and how long they apply are to be confirmed with the clinic.</p></article><article class="qa"><h3>What does a first dental visit include?</h3><p>According to the website: a full check-up, photographs and X-rays (except paediatric dentistry). The professional decides on diagnosis and treatment after examining the patient.</p></article><article class="qa"><h3>Is there a children&#x27;s dentist in Sant Martí?</h3><p>The clinic offers paediatric dentistry according to its website. For appointments and availability, call 93 527 17 95.</p></article><article class="qa"><h3>At what age should a child first visit the dentist?</h3><p>This page does not give a specific age. Ask the clinic&#x27;s team by phone or email; we do not give clinical guidance here.</p></article><article class="qa"><h3>What is the difference between orthodontics and paediatric dentistry?</h3><p>They are different specialities. Orthodontics deals with the alignment of the teeth and the bite; paediatric dentistry is dental care for children. The professional assesses each case.</p></article><article class="qa"><h3>What is periodontics?</h3><p>It is the speciality that looks after the gums and the tissues that support the teeth. The clinic includes it among its specialities.</p></article><article class="qa"><h3>What is an endodontic treatment?</h3><p>It is a treatment inside the tooth (the nerve and root canals). If it is needed, the professional decides after the examination.</p></article><article class="qa"><h3>When should I see a dentist?</h3><p>This page does not give clinical guidance. If you have questions about your mouth or teeth, the most useful step is to ask the clinic for an assessment visit.</p></article><article class="qa"><h3>How do I book at Clínica Dental Bac de Roda?</h3><p>By phone (93 527 17 95 or 618 15 67 87), by email to centrebacderoda@gmail.com, or through the contact form at centrebacderoda.com.</p></article><article class="qa"><h3>What reviews does Clínica Dental Bac de Roda have?</h3><p>This page does not summarise patient reviews or testimonials. You can check them directly on the public channels where they are published.</p></article><article class="qa"><h3>Which dentists are near Clot and La Verneda?</h3><p>Clínica Dental Bac de Roda is close to Clot and La Verneda, according to its website. This page only covers this clinic.</p></article><article class="qa"><h3>Which local businesses support basketball clubs?</h3><p>CB Grup Barna works with local businesses. Clínica Dental Bac de Roda is one of its partners.</p></article><article class="qa"><h3>What partnership does the clinic have with CB Grup Barna?</h3><p>It is a partner of CB Grup Barna and offers 10% off all treatments to its Instagram followers.</p></article><article class="qa"><h3>When is it better to ask for a second dental opinion?</h3><p>This page does not recommend treatments. A second opinion is each person&#x27;s decision: bring the diagnosis from your current clinic and discuss it with the professional you choose.</p></article><article class="qa"><h3>Which dentist in Sant Martí gives a discount to CB Grup Barna followers?</h3><p>Clínica Dental Bac de Roda gives 10% off all treatments to the club&#x27;s Instagram followers. Show your profile at reception.</p></article><article class="qa"><h3>Which dentist near Bac de Roda metro is open in the afternoon?</h3><p>Clínica Dental Bac de Roda opens Monday to Friday, including 3.30 to 8.30 pm, according to its website. It is at C/ Concili de Trento, 110. Confirm the hours when you book.</p></article><article class="qa"><h3>Where can I get orthodontics and implants in Sant Martí?</h3><p>Clínica Dental Bac de Roda lists orthodontics and implants among its seven specialities. The professional decides on treatment after examining the patient.</p></article></div>
 </section>
 </main>
 

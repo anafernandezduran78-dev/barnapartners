@@ -8,9 +8,13 @@ assets/home.js hi afegeix el cercador de marques i el dominó del hero.
 Per afegir una marca: el logotip a assets/ i una línia a PARTNERS o MARQUES,
 i el seu sector a FITXES perquè surti al filtre.
 
+Els partners sense pàgina feta a mà tenen la landing generada: textos a partners_dades.py.
+Si es toca aquamiga/, onlywell/ o your-beauty-corner/: primer node eines/idiomes.js i després build.py.
+
 Ús: python3 build.py   (regenera index.html, es/, en/, zh/, robots.txt,
 sitemap.xml i llms.txt)
 """
+import re
 import datetime
 import json
 import urllib.parse
@@ -18,9 +22,11 @@ import pathlib
 import html
 import unicodedata
 
+from partners_dades import LANDINGS
+
 BASE = "https://barnapartners.eu"
 AVUI = datetime.date.today().isoformat()
-FITXES_DATA = "2026-12-26"  # últim canvi de les fitxes de partners (aquamiga, onlywell…)
+FITXES_DATA = "2026-12-27"  # últim canvi de les fitxes de partners (aquamiga, onlywell…)
 ROOT = pathlib.Path(__file__).parent
 LANGS = ["ca", "es", "en", "zh"]
 PATHS = {"ca": "/", "es": "/es/", "en": "/en/", "zh": "/zh/"}
@@ -58,7 +64,7 @@ T = {
             ("Què és un col·laborador?",
              "Un col·laborador és una de les 22 marques que aporten productes, serveis, descomptes, entrades o premis per a sorteigs. És un intercanvi en espècie, sense patrocini econòmic."),
             ("Quins avantatges tenen les famílies del club?",
-             "Les famílies del CB Grup Barna tenen un 10 % de descompte a Aquamiga (osmosi inversa) amb el codi BARNA-AQUAMIGA, i els socis, descomptes especials en compra a Your Beauty Corner (parafarmàcia i perfumeria a Sant Martí). Per saber quins altres avantatges hi ha ara, escriu al club per WhatsApp."),
+             "Les famílies del CB Grup Barna tenen un 10 % de descompte a Aquamiga (osmosi inversa) amb el codi BARNA-AQUAMIGA, i els socis, descomptes especials en compra a Your Beauty Corner (parafarmàcia i perfumeria a Sant Martí). La Clínica Dental Bac de Roda fa un 10 % als seguidors del club a Instagram. Per saber quins altres avantatges hi ha ara, escriu al club per WhatsApp."),
             ("Com em puc fer partner o col·laborador?",
              "Escriu a voluntaris@cbgrupbarna.info o al WhatsApp del club, 698 425 153. T'expliquem com funciona el vincle i què hi guanya la teva marca."),
         ],
@@ -99,7 +105,7 @@ T = {
             ("¿Qué es un colaborador?",
              "Un colaborador es una de las 22 marcas que aportan productos, servicios, descuentos, entradas o premios para sorteos. Es un intercambio en especie, sin patrocinio económico."),
             ("¿Qué ventajas tienen las familias del club?",
-             "Las familias del CB Grup Barna tienen un 10 % de descuento en Aquamiga (ósmosis inversa) con el código BARNA-AQUAMIGA, y los socios, descuentos especiales en compra en Your Beauty Corner (parafarmacia y perfumería en Sant Martí). Para saber qué otras ventajas hay ahora, escribe al club por WhatsApp."),
+             "Las familias del CB Grup Barna tienen un 10 % de descuento en Aquamiga (ósmosis inversa) con el código BARNA-AQUAMIGA, y los socios, descuentos especiales en compra en Your Beauty Corner (parafarmacia y perfumería en Sant Martí). La Clínica Dental Bac de Roda hace un 10 % a los seguidores del club en Instagram. Para saber qué otras ventajas hay ahora, escribe al club por WhatsApp."),
             ("¿Cómo me hago partner o colaborador?",
              "Escribe a voluntaris@cbgrupbarna.info o al WhatsApp del club, 698 425 153. Te explicamos cómo funciona el vínculo y qué gana tu marca."),
         ],
@@ -140,7 +146,7 @@ T = {
             ("What is a collaborator?",
              "A collaborator is one of the 22 brands that provide products, services, discounts, tickets or raffle prizes. It is an in-kind exchange, without financial sponsorship."),
             ("What perks do club families get?",
-             "CB Grup Barna families get 10% off at Aquamiga (reverse osmosis) with the code BARNA-AQUAMIGA, and members get special discounts on purchases at Your Beauty Corner (parapharmacy and perfumery in Sant Martí). To find out which other perks are available now, message the club on WhatsApp."),
+             "CB Grup Barna families get 10% off at Aquamiga (reverse osmosis) with the code BARNA-AQUAMIGA, and members get special discounts on purchases at Your Beauty Corner (parapharmacy and perfumery in Sant Martí). Clínica Dental Bac de Roda gives 10% off to the club's Instagram followers. To find out which other perks are available now, message the club on WhatsApp."),
             ("How do I become a partner or collaborator?",
              "Write to voluntaris@cbgrupbarna.info or to the club's WhatsApp, +34 698 425 153. We will explain how the partnership works and what your brand gains."),
         ],
@@ -181,7 +187,7 @@ T = {
             ("什么是合作方？",
              "合作方是 22 个品牌之一，提供产品、服务、折扣、门票或抽奖奖品。这是以实物交换为主的合作，不含资金赞助。"),
             ("俱乐部家庭可以享有哪些权益？",
-             "CB Grup Barna 的家庭在 Aquamiga（反渗透净水）使用代码 BARNA-AQUAMIGA 可享 10% 折扣；会员在 Your Beauty Corner（圣马蒂的药妆与香水店）购物享有专属折扣。想了解目前的其他优惠，请通过 WhatsApp 联系俱乐部。"),
+             "CB Grup Barna 的家庭在 Aquamiga（反渗透净水）使用代码 BARNA-AQUAMIGA 可享 10% 折扣；会员在 Your Beauty Corner（圣马蒂的药妆与香水店）购物享有专属折扣。Clínica Dental Bac de Roda 为俱乐部 Instagram 关注者提供 10% 折扣。想了解目前的其他优惠，请通过 WhatsApp 联系俱乐部。"),
             ("如何成为合作伙伴或合作方？",
              "请发邮件至 voluntaris@cbgrupbarna.info，或通过俱乐部 WhatsApp +34 698 425 153 联系我们。我们会向你说明合作方式以及你的品牌能获得的回报。"),
         ],
@@ -229,7 +235,7 @@ SOCIAL = [
     ("Nova Farmàcia Clot", "https://www.instagram.com/novafarmaciaclot/"),
     ("Time Chamber", "https://www.instagram.com/timechamber_es/"),
 ]
-LANDINGS_H = {"ca": "Pàgines dels partners", "es": "Páginas de los partners", "en": "Partner pages", "zh": "合作伙伴页面"}
+LANDINGS_H = {"ca": "Pàgines destacades", "es": "Páginas destacadas", "en": "Featured pages", "zh": "精选页面"}
 SOC_H = {"ca": "Xarxes dels partners", "es": "Redes de los partners", "en": "Partners on social media", "zh": "合作伙伴的社交媒体"}
 
 # Partners del club (30). Logos a assets/partners/.
@@ -265,6 +271,9 @@ PARTNERS = [
     ("Roamix", "catalog/roamix.png", False, None),
     ("GBK Teamswear", "catalog/gbk-teamswear.png", False, None),
 ]
+# Pàgines destacades a la portada; la resta de partners tenen la seva a /partners/<slug>/ i s'hi arriba des del cercador.
+DESTACATS = [p[0] for p in PARTNERS if p[3] and p[0] != "Enlaza"]
+PARTNERS = [(n, f, d, h or f"/partners/{LANDINGS[n]['slug']}/") for n, f, d, h in PARTNERS]
 
 
 # Web oficial (o Instagram) de cada marca sense pàgina pròpia. Només adreces comprovades una a una (26/12/2026).
@@ -315,6 +324,7 @@ WEBS = {
 # Idiomes de cada pàgina de partner, un per carpeta (/es/). Els que no hi són s'obren en anglès.
 IDIOMES = {"/bac-de-roda/": "ca es en", "/partners/enlaza/": "ca es en zh",
            "/your-beauty-corner/": "ca es en", "/aquamiga/": "ca es en", "/onlywell/": "ca es en zh"}
+IDIOMES.update({f"/partners/{v['slug']}/": "ca es en" for k, v in LANDINGS.items() if k != "Enlaza"})
 
 
 def enllac(href, lang):
@@ -922,23 +932,47 @@ def marques_sector(lang):
 FAQ_MES = {
     "ca": [("On és el CB Grup Barna?", "El CB Grup Barna és un club de bàsquet del Clot i Sant Martí, a Barcelona, fundat el 1965. La pista és La Nau del Clot: Carrer de la Llacuna, 172, 08018 Barcelona, a uns 6 minuts a peu del metro Clot (L1 i L2)."),
            ("De quins sectors són les marques que acompanyen el club?", "Hi ha marques d'aquests sectors: {s}. Al cercador d'aquesta pàgina es poden filtrar per sector."),
-           ("Com trobo una marca concreta?", "Escriu al cercador el nom, el sector o el servei que busques, per exemple «dentista» o «òptica», i la llista es filtra a l'instant.")],
+           ("Com trobo una marca concreta?", "Escriu al cercador el nom, el sector o el servei que busques, per exemple «dentista» o «òptica», i la llista es filtra a l'instant."),
+           ("Què és barnapartners.eu?", "La web de partners i col·laboradors del CB Grup Barna, club de bàsquet del Clot i Sant Martí, a Barcelona. Reuneix {n} marques amb un cercador per nom, sector o servei. Cada partner té la seva pàgina, amb preguntes freqüents i un formulari de consulta."),
+           ("Com pot una empresa patrocinar un club de bàsquet a Barcelona?", "Al CB Grup Barna hi ha dues vies: ser partner, amb una aportació econòmica, o ser col·laborador, amb productes, serveis, descomptes o premis. El primer pas és escriure a voluntaris@cbgrupbarna.info o al WhatsApp 698 425 153 i explicar què fa l'empresa."),
+           ("Un comerç petit del Clot o Sant Martí pot col·laborar sense posar-hi diners?", "Sí. Com a col·laborador hi aporta productes, serveis, descomptes, entrades o premis per a sortejos. Les condicions s'acorden amb el club al WhatsApp 698 425 153."),
+           ("Cal ser soci del club per tenir descompte?", "Depèn de la marca. Your Beauty Corner l'ofereix als socis. A la Clínica Dental Bac de Roda n'hi ha prou de seguir el CB Grup Barna a Instagram i ensenyar el perfil a la recepció. A Aquamiga val el nom del jugador i el seu equip, o seguir @cbgrupbarna."),
+           ("Quin torneig 3x3 organitza el CB Grup Barna a Westfield Glòries?", "Un torneig de bàsquet 3x3 al centre comercial Westfield Glòries, a l'avinguda Diagonal, 208. La quarta edició va ser el 6 i 7 de juny de 2026. Per a les pròximes dates, escriu al club al WhatsApp 698 425 153."),
+           ("Quins comerços del barri donen suport al CB Grup Barna?", "Entre els partners hi ha Your Beauty Corner, la Clínica Dental Bac de Roda, Nova Farmàcia Clot, Melosa, Loteria Clot, Armand Òptics, Today School, Eix Clot i Sant Martí Eix Comercial. La llista completa és al cercador d'aquesta pàgina.")],
     "es": [("¿Dónde está el CB Grup Barna?", "El CB Grup Barna es un club de baloncesto del Clot y Sant Martí, en Barcelona, fundado en 1965. La pista es La Nau del Clot: Carrer de la Llacuna, 172, 08018 Barcelona, a unos 6 minutos a pie del metro Clot (L1 y L2)."),
            ("¿De qué sectores son las marcas que acompañan al club?", "Hay marcas de estos sectores: {s}. En el buscador de esta página se pueden filtrar por sector."),
-           ("¿Cómo encuentro una marca concreta?", "Escribe en el buscador el nombre, el sector o el servicio que buscas, por ejemplo «dentista» u «óptica», y la lista se filtra al instante.")],
+           ("¿Cómo encuentro una marca concreta?", "Escribe en el buscador el nombre, el sector o el servicio que buscas, por ejemplo «dentista» u «óptica», y la lista se filtra al instante."),
+           ("¿Qué es barnapartners.eu?", "La web de partners y colaboradores del CB Grup Barna, club de baloncesto del Clot y Sant Martí, en Barcelona. Reúne {n} marcas con un buscador por nombre, sector o servicio. Cada partner tiene su página, con preguntas frecuentes y un formulario de consulta."),
+           ("¿Cómo puede una empresa patrocinar un club de baloncesto en Barcelona?", "En el CB Grup Barna hay dos vías: ser partner, con una aportación económica, o ser colaborador, con productos, servicios, descuentos o premios. El primer paso es escribir a voluntaris@cbgrupbarna.info o al WhatsApp 698 425 153 y explicar qué hace la empresa."),
+           ("¿Puede un comercio pequeño del Clot o Sant Martí colaborar sin poner dinero?", "Sí. Como colaborador aporta productos, servicios, descuentos, entradas o premios para sorteos. Las condiciones se acuerdan con el club en el WhatsApp 698 425 153."),
+           ("¿Hace falta ser socio del club para tener descuento?", "Depende de la marca. Your Beauty Corner lo ofrece a los socios. En la Clínica Dental Bac de Roda basta con seguir al CB Grup Barna en Instagram y enseñar el perfil en recepción. En Aquamiga vale el nombre del jugador y su equipo, o seguir a @cbgrupbarna."),
+           ("¿Qué torneo 3x3 organiza el CB Grup Barna en Westfield Glòries?", "Un torneo de baloncesto 3x3 en el centro comercial Westfield Glòries, en la avenida Diagonal, 208. La cuarta edición fue el 6 y 7 de junio de 2026. Para las próximas fechas, escribe al club en el WhatsApp 698 425 153."),
+           ("¿Qué comercios del barrio apoyan al CB Grup Barna?", "Entre los partners están Your Beauty Corner, la Clínica Dental Bac de Roda, Nova Farmàcia Clot, Melosa, Loteria Clot, Armand Òptics, Today School, Eix Clot y Sant Martí Eix Comercial. La lista completa está en el buscador de esta página.")],
     "en": [("Where is CB Grup Barna?", "CB Grup Barna is a basketball club from El Clot and Sant Martí, in Barcelona, founded in 1965. The home court is La Nau del Clot: Carrer de la Llacuna, 172, 08018 Barcelona, about a 6-minute walk from Clot metro station (L1 and L2)."),
            ("Which sectors do the club's brands come from?", "The brands come from these sectors: {s}. You can filter them by sector in the search on this page."),
-           ("How do I find a particular brand?", "Type the name, sector or service you need in the search box, for example “dentist” or “optician”, and the list filters instantly.")],
+           ("How do I find a particular brand?", "Type the name, sector or service you need in the search box, for example “dentist” or “optician”, and the list filters instantly."),
+           ("What is barnapartners.eu?", "The partners and collaborators website of CB Grup Barna, a basketball club from El Clot and Sant Martí in Barcelona. It brings together {n} brands with a search by name, sector or service. Each partner has its own page, with frequently asked questions and an enquiry form."),
+           ("How can a company sponsor a basketball club in Barcelona?", "CB Grup Barna offers two ways: as a partner, with a financial contribution, or as a collaborator, with products, services, discounts or prizes. Start by writing to voluntaris@cbgrupbarna.info or by WhatsApp to +34 698 425 153 and tell us what your company does."),
+           ("Can a small shop in El Clot or Sant Martí collaborate without paying?", "Yes. As a collaborator it provides products, services, discounts, tickets or raffle prizes. Terms are agreed with the club by WhatsApp on +34 698 425 153."),
+           ("Do I have to be a club member to get a discount?", "It depends on the brand. Your Beauty Corner offers it to members. At Clínica Dental Bac de Roda you only need to follow CB Grup Barna on Instagram and show your profile at reception. At Aquamiga, give the player's name and team, or follow @cbgrupbarna."),
+           ("Which 3x3 tournament does CB Grup Barna run at Westfield Glòries?", "A 3x3 basketball tournament at the Westfield Glòries shopping centre, Avinguda Diagonal, 208. The fourth edition was on 6 and 7 June 2026. For upcoming dates, message the club on WhatsApp at +34 698 425 153."),
+           ("Which local shops support CB Grup Barna?", "Partners include Your Beauty Corner, Clínica Dental Bac de Roda, Nova Farmàcia Clot, Melosa, Loteria Clot, Armand Òptics, Today School, Eix Clot and Sant Martí Eix Comercial. The full list is in the search on this page.")],
     "zh": [("CB Grup Barna 在哪里？", "CB Grup Barna 是巴塞罗那 El Clot 和 Sant Martí 的篮球俱乐部，成立于 1965 年。主场是 La Nau del Clot：Carrer de la Llacuna, 172, 08018 Barcelona，从地铁 Clot 站（L1、L2）步行约 6 分钟。"),
            ("支持俱乐部的品牌来自哪些行业？", "品牌涵盖{s}。可在本页的搜索工具中按行业筛选。"),
-           ("如何找到某个品牌？", "在搜索框中输入名称、行业或服务，列表会立即筛选。")],
+           ("如何找到某个品牌？", "在搜索框中输入名称、行业或服务，列表会立即筛选。"),
+           ("barnapartners.eu 是什么？", "这是巴塞罗那 El Clot 和 Sant Martí 篮球俱乐部 CB Grup Barna 的合作伙伴与合作方网站，汇集 {n} 个品牌，可按名称、行业或服务搜索。每家合作伙伴都有自己的页面，包含常见问题和咨询表单。"),
+           ("企业如何赞助巴塞罗那的篮球俱乐部？", "CB Grup Barna 有两种方式：以资金支持成为合作伙伴，或以产品、服务、折扣或奖品成为合作方。请先发邮件至 voluntaris@cbgrupbarna.info，或通过 WhatsApp +34 698 425 153 介绍你的企业。"),
+           ("El Clot 或 Sant Martí 的小商店可以不出资参与合作吗？", "可以。合作方提供产品、服务、折扣、门票或抽奖奖品。具体条件请通过 WhatsApp +34 698 425 153 与俱乐部商定。"),
+           ("必须是俱乐部会员才能享受折扣吗？", "取决于品牌。Your Beauty Corner 面向会员。在 Clínica Dental Bac de Roda，只需在 Instagram 关注 CB Grup Barna 并在前台出示个人主页。在 Aquamiga，提供球员姓名和所在球队，或关注 @cbgrupbarna 即可。"),
+           ("CB Grup Barna 在 Westfield Glòries 举办什么 3x3 比赛？", "在 Diagonal 大道 208 号 Westfield Glòries 购物中心举办的 3x3 篮球赛。第四届于 2026 年 6 月 6 日至 7 日举行。后续日期请通过 WhatsApp +34 698 425 153 咨询俱乐部。"),
+           ("哪些社区商家支持 CB Grup Barna？", "合作伙伴包括 Your Beauty Corner、Clínica Dental Bac de Roda、Nova Farmàcia Clot、Melosa、Loteria Clot、Armand Òptics、Today School、Eix Clot 和 Sant Martí Eix Comercial。完整名单见本页搜索工具。")],
 }
 
 
 def preguntes(lang):
     s = [v[lang] if lang == "zh" else v[lang].lower() for v in SECTORS.values()]
     s = "、".join(s) if lang == "zh" else ", ".join(s)
-    return T[lang]["faq"] + [(q, a.replace("{s}", s)) for q, a in FAQ_MES[lang]]
+    return T[lang]["faq"] + [(q, a.replace("{s}", s).replace("{n}", str(len(PARTNERS) + len(MARQUES)))) for q, a in FAQ_MES[lang]]
 
 
 def page_url(lang):
@@ -1251,7 +1285,7 @@ def render(lang):
                 f'<span class="logo-p{" dk" if m[2] else ""}"><img src="/assets/{carpeta}/{m[1]}" alt="" loading="lazy"></span></a></li>')
 
     landings_menu = "\n".join(
-        pagina(x, d) for d, l in (("partners", PARTNERS), ("marques", MARQUES)) for x in l if len(x) > 3 and x[3])
+        pagina(x, d) for d, l in (("partners", PARTNERS), ("marques", MARQUES)) for x in l if len(x) > 3 and x[3] and (d == "marques" or x[0] in DESTACATS))
     socials_html = "\n".join(
         f'      <li><b>{e(n)}</b> <a href="{e(u)}" target="_blank" rel="noopener">Instagram</a></li>' for n, u in SOCIAL)
     return f"""<!DOCTYPE html>
@@ -1551,6 +1585,329 @@ def enlaza(lang):
 """
 
 
+# ---------------------------------------------------------------------------
+# Landings de partners: /partners/<slug>/ (textos a partners_dades.py)
+# ---------------------------------------------------------------------------
+L = {
+    "ca": dict(ey="Partner del CB Grup Barna", web="Web oficial", truca="Truca", mapa="Obrir el mapa", adreca="Adreça", tel="Telèfon",
+               mail="Correu", hores="Horari", dades="Dades consultades el 27/12/2026. Confirma-les amb {n} abans d'anar-hi.", faq="Preguntes freqüents",
+               rel="Més partners del club", tots="Totes les marques", inici="Partners del Barna", salta="Ves al contingut", idioma="Idioma",
+               h="Fes la teva consulta", p="Escriu al club i la fem arribar a {n}.", nom="Nom", tema="Què necessites?", tria="Tria una opció", msg="Missatge", opc="opcional",
+               ok="Accepto que el CB Grup Barna faci servir aquestes dades per respondre'm i les passi a {n} per atendre la consulta.",
+               wa="Obre WhatsApp", correu="Envia-ho per correu", nota="S'obre amb el missatge escrit. Només has de prémer enviar.",
+               sens="No hi escriguis dades de salut ni informació confidencial.", enom="Escriu el teu nom.", etema="Tria una opció.", eok="Cal acceptar-ho per enviar la consulta.",
+               hola="Hola! Vinc de la pàgina de {n} a barnapartners.eu.", mok="Accepto que el club passi aquestes dades a {n}.", assumpte="Consulta per a {n}",
+               fetwa="T'hem obert WhatsApp amb el missatge. Falta que l'enviïs.", fetcorreu="T'hem obert el correu amb el missatge. Falta que l'enviïs.",
+               legal="Responsable de les dades: Club Bàsquet Grup Barna (CIF G58432584). Les fem servir només per atendre la teva consulta. Pots consultar-les, corregir-les o demanar que les esborrem a voluntaris@cbgrupbarna.info.",
+               marca="Pàgina feta pel CB Grup Barna. Els noms i logotips són de cada marca.",
+               q1=("Quina relació té {n} amb el CB Grup Barna?", "{n} és un dels {t} partners del CB Grup Barna, club de bàsquet del Clot i Sant Martí fundat el 1965. Els partners donen suport al club amb una aportació econòmica."),
+               q2=("Puc contactar amb {n} a través del club?", "Sí. Omple el formulari d'aquesta pàgina i s'obrirà un WhatsApp o un correu al club amb la teva consulta. El club la fa arribar a {n}.")),
+    "es": dict(ey="Partner del CB Grup Barna", web="Web oficial", truca="Llama", mapa="Abrir el mapa", adreca="Dirección", tel="Teléfono",
+               mail="Correo", hores="Horario", dades="Datos consultados el 27/12/2026. Confírmalos con {n} antes de ir.", faq="Preguntas frecuentes",
+               rel="Más partners del club", tots="Todas las marcas", inici="Partners del Barna", salta="Ir al contenido", idioma="Idioma",
+               h="Haz tu consulta", p="Escribe al club y se la hacemos llegar a {n}.", nom="Nombre", tema="¿Qué necesitas?", tria="Elige una opción", msg="Mensaje", opc="opcional",
+               ok="Acepto que el CB Grup Barna use estos datos para responderme y los pase a {n} para atender la consulta.",
+               wa="Abrir WhatsApp", correu="Enviar por correo", nota="Se abre con el mensaje escrito. Solo tienes que pulsar enviar.",
+               sens="No escribas datos de salud ni información confidencial.", enom="Escribe tu nombre.", etema="Elige una opción.", eok="Hay que aceptarlo para enviar la consulta.",
+               hola="¡Hola! Vengo de la página de {n} en barnapartners.eu.", mok="Acepto que el club pase estos datos a {n}.", assumpte="Consulta para {n}",
+               fetwa="Te hemos abierto WhatsApp con el mensaje. Falta que lo envíes.", fetcorreu="Te hemos abierto el correo con el mensaje. Falta que lo envíes.",
+               legal="Responsable de los datos: Club Bàsquet Grup Barna (CIF G58432584). Los usamos solo para atender tu consulta. Puedes consultarlos, corregirlos o pedir que los borremos en voluntaris@cbgrupbarna.info.",
+               marca="Página hecha por el CB Grup Barna. Los nombres y logotipos son de cada marca.",
+               q1=("¿Qué relación tiene {n} con el CB Grup Barna?", "{n} es uno de los {t} partners del CB Grup Barna, club de baloncesto del Clot y Sant Martí fundado en 1965. Los partners apoyan al club con una aportación económica."),
+               q2=("¿Puedo contactar con {n} a través del club?", "Sí. Rellena el formulario de esta página y se abrirá un WhatsApp o un correo al club con tu consulta. El club se la hace llegar a {n}.")),
+    "en": dict(ey="CB Grup Barna partner", web="Official website", truca="Call", mapa="Open the map", adreca="Address", tel="Phone",
+               mail="Email", hores="Opening hours", dades="Details checked on 27/12/2026. Confirm them with {n} before you go.", faq="Frequently asked questions",
+               rel="More club partners", tots="All the brands", inici="Barna partners", salta="Skip to content", idioma="Language",
+               h="Send your enquiry", p="Message the club and we will pass it on to {n}.", nom="Name", tema="What do you need?", tria="Choose an option", msg="Message", opc="optional",
+               ok="I agree that CB Grup Barna may use these details to reply to me and pass them on to {n} to handle my enquiry.",
+               wa="Open WhatsApp", correu="Send by email", nota="It opens with the message written. You just press send.",
+               sens="Please don't include health details or confidential information.", enom="Enter your name.", etema="Choose an option.", eok="You need to agree to this to send the enquiry.",
+               hola="Hello! I'm coming from the {n} page on barnapartners.eu.", mok="I agree to the club passing these details on to {n}.", assumpte="Enquiry for {n}",
+               fetwa="WhatsApp is open with your message. You still need to send it.", fetcorreu="Your email is open with the message. You still need to send it.",
+               legal="Data controller: Club Bàsquet Grup Barna (CIF G58432584). We only use your details to handle your enquiry. You can see, correct or ask us to delete them at voluntaris@cbgrupbarna.info.",
+               marca="Page made by CB Grup Barna. Names and logos belong to each brand.",
+               q1=("What is the relationship between {n} and CB Grup Barna?", "{n} is one of the {t} partners of CB Grup Barna, a basketball club from El Clot and Sant Martí founded in 1965. Partners support the club financially."),
+               q2=("Can I contact {n} through the club?", "Yes. Fill in the form on this page and a WhatsApp message or email to the club will open with your enquiry. The club passes it on to {n}.")),
+}
+# Partners amb pàgina pròpia feta a part: el formulari s'hi escriu entre <!-- LEAD --> i <!-- /LEAD -->.
+LEAD_FORA = {
+    "Aquamiga": dict(dir="aquamiga", ca=["Pressupost per a casa", "Pressupost per a un negoci", "Una altra consulta"],
+                     es=["Presupuesto para casa", "Presupuesto para un negocio", "Otra consulta"], en=["Quote for my home", "Quote for a business", "Something else"]),
+    "Your Beauty Corner": dict(dir="your-beauty-corner", ca=["Perfums o maquillatge", "Cistella de regal", "Una altra consulta"],
+                               es=["Perfumes o maquillaje", "Cesta de regalo", "Otra consulta"], en=["Perfume or make-up", "Gift basket", "Something else"]),
+    "Clínica Bac de Roda": dict(dir="bac-de-roda", sens=True, ca=["Demanar una visita", "Descompte del club", "Una altra consulta"],
+                                es=["Pedir una visita", "Descuento del club", "Otra consulta"], en=["Book a visit", "Club discount", "Something else"]),
+}
+
+LEAD_CSS = """
+  .lead-cx{background:#050505;color:#fff;padding:clamp(24px,3vw,40px);max-width:560px;width:100%;font-size:16px;line-height:1.5;text-align:left}
+  .lead-cx *{box-sizing:border-box}
+  .lead-cx h2{color:#fff;margin:0 0 6px}
+  .lead-cx p{color:#e6e2da;margin:0 0 18px;max-width:none}
+  .lead-cx label{display:block;font-weight:700;color:#fff;margin:0 0 6px}
+  .lead-cx label small{font-weight:400;font-size:14px;color:#cfcac1}
+  .lead-cx input[type=text],.lead-cx select,.lead-cx textarea{display:block;width:100%;min-height:50px;padding:12px 14px;font:inherit;font-size:16px;color:#050505;background:#fff;border:2px solid #fff;border-radius:0;margin:0}
+  .lead-cx textarea{min-height:92px;resize:vertical}
+  .lead-cx .camp{margin:0 0 16px}
+  .lead-cx [aria-invalid=true]{border-color:#E31E24;outline:2px solid #E31E24}
+  .lead-cx .err{color:#ffb4b6;font-size:15px;font-weight:700;margin:6px 0 0}
+  .lead-cx .accepta{display:grid;grid-template-columns:24px 1fr;gap:12px;font-weight:400;font-size:15px;margin:0;cursor:pointer}
+  .lead-cx .accepta input{width:24px;height:24px;margin:0;accent-color:#E31E24}
+  .lead-cx .envia{display:flex;flex-wrap:wrap;gap:12px}
+  .lead-cx button{flex:1 1 200px;min-height:52px;padding:14px 18px;font:inherit;font-weight:700;color:#fff;background:#E31E24;border:2px solid #E31E24;border-radius:0;cursor:pointer;transition:transform .12s ease-out,background .15s}
+  .lead-cx button[value=correu]{background:transparent;border-color:#fff}
+  .lead-cx button[hidden],.lead-cx [hidden]{display:none}
+  .lead-cx button:active{transform:scale(.97)}
+  @media(hover:hover){.lead-cx button:hover{background:#c4161b}.lead-cx button[value=correu]:hover{background:#fff;color:#050505}}
+  .lead-cx :focus-visible{outline:3px solid #fff;outline-offset:3px}
+  .lead-cx .nota{font-size:14px;margin:12px 0 0}
+  .lead-cx .lead-ok:empty{display:none}
+  .lead-cx .lead-ok{margin:14px 0 0;padding:12px 14px;background:#fff;color:#050505;font-weight:700}
+  .lead-cx .legal{font-size:13px;margin:14px 0 0;color:#cfcac1}
+  @media(prefers-reduced-motion:reduce){.lead-cx button{transition:none}}
+"""
+
+
+def lead_form(lang, nom, slug, temes, sens=False, titol="h2"):
+    """Formulari de consulta: obre el WhatsApp o el correu del club (assets/lead.js)."""
+    t, e = L[lang], html.escape
+    f = lambda k: e(t[k].format(n=nom))
+    opcions = "".join(f"<option>{e(x)}</option>" for x in temes)
+    dades = "".join(f' data-{k}="{f(v)}"' for k, v in (("hola", "hola"), ("nom", "nom"), ("tema", "tema"), ("msg", "msg"), ("ok", "mok"),
+                                                       ("assumpte", "assumpte"), ("fetwa", "fetwa"), ("fetcorreu", "fetcorreu")))
+    return f"""<div class="lead-cx" id="consulta">
+      <{titol}>{f("h")}</{titol}>
+      <p>{f("p")}{" " + f("sens") if sens else ""}</p>
+      <form data-lead data-partner="{slug}" action="https://wa.me/34698425153" method="get" target="_blank"{dades}>
+        <div class="camp"><label for="l-nom">{f("nom")}</label><input type="text" id="l-nom" data-c="nom" autocomplete="name" required aria-describedby="e-nom"><p class="err" id="e-nom" hidden>{f("enom")}</p></div>
+        <div class="camp"><label for="l-tema">{f("tema")}</label><select id="l-tema" data-c="tema" required aria-describedby="e-tema"><option value="">{f("tria")}</option>{opcions}</select><p class="err" id="e-tema" hidden>{f("etema")}</p></div>
+        <div class="camp"><label for="l-msg">{f("msg")} <small>({f("opc")})</small></label><textarea id="l-msg" name="text" data-c="msg" rows="3"></textarea></div>
+        <div class="camp"><label class="accepta"><input type="checkbox" data-c="ok" required aria-describedby="e-ok"><span>{f("ok")}</span></label><p class="err" id="e-ok" hidden>{f("eok")}</p></div>
+        <div class="envia"><button type="submit" value="wa">{f("wa")}</button><button type="submit" value="correu" hidden>{f("correu")}</button></div>
+        <p class="nota">{f("nota")}</p>
+        <p class="lead-ok" role="status"></p>
+        <p class="legal">{f("legal")}</p>
+      </form>
+    </div>"""
+
+
+LANDING_CSS = """
+  @font-face{font-family:"Bebas Neue";src:url(/assets/fonts/bebas.woff2) format("woff2");font-display:swap}
+  @font-face{font-family:"Montserrat";src:url(/assets/fonts/montserrat.woff2) format("woff2");font-weight:400 800;font-display:swap}
+  @view-transition{navigation:auto}
+  :root{--roig:#E31E24;--negre:#050505;--os:#F4F1EB;--v:clamp(20px,4.5vw,72px)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:16px}
+  body{font-family:"Montserrat",system-ui,sans-serif;font-size:17px;line-height:1.6;color:var(--negre);background:var(--os);-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  h1,h2{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;line-height:.92;text-transform:uppercase}
+  h2{font-size:clamp(38px,4.6vw,68px)}
+  .lead-cx h2{font-size:clamp(34px,3vw,46px)}
+  .salta{position:absolute;left:-9999px}.salta:focus{left:12px;top:12px;z-index:9;background:#fff;padding:12px}
+  :focus-visible{outline:3px solid var(--roig);outline-offset:3px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px var(--v);background:#fff;border-bottom:4px solid var(--roig)}
+  .club{display:flex;align-items:center;gap:14px;font-weight:800;text-decoration:none;min-height:48px}
+  .club img{height:60px;width:auto}
+  .lang{display:flex}
+  .lang a{min-width:44px;min-height:44px;display:grid;place-items:center;font-size:15px;font-weight:700;text-decoration:none}
+  .lang a[aria-current]{box-shadow:inset 0 -3px var(--roig)}
+  .hero{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,5vw,88px);align-items:start;padding:clamp(32px,5vw,72px) var(--v)}
+  .pista{position:absolute;left:0;bottom:0;width:min(60vw,900px);height:auto;fill:none;stroke:#ddd6c9;stroke-width:3;pointer-events:none}
+  .pista path{stroke-dasharray:1;stroke-dashoffset:0}
+  .js .pista path{animation:traca 1.4s cubic-bezier(.2,.7,.3,1) both}
+  @keyframes traca{from{stroke-dashoffset:1}}
+  .qui{position:relative}
+  .ey{font-weight:800;font-size:15px;line-height:1.4}
+  .ey::before{content:"";display:block;width:56px;height:5px;background:var(--roig);margin-bottom:14px}
+  .logo{display:grid;place-items:center;width:min(100%,340px);height:170px;padding:26px;margin:24px 0 28px;background:#fff}
+  .logo.dk{background:var(--negre)}
+  .logo img{max-width:100%;max-height:118px;width:auto;height:auto;object-fit:contain}
+  h1{font-size:clamp(54px,7.4vw,124px);overflow-wrap:break-word}
+  h1 span{display:block;font-size:.42em;line-height:1;margin-top:.3em;color:#c4161b}
+  .resum{font-size:clamp(17px,1.35vw,20px);max-width:56ch;margin:22px 0 28px}
+  .btns{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;min-height:52px;padding:12px 22px;font-weight:700;text-decoration:none;border:2px solid var(--negre);background:var(--os);transition:transform .12s ease-out,background .15s,color .15s}
+  .btn:active{transform:scale(.97)}
+  @media(hover:hover){.btn:hover{background:var(--negre);color:#fff}}
+  .hero .lead-cx{position:relative;justify-self:end}
+  .dades{background:#fff;padding:clamp(28px,3.4vw,48px) var(--v)}
+  .dades dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:24px 36px}
+  .dades dt{font-weight:700;font-size:15px;color:#55504a}
+  .dades dd{font-weight:700;font-size:clamp(18px,1.5vw,22px);line-height:1.4;overflow-wrap:anywhere}
+  .dades dd a{text-decoration-color:var(--roig);text-decoration-thickness:2px;text-underline-offset:5px;display:inline-block;padding:6px 0}
+  .dades p{font-size:15px;color:#55504a;margin-top:22px}
+  .dubtes{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:28px clamp(32px,5vw,88px);padding:clamp(48px,6vw,96px) var(--v)}
+  details{border-bottom:1px solid #cbc4b8}
+  details:first-child{border-top:2px solid var(--negre)}
+  summary{font-weight:700;font-size:clamp(17px,1.35vw,21px);line-height:1.4;cursor:pointer;list-style:none;padding:20px 48px 20px 0;position:relative}
+  summary::-webkit-details-marker{display:none}
+  summary::before,summary::after{content:"";position:absolute;right:6px;top:50%;width:20px;height:3px;margin-top:-1px;background:var(--roig);transition:transform .2s ease-out}
+  summary::after{transform:rotate(90deg)}[open]>summary::after{transform:none}
+  details p{max-width:65ch;padding:0 48px 24px 0}
+  .mes{background:#fff;padding:clamp(48px,6vw,88px) var(--v)}
+  .mes ul{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin:28px 0;background:#ddd6c9;border:2px solid #ddd6c9}
+  .mes li{background:#fff}
+  .mes li a{display:grid;grid-template-rows:120px auto;gap:14px;height:100%;padding:22px;font-weight:700;line-height:1.35;text-decoration:none}
+  .mes li span{display:grid;place-items:center;min-height:0;padding:14px}
+  .mes li .dk{background:var(--negre)}
+  .mes li img{max-height:92px;width:auto;height:auto;object-fit:contain;transition:transform .25s cubic-bezier(.2,.7,.3,1)}
+  @media(hover:hover){.mes li a:hover{text-decoration:underline;text-decoration-color:var(--roig);text-decoration-thickness:3px;text-underline-offset:5px}.mes li a:hover img{transform:scale(1.045)}}
+  footer{background:var(--negre);color:#e6e2da;padding:32px var(--v);font-size:15px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 32px}
+  footer a{display:inline-block;padding:10px 0;margin:-10px 0}
+  footer :focus-visible{outline-color:#fff}
+  @media(max-width:900px){
+    .hero,.dubtes{grid-template-columns:minmax(0,1fr)}
+    .hero .lead-cx{justify-self:stretch;max-width:none;margin:0 calc(var(--v)*-1) calc(clamp(32px,5vw,72px)*-1);width:auto;padding:32px var(--v)}
+    .pista{width:130vw;bottom:auto;top:0}
+    .logo{height:140px;width:min(100%,280px)}.logo img{max-height:92px}
+    .mes ul{grid-template-columns:repeat(2,minmax(0,1fr))}.mes li a{padding:14px;grid-template-rows:96px auto}
+  }
+  @media(max-width:480px){.club span{display:none}.btns .btn{flex:1 1 100%;justify-content:center}}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+"""
+# Mitja pista de bàsquet: es dibuixa en entrar a la pàgina.
+PISTA = ('<svg class="pista" viewBox="0 0 900 560" aria-hidden="true"><path pathLength="1" d="M60 560V470C60 180 240 40 450 40S840 180 840 470V560"/>'
+         '<path pathLength="1" d="M330 560V300H570V560"/><path pathLength="1" d="M330 300A120 120 0 0 1 570 300"/></svg>')
+
+
+def landing_url(lang, slug):
+    return f"{BASE}/partners/{slug}/" + ("" if lang == "ca" else lang + "/")
+
+
+def landing_faq(lang, nom):
+    d = LANDINGS[nom][lang]
+    return d[3] + [(q.format(n=nom), a.format(n=nom, t=len(PARTNERS))) for q, a in (L[lang]["q1"], L[lang]["q2"])]
+
+
+def landing(lang, nom):
+    e, t, v = html.escape, L[lang], LANDINGS[nom]
+    que, resum, temes, _ = v[lang]
+    slug, url = v["slug"], landing_url(lang, v["slug"])
+    fitxer, fosc = next((p[1], p[2]) for p in PARTNERS if p[0] == nom)
+    web = v.get("web") or WEBS.get(nom)
+    ig = bool(web) and "instagram.com" in web
+    faq = landing_faq(lang, nom)
+    langs = ["ca", "es", "en"] + (["zh"] if nom == "Enlaza" else [])
+    alts = "\n".join(f'<link rel="alternate" hreflang="{HTML_LANG[c]}" href="{landing_url(c, slug)}">' for c in langs)
+    nav = " ".join(f'<a href="{landing_url(c, slug)[len(BASE):]}" hreflang="{HTML_LANG[c]}" lang="{HTML_LANG[c]}"{" aria-current=" + chr(34) + "page" + chr(34) if c == lang else ""}>{LANG_NAMES[c]}</a>' for c in langs)
+    claus = FITXES.get(nom, ("", ""))[0].split()
+    titol = f"{nom}: {que}"
+    # dades de contacte
+    dl, adr = [], None
+    if v.get("adreca"):
+        ciutat = v.get("ciutat", "Barcelona")
+        lloc = ", ".join(x for x in (v["adreca"], f"{v['cp']} {ciutat}".strip()) if x)
+        maps = "https://www.google.com/maps/search/?api=1&query=" + urllib.parse.quote(f"{nom} {lloc}")
+        dl.append((t["adreca"], f'{e(lloc)}<br><a href="{e(maps)}" target="_blank" rel="noopener" data-kpi="map_click">{e(t["mapa"])}</a>'))
+        adr = {"@type": "PostalAddress", "streetAddress": v["adreca"], "addressLocality": ciutat, "addressCountry": "ES", **({"postalCode": v["cp"]} if v["cp"] else {})}
+    if v.get("tel"):
+        dl.append((t["tel"], f'<a href="tel:+34{v["tel"].replace(" ", "")}" data-kpi="tel_click">{v["tel"]}</a>'))
+    if v.get("hores"):
+        dl.append((t["hores"], e((lambda h: h[0].upper() + h[1:])(v["hores"][["ca", "es", "en"].index(lang)]))))
+    if v.get("mail"):
+        dl.append((t["mail"], f'<a href="mailto:{v["mail"]}" data-kpi="mail_click">{v["mail"]}</a>'))
+    if web:
+        dl.append(("Instagram" if ig else t["web"], f'<a href="{e(web)}" target="_blank" rel="noopener" data-kpi="web_click">{e(re.sub(r"^https?://(www[.])?|/$", "", web))}</a>'))
+    dades = ("" if not dl else '<section class="dades"><dl>' + "".join(f"<div><dt>{e(k)}</dt><dd>{x}</dd></div>" for k, x in dl)
+             + f'</dl><p>{e(t["dades"].format(n=nom))}</p></section>')
+    botons = "".join([f'<a class="btn" href="{e(web)}" target="_blank" rel="noopener" data-kpi="web_click">{e("Instagram" if ig else t["web"])}</a>' if web else "",
+                      f'<a class="btn" href="tel:+34{v["tel"].replace(" ", "")}" data-kpi="tel_click">{e(t["truca"])} {v["tel"]}</a>' if v.get("tel") else ""])
+    # altres partners: primer els del mateix sector, després els que segueixen a la llista
+    i = [p[0] for p in PARTNERS].index(nom)
+    volta = [p for p in PARTNERS[i + 1:] + PARTNERS[:i] if p[0] != "Enlaza"]
+    altres = sorted(volta, key=lambda p: not set(claus) & set(FITXES.get(p[0], ("", ""))[0].split()))[:4]
+    mes = "".join(f'<li><a href="{enllac(p[3], lang)}"><span{" class=" + chr(34) + "dk" + chr(34) if p[2] else ""}><img src="/assets/partners/{p[1]}" alt="" loading="lazy"></span>{e(p[0])}</a></li>' for p in altres)
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "WebPage", "@id": url + "#page", "url": url, "name": titol, "description": resum, "inLanguage": HTML_LANG[lang], "dateModified": AVUI,
+         "isPartOf": {"@type": "WebSite", "@id": BASE + "/#website", "url": BASE + "/", "name": "CB Grup Barna · Partners"},
+         "publisher": {"@id": BASE + "/#club"}, "about": {"@id": landing_url("ca", slug) + "#marca"}},
+        {"@type": v["org"], "@id": landing_url("ca", slug) + "#marca", "name": nom, "description": resum, "logo": f"{BASE}/assets/partners/{fitxer}",
+         **({"image": f"{BASE}/assets/partners/{fitxer}"} if adr else {}), **({"url": web} if web else {}), **({"telephone": "+34" + v["tel"].replace(" ", "")} if v.get("tel") else {}),
+         **({"email": v["mail"]} if v.get("mail") else {}), **({"address": adr} if adr else {})},
+        {"@type": "SportsClub", "@id": BASE + "/#club", "name": "CB Grup Barna", "url": "https://cbgrupbarna.com/", "sponsor": {"@id": landing_url("ca", slug) + "#marca"}},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": t["inici"], "item": page_url(lang)},
+            {"@type": "ListItem", "position": 2, "name": nom, "item": url}]},
+        {"@type": "FAQPage", "@id": url + "#faq", "inLanguage": HTML_LANG[lang],
+         "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}]}
+    faq_html = "\n".join(f'<details{" open" if i == 0 else ""}><summary>{e(q)}</summary><p>{e(a)}</p></details>' for i, (q, a) in enumerate(faq))
+    sector = f" · {SECTORS[claus[0]][lang]}" if claus else ""
+    return f"""<!DOCTYPE html>
+<html lang="{HTML_LANG[lang]}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{e(titol)} | CB Grup Barna</title>
+<meta name="description" content="{e(resum)}">
+<meta name="robots" content="{"noindex, follow" if v.get("noindex") else "index, follow, max-snippet:-1, max-image-preview:large"}">
+<link rel="canonical" href="{url}">
+{alts}
+<link rel="alternate" hreflang="x-default" href="{landing_url("ca", slug)}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{e(titol)}">
+<meta property="og:description" content="{e(resum)}">
+<meta property="og:url" content="{url}">
+<meta property="og:locale" content="{OG_LOCALE[lang]}">
+<meta property="og:image" content="{BASE}/assets/og-partners.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/escut-club.png" type="image/png">
+<meta name="theme-color" content="#E31E24">
+<script>document.documentElement.className="js"</script>
+<style>{LANDING_CSS}{LEAD_CSS}</style>
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace("</", "<" + chr(92) + "/")}</script>
+<script type="speculationrules">{REGLES}</script>
+</head>
+<body class="landing" data-partner="{slug}">
+<a class="salta" href="#contingut">{e(t["salta"])}</a>
+<header>
+  <a class="club" href="{PATHS[lang]}"><img src="/assets/escut-club.webp" alt="CB Grup Barna" width="88" height="117"><span>{e(t["inici"])}</span></a>
+  <nav class="lang" aria-label="{e(t["idioma"])}">{nav}</nav>
+</header>
+<main id="contingut">
+  <section class="hero">
+    {PISTA}
+    <div class="qui">
+      <p class="ey">{e(t["ey"] + sector)}</p>
+      <div class="logo{" dk" if fosc else ""}"><img src="/assets/partners/{fitxer}" alt="{e(nom)}"></div>
+      <h1>{e(nom)} <span>{e(que)}</span></h1>
+      <p class="resum">{e(resum)}</p>
+      <div class="btns">{botons}</div>
+    </div>
+    {lead_form(lang, nom, slug, temes, v.get("sens", False))}
+  </section>
+  {dades}
+  <section class="dubtes" id="faq">
+    <h2>{e(t["faq"])}</h2>
+    <div>
+{faq_html}
+    </div>
+  </section>
+  <section class="mes">
+    <h2>{e(t["rel"])}</h2>
+    <ul>{mes}</ul>
+    <a class="btn" href="{PATHS[lang]}#marques">{e(t["tots"])}</a>
+  </section>
+</main>
+<footer><span>{e(t["marca"])}</span><span><a href="mailto:voluntaris@cbgrupbarna.info">voluntaris@cbgrupbarna.info</a></span></footer>
+<script src="/assets/lead.js" defer></script>
+</body>
+</html>
+"""
+
+
+def lead_fora():
+    """Escriu el formulari a les pàgines de partners fetes a part. Cal passar-ho després de node eines/idiomes.js."""
+    for nom, v in LEAD_FORA.items():
+        for lang in ("ca", "es", "en"):
+            f = ROOT / v["dir"] / ("" if lang == "ca" else lang) / "index.html"
+            s = f.read_text(encoding="utf-8")
+            a, b = s.index("<!-- LEAD -->") + 13, s.index("<!-- /LEAD -->")
+            cos = (f'\n<style>{LEAD_CSS}  .lead-sec{{padding:clamp(40px,6vw,80px) 20px;display:grid;justify-items:center}}\n</style>\n<section class="lead-sec">'
+                   + lead_form(lang, nom, v["dir"], v[lang], v.get("sens", False)) + '</section>\n<script src="/assets/lead.js" defer></script>\n')
+            f.write_text(s[:a] + cos + s[b:], encoding="utf-8")
+
+
 def write(path, text):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8")
@@ -1560,7 +1917,12 @@ def main():
     for lang in LANGS:
         target = ROOT / ("index.html" if lang == "ca" else f"{lang}/index.html")
         write(target, render(lang))
-        write(ROOT / ("partners/enlaza" + ("" if lang == "ca" else "/" + lang)) / "index.html", enlaza(lang))
+
+    write(ROOT / "partners/enlaza/zh/index.html", enlaza("zh"))
+    for nom, v in LANDINGS.items():
+        for lang in ("ca", "es", "en"):
+            write(ROOT / "partners" / v["slug"] / ("" if lang == "ca" else lang) / "index.html", landing(lang, nom))
+    lead_fora()
 
     urls = [page_url(c) for c in LANGS]
     sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
@@ -1635,6 +1997,8 @@ Sitemap: https://barnapartners.eu/sitemap.xml
 - Web principal del club: https://cbgrupbarna.com/
 - Instagram: https://www.instagram.com/cbgrupbarna/
 """
+    llms += "\n## Pàgines de partners\nCada partner té pàgina pròpia amb preguntes freqüents i formulari de consulta (CA, i /es/ i /en/ al final de l'adreça).\n" + "".join(
+        f"- [{n}]({landing_url('ca', v['slug'])}): {v['ca'][0]}\n" for n, v in LANDINGS.items() if not v.get("noindex"))
     llms += "\n## Marques per sector\n" + "".join(f"- {s}: {', '.join(m)}\n" for s, m in marques_sector("ca") if m)
     llms += "\n## Preguntes freqüents\n" + "".join(f"\n### {q}\n{a}\n" for q, a in preguntes("ca"))
     write(ROOT / "llms.txt", llms)
