@@ -28,9 +28,9 @@ window.VENTAJA = {
 
   // Jugadors/es del club: preus de sessió individual (€)
   jugadors: [
-    { id: 'ses1',  abans: 60,  ara: 50,  perSessio: null },
+    { id: 'ses1',  abans: 65,  ara: 50,  perSessio: null },
     { id: 'bo5',   abans: null, ara: 235, perSessio: 47 },
-    { id: 'bo10',  abans: 550, ara: 450, perSessio: 45 }
+    { id: 'bo10',  abans: 590, ara: 450, perSessio: 45 }
   ],
 
   // Extres per al club (els textos són a i18n.js → OFFER_TXT.extres)

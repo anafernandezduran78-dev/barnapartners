@@ -79,8 +79,8 @@
     $('#v-code').textContent = V.codi;
 
     var rows = V.jugadors.map(function (r) {
-      return '<tr><td>' + esc(o.rows[r.id]) + '</td><td>' + (r.abans ? '<s>' + eur(r.abans) + '</s>' : '') +
-        '<span class="now">' + eur(r.ara) + '</span>' + (r.perSessio ? '<small>' + r.perSessio + ' ' + esc(o.perSes) + '</small>' : '') + '</td></tr>';
+      return '<tr><td>' + esc(o.rows[r.id]) + '</td><td>' +
+        '<span class="now">' + eur(r.ara) + '</span>' + (r.abans ? '<small>' + esc(o.general) + ': ' + eur(r.abans) + '</small>' : '') + (r.perSessio ? '<small>' + r.perSessio + ' ' + esc(o.perSes) + '</small>' : '') + '</td></tr>';
     }).join('');
     $('#tiers').innerHTML =
       '<article class="tier"><h3>' + esc(o.famT) + '</h3><p class="sub">' + esc(o.famS) + '</p>' +
