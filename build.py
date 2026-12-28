@@ -272,7 +272,14 @@ PARTNERS = [
     ("GBK Teamswear", "catalog/gbk-teamswear.png", False, None),
 ]
 # Pàgines destacades a la portada; la resta de partners tenen la seva a /partners/<slug>/ i s'hi arriba des del cercador.
-DESTACATS = [p[0] for p in PARTNERS if p[3] and p[0] != "Enlaza"]
+# L'ordre d'aquesta llista és el de la portada (Ana, 28/12/2026: MOV primer i Aquamiga segona).
+DESTACATS = ["MOV", "Aquamiga", "Compex", "ZAMST", "Romeo Abogados", "Armand Òptics", "Melosa",
+             "Your Beauty Corner", "Clínica Bac de Roda", "Onlywell"]
+# Destacades que no són al directori de marques: logo, fons fosc, sector i pàgina (l'idioma va amb ?lang=).
+DESTACATS_EXTRA = {
+    "MOV": ("catalog/mov.svg", False, "esport", "/mov/"),
+    "ZAMST": ("catalog/zamst.svg", True, "esport", "https://anafernandezduran78-dev.github.io/partnerszamst/"),
+}
 PARTNERS = [(n, f, d, h or f"/partners/{LANDINGS[n]['slug']}/") for n, f, d, h in PARTNERS]
 
 
@@ -1278,14 +1285,19 @@ def render(lang):
         n, w, h = mida[f]
         return f'<img class="j{f}" src="/assets/hero/jug/{f}.webp" alt="{e(ESCENES[lang]["num"].format(n))}" width="{w}" height="{h}" loading="lazy">'
 
-    def pagina(m, carpeta):
-        clau = FITXES.get(m[0], ("", ""))[0].split()
+    def pagina(nom):
+        if nom in DESTACATS_EXTRA:
+            logo, fosc, clau, href = DESTACATS_EXTRA[nom]
+            m, carpeta, clau = (nom, logo, fosc), "partners", [clau]
+            href += {"ca": "", "es": "?lang=es"}.get(lang, "?lang=en")
+        else:
+            m, carpeta = next((x, d) for d, l in (("partners", PARTNERS), ("marques", MARQUES)) for x in l if x[0] == nom)
+            clau, href = FITXES.get(nom, ("", ""))[0].split(), enllac(m[3], lang)
         sector = f'<small>{e(SECTORS[clau[0]][lang])}</small>' if clau else ""
-        return (f'      <li><a href="{e(enllac(m[3], lang))}"><span class="nom">{e(m[0])}</span>{sector}'
+        return (f'      <li><a href="{e(href)}"><span class="nom">{e(m[0])}</span>{sector}'
                 f'<span class="logo-p{" dk" if m[2] else ""}"><img src="/assets/{carpeta}/{m[1]}" alt="" loading="lazy"></span></a></li>')
 
-    landings_menu = "\n".join(
-        pagina(x, d) for d, l in (("partners", PARTNERS), ("marques", MARQUES)) for x in l if len(x) > 3 and x[3] and (d == "marques" or x[0] in DESTACATS))
+    landings_menu = "\n".join(pagina(n) for n in DESTACATS)
     socials_html = "\n".join(
         f'      <li><b>{e(n)}</b> <a href="{e(u)}" target="_blank" rel="noopener">Instagram</a></li>' for n, u in SOCIAL)
     return f"""<!DOCTYPE html>
