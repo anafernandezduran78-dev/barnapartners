@@ -221,7 +221,7 @@ footer{background:var(--bone);border-top:6px solid var(--red);padding:44px 0 90p
 .foot-brands img.escut{width:48px;height:64px}
 .legal details{border-top:1px solid #d9d4c9;padding:12px 0}
 .legal summary{cursor:pointer;font-weight:700}
-.legal h4{font:700 14px/1.3 var(--text);margin:14px 0 4px}
+.legal h3{font:700 14px/1.3 var(--text);margin:14px 0 4px}
 .legal p{margin:0 0 8px;max-width:80ch}
 .credit{margin-top:22px;font:600 12px/1.5 var(--mono);letter-spacing:.04em;color:var(--grey)}
 
@@ -356,3 +356,6 @@ html[lang="ru"] h1,html[lang="ru"] h2,html[lang="ru"] h3{hyphens:auto}
 .review-end{margin:6px 0 18px;font-weight:700}
 .review-end a{color:var(--red)}
 .review .small-note{max-width:52ch;margin-left:auto;margin-right:auto}
+
+.foot-nav{display:flex;flex-wrap:wrap;gap:4px 20px;margin:12px 0}
+.foot-nav a{color:inherit;display:inline-flex;align-items:center;min-height:44px}

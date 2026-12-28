@@ -455,8 +455,8 @@ LANDINGS = {
    ("What do I need to ask for a quote for team kits?", "How many players you have, the sizes, the colours, whether you want names and numbers, and the date you need them."),
    ("Where can I see GBK Teamswear?", "In the GBK Teamswear section of globasket.com. You can also call +34 934 74 80 35.")])),
 
-# Pendent: no en tenim cap dada d'activitat. La pàgina queda fora dels cercadors (noindex) fins que el club la passi.
-"Enlaza": dict(slug="enlaza", org="Organization", noindex=True,
+# Pendent: no en tenim cap dada d'activitat. Visible als cercadors per ordre d'Ana (28/12/2026).
+"Enlaza": dict(slug="enlaza", org="Organization",
  ca=("partner del CB Grup Barna", "Enlaza és un dels partners que acompanyen el CB Grup Barna, club de bàsquet del Clot i Sant Martí. Escriu-nos i et posem en contacte.",
   ["Contactar amb Enlaza", "Fer-me partner del club"],
   [("Qui pot ser partner del CB Grup Barna?", "Qualsevol empresa o comerç que vulgui donar suport al club amb una aportació econòmica. Les condicions s'acorden amb el club.")]),

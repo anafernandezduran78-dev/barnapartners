@@ -1571,7 +1571,7 @@ def enlaza(lang):
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Enlaza | CB Grup Barna</title>
 <meta name="description" content="{e(desc)}">
-<meta name="robots" content="noindex, follow">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="canonical" href="{adreca(lang)}">
 {alts}
 <link rel="icon" href="/assets/escut-club.png" type="image/png">
@@ -1947,13 +1947,16 @@ def main():
         alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{page_url("ca")}"/>'
         sitemap.append(f"  <url><loc>{page_url(c)}</loc><lastmod>{AVUI}</lastmod><changefreq>monthly</changefreq>{alts}</url>")
     for href, idiomes in IDIOMES.items():
-        if href == "/partners/enlaza/":  # noindex
-            continue
         ls = idiomes.split()
         adr = {l: BASE + href + ("" if l == "ca" else l + "/") for l in ls}
         alts = "".join(f'<xhtml:link rel="alternate" hreflang="{HTML_LANG[l]}" href="{adr[l]}"/>' for l in ls)
         alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{adr["ca"]}"/>'
         sitemap += [f"  <url><loc>{adr[l]}</loc><lastmod>{FITXES_DATA}</lastmod><changefreq>monthly</changefreq>{alts}</url>" for l in ls]
+    # /mov/ és estàtica: idiomes amb ?lang=
+    mov = {l: f"{BASE}/mov/" + ("" if l == "ca" else f"?lang={l}") for l in ("ca", "es", "en", "fr", "it", "ru")}
+    alts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{u}"/>' for l, u in mov.items())
+    alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{mov["ca"]}"/>'
+    sitemap += [f"  <url><loc>{u}</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq>{alts}</url>" for u in mov.values()]
     sitemap.append(f"  <url><loc>{BASE}/innovacio/</loc><lastmod>2026-12-27</lastmod></url>")
     sitemap.append("</urlset>")
     write(ROOT / "sitemap.xml", "\n".join(sitemap) + "\n")
@@ -1995,9 +1998,11 @@ Sitemap: https://barnapartners.eu/sitemap.xml
 - [Partners i colaboradores (ES)]({page_url("es")})
 - [Partners and collaborators (EN)]({page_url("en")})
 - [合作伙伴与合作方 (ZH)]({page_url("zh")})
+- [MOV Centre d'Entrenament (CA)](https://barnapartners.eu/mov/): força i mobilitat al Poblenou, partner del club. També [ES](https://barnapartners.eu/mov/?lang=es) i [EN](https://barnapartners.eu/mov/?lang=en).
 - [Your Beauty Corner (CA)](https://barnapartners.eu/your-beauty-corner/): parafarmàcia i perfumeria a Sant Martí, partner del club, amb productes de la botiga en línia.
 - [Aquamiga (CA)](https://barnapartners.eu/aquamiga/): osmosi inversa a Barcelona, partner del club. També [ES](https://barnapartners.eu/aquamiga/es/) i [EN](https://barnapartners.eu/aquamiga/en/).
 - [Onlywell (CA)](https://barnapartners.eu/onlywell/): fabricant de cinta esportiva de Shenzhen, col·laborador del club. També [ES](https://barnapartners.eu/onlywell/es/), [EN](https://barnapartners.eu/onlywell/en/) i [ZH](https://barnapartners.eu/onlywell/zh/).
+- [ZAMST (CA)](https://anafernandezduran78-dev.github.io/partnerszamst/): turmelleres i genolleres per al bàsquet, col·laborador del club.
 - [Clínica Dental Bac de Roda (CA)](https://barnapartners.eu/bac-de-roda/): clínica dental de barri a Sant Martí, partner del club.
 
 ## Dades verificables

@@ -8,9 +8,11 @@
 - [Partners i colaboradores (ES)](https://barnapartners.eu/es/)
 - [Partners and collaborators (EN)](https://barnapartners.eu/en/)
 - [合作伙伴与合作方 (ZH)](https://barnapartners.eu/zh/)
+- [MOV Centre d'Entrenament (CA)](https://barnapartners.eu/mov/): força i mobilitat al Poblenou, partner del club. També [ES](https://barnapartners.eu/mov/?lang=es) i [EN](https://barnapartners.eu/mov/?lang=en).
 - [Your Beauty Corner (CA)](https://barnapartners.eu/your-beauty-corner/): parafarmàcia i perfumeria a Sant Martí, partner del club, amb productes de la botiga en línia.
 - [Aquamiga (CA)](https://barnapartners.eu/aquamiga/): osmosi inversa a Barcelona, partner del club. També [ES](https://barnapartners.eu/aquamiga/es/) i [EN](https://barnapartners.eu/aquamiga/en/).
 - [Onlywell (CA)](https://barnapartners.eu/onlywell/): fabricant de cinta esportiva de Shenzhen, col·laborador del club. També [ES](https://barnapartners.eu/onlywell/es/), [EN](https://barnapartners.eu/onlywell/en/) i [ZH](https://barnapartners.eu/onlywell/zh/).
+- [ZAMST (CA)](https://anafernandezduran78-dev.github.io/partnerszamst/): turmelleres i genolleres per al bàsquet, col·laborador del club.
 - [Clínica Dental Bac de Roda (CA)](https://barnapartners.eu/bac-de-roda/): clínica dental de barri a Sant Martí, partner del club.
 
 ## Dades verificables
@@ -52,6 +54,7 @@ Cada partner té pàgina pròpia amb preguntes freqüents i formulari de consult
 - [Instax Fujifilm](https://barnapartners.eu/partners/instax-fujifilm/): càmeres i impressores instantànies
 - [Roamix](https://barnapartners.eu/partners/roamix/): eSIM de viatge per a més de 200 països
 - [GBK Teamswear](https://barnapartners.eu/partners/gbk-teamswear/): roba esportiva per a equips
+- [Enlaza](https://barnapartners.eu/partners/enlaza/): partner del CB Grup Barna
 
 ## Marques per sector
 - Esport: OSHEE, GBK · Globasket, Panteres Grogues, Time Chamber, Wilson, Compex, GBK Teamswear, Fisaude, Keepgoing, Todotrofeo, Onlywell
