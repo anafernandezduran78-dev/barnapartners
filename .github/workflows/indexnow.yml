@@ -1,0 +1,153 @@
+name: IndexNow - Barna Partners
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**/*.html'
+      - sitemap.xml
+      - '.github/workflows/indexnow.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Notify IndexNow of verified live URLs
+        env:
+          BEFORE: ${{ github.event.before }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          python3 - <<'PY'
+          import concurrent.futures, json, os, re, subprocess, time
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import urljoin, urlsplit, unquote
+          from urllib.request import Request, urlopen
+          from urllib.robotparser import RobotFileParser
+          from xml.etree import ElementTree as ET
+
+          HOST = 'barnapartners.eu'
+          BASE = 'https://' + HOST
+          KEY = '45a7f7b05f7fc5ad2c7cb049ca9ca76c'
+          AGENT = 'BarnaPartners-IndexNow/1.0'
+          SITEMAP = 'sitemap.xml'
+          def fetch(url):
+              with urlopen(Request(url, headers={'User-Agent': AGENT}), timeout=15) as resp:
+                  return resp.geturl(), resp.headers, resp.read()
+          def locations(xml):
+              return {e.text.strip() for e in ET.fromstring(xml).iter()
+                      if e.tag.split('}')[-1] == 'loc' and e.text
+                      and urlsplit(e.text.strip()).scheme == 'https'
+                      and urlsplit(e.text.strip()).netloc == HOST}
+          local = locations(Path(SITEMAP).read_bytes())
+          if not local:
+              raise SystemExit('Sitemap has no eligible public URLs')
+          before = os.environ.get('BEFORE', '')
+          tracked = set()
+          manual = os.environ.get('EVENT_NAME') == 'workflow_dispatch'
+          if not manual and before and set(before) != {'0'}:
+              try:
+                  tracked = set(subprocess.check_output(
+                      ['git','diff','--name-only',before,'HEAD'], text=True).splitlines())
+              except subprocess.CalledProcessError:
+                  manual = True
+          else:
+              manual = True
+          if manual or '.github/workflows/indexnow.yml' in tracked:
+              candidates = local
+          else:
+              new = set()
+              if SITEMAP in tracked:
+                  try:
+                      old = locations(subprocess.check_output(['git','show',before+':'+SITEMAP]))
+                      new = local-old
+                  except (subprocess.CalledProcessError, ET.ParseError):
+                      new = local
+              def path_for(url):
+                  path = unquote(urlsplit(url).path).lstrip('/')
+                  return path+'index.html' if not path or path.endswith('/') else path
+              candidates = new | {u for u in local if path_for(u) in tracked}
+          if not candidates:
+              print('No changed indexable sitemap URLs to submit.')
+              raise SystemExit(0)
+
+          # Wait for the public deployment to match the sitemap for these URLs.
+          for attempt in range(5):
+              try:
+                  key_url, _, key_body = fetch(BASE+'/'+KEY+'.txt')
+                  _, _, live_xml = fetch(BASE+'/'+SITEMAP)
+                  live = locations(live_xml)
+                  if key_url == BASE+'/'+KEY+'.txt' and key_body.decode().strip() == KEY and candidates <= live:
+                      break
+              except Exception as exc:
+                  print('Waiting for Pages:', exc)
+              if attempt == 4:
+                  raise SystemExit('Verification or sitemap deployment not ready')
+              time.sleep(25)
+          robots = RobotFileParser()
+          _, _, robots_body = fetch(BASE+'/robots.txt')
+          robots.parse(robots_body.decode(errors='replace').splitlines())
+
+          class Page(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.noindex = False
+                  self.canonical = None
+              def handle_starttag(self, tag, attrs):
+                  a = dict(attrs)
+                  if tag == 'meta' and a.get('name','').lower() in ('robots','bingbot'):
+                      self.noindex |= bool(re.search(r'\b(noindex|none)\b', a.get('content',''), re.I))
+                  if tag == 'link' and 'canonical' in a.get('rel','').lower().split():
+                      self.canonical = a.get('href')
+
+          def check(url):
+              if not robots.can_fetch('bingbot',url):
+                  return url, 'blocked by robots.txt'
+              path = unquote(urlsplit(url).path).lstrip('/')
+              path = path+'index.html' if not path or path.endswith('/') else path
+              source = Path(path)
+              for attempt in range(4):
+                  try:
+                      final, headers, body = fetch(url)
+                      if final != url:
+                          return url, 'redirects to '+final
+                      if 'text/html' not in headers.get('Content-Type','').lower():
+                          return url, 'not HTML'
+                      if re.search(r'\b(noindex|none)\b',headers.get('X-Robots-Tag',''),re.I):
+                          return url, 'X-Robots-Tag excludes indexing'
+                      page = Page()
+                      page.feed(body.decode(errors='replace'))
+                      if page.noindex:
+                          return url, 'meta robots noindex'
+                      if page.canonical and urljoin(url,page.canonical) != url:
+                          return url, 'canonical points elsewhere'
+                      if source.is_file() and source.read_bytes() != body and path in tracked:
+                          raise ValueError('waiting for changed HTML deployment')
+                      return url, None
+                  except Exception as exc:
+                      if attempt == 3:
+                          return url, str(exc)
+                      time.sleep(20)
+          accepted = []
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+              for url, problem in pool.map(check,sorted(candidates)):
+                  if problem:
+                      print('SKIP',url,problem)
+                  else:
+                      accepted.append(url)
+          if not accepted:
+              raise SystemExit('No verified indexable URLs available')
+          payload = json.dumps({'host':HOST,'key':KEY,'keyLocation':BASE+'/'+KEY+'.txt','urlList':accepted}).encode()
+          request = Request('https://api.indexnow.org/indexnow', data=payload,
+                            headers={'Content-Type':'application/json; charset=utf-8','User-Agent':AGENT},method='POST')
+          with urlopen(request,timeout=30) as resp:
+              if resp.status not in (200,202):
+                  raise SystemExit('Unexpected IndexNow response: '+str(resp.status))
+              print('IndexNow accepted notification HTTP',resp.status,'for',len(accepted),'of',len(candidates),'candidate URLs')
+              print('\n'.join(accepted))
+          PY
