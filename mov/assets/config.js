@@ -10,17 +10,14 @@
 
 /* ---------------------------------------------------------------------
    1 · VENTAJA — avantatge per a famílies i jugadors/es del Barna
-   ESTAT: segons proposta, PENDENT DE CONFIRMAR CONDICIONS.
-   Cap preu, % ni codi és definitiu fins que Ana (i MOV) ho aprovin.
-   Quan estigui aprovat: `aprovada: true` → les etiquetes "pendent"
-   desapareixen i l'oferta entra al JSON-LD.
+   ESTAT: condicions aprovades per MOV.
    Aquí només hi van condicions públiques de l'avantatge (res de dades internes).
    --------------------------------------------------------------------- */
 window.VENTAJA = {
-  aprovada: false,          // <- true quan Ana + MOV confirmin condicions
+  aprovada: true,
   exclusivo: true,          // Partner oficial I EXCLUSIU (confirmat verbalment per Ana el 29/11/2026)
-  codi: 'BARNA-MOV',        // pendent d'aprovar per l'Ana
-  caducitat: '',            // 'AAAA-MM-DD' quan es fixi. Buit = "pendent". Passada la data, el bloc s'amaga sol.
+  codi: 'BARNA-MOV',
+  caducitat: '',            // 'AAAA-MM-DD' quan es fixi. Buit = sense data indicada. Passada la data, el bloc s'amaga sol.
   enllac: 'https://www.movbcn.com/es',
 
   // Famílies (pares, mares i tutors vinculats al club)
