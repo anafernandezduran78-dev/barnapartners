@@ -44,7 +44,7 @@ es: {
   st2: "Reseñas en Google", st4: "Reseñas en USC",
   q1: "«Equipo»", q2: "«Energía»", q3: "«Como en casa»",
   q_src: "Palabra que más se repite en las reseñas de Google",
-  proof_note: "Datos del 29/11/2026. Citas literales de reseñas: pendientes de seleccionar con MOV.",
+  proof_note: "Datos del 29/11/2026.",
   proof_link: "Lee las reseñas en Google",
   rv_eyebrow: "¿Ya entrenas en MOV?",
   rv_h: "¿Nos ayudas con 30 segundos?",
@@ -92,7 +92,7 @@ es: {
   lg_priv: "Política de privacidad (RGPD)",
   lg_priv_body: "<h3>Responsable</h3><p>Club Bàsquet Grup Barna (CB Grup Barna), NIF G58432584, C/ Llacuna 170, Parc del Clot, 08018 Barcelona · marqueting@cbgrupbarna.info.</p><h3>Qué datos y para qué</h3><p>Nombre, apellidos, teléfono, correo, interés, relación con el club, franja preferida, código, idioma y mensaje, para gestionar tu solicitud en MOV y medir la eficacia de la campaña (parámetros UTM). No hacemos perfilado ni decisiones automatizadas.</p><h3>Base jurídica</h3><p>Tu consentimiento, que das marcando la casilla antes de enviar (guardamos la fecha, la hora y el texto aceptado). La casilla de ofertas de partners es opcional e independiente.</p><h3>Destinatarios</h3><p>Mov. Centre Entrenament S.L. (CIF B21717566), para que pueda contactarte y atender la solicitud. Como encargados del tratamiento: Salesforce (CRM donde se guarda la solicitud) y Google (mapa incrustado). No vendemos ni cedemos datos para ninguna otra finalidad.</p><h3>Conservación</h3><p>Mientras sea necesario para atender la solicitud y, como máximo, 12 meses después, salvo obligación legal. Si nos pides que los borremos antes, lo hacemos.</p><h3>Menores</h3><p>Si el jugador o la jugadora es menor de edad, la solicitud la hace quien tiene su tutela; el formulario no pide datos a menores directamente. El club aplica la normativa de protección de la infancia (LOPIVI, LO 8/2021).</p><h3>Tus derechos</h3><p>Acceso, rectificación, supresión, oposición, limitación y portabilidad, y retirar el consentimiento cuando quieras, escribiendo a marqueting@cbgrupbarna.info. Puedes reclamar ante la Autoritat Catalana de Protecció de Dades (APDCAT) o la Agencia Española de Protección de Datos (AEPD).</p>",
   credit: "Landing creada por la Agència Barna Influencer · CB Grup Barna · Baloncesto base en el Clot desde 1965",
-  auto_tr: "Traducción automática, pendiente de revisión."
+  auto_tr: "Traducción automática."
 },
 
 en: {
@@ -128,7 +128,7 @@ en: {
   st2: "Google reviews", st4: "USC reviews",
   q1: "“Team”", q2: "“Energy”", q3: "“Like home”",
   q_src: "Most repeated word in Google reviews",
-  proof_note: "Data as of 29/11/2026. Verbatim review quotes: to be selected with MOV.",
+  proof_note: "Data as of 29/11/2026.",
   proof_link: "Read the reviews on Google",
   rv_eyebrow: "Already training at MOV?",
   rv_h: "Can you spare 30 seconds?",
@@ -176,7 +176,7 @@ en: {
   lg_priv: "Privacy policy (GDPR)",
   lg_priv_body: "<p><strong>Controller:</strong> CB Grup Barna, tax ID G58432584, C/ Llacuna 170, 08018 Barcelona · marqueting@cbgrupbarna.info. <strong>Data and purpose:</strong> the details you enter in the form, to handle your request with MOV and measure the campaign (UTM). <strong>Legal basis:</strong> your consent (we store its date, time and text); the partner-offers box is optional. <strong>Recipients:</strong> Mov. Centre Entrenament S.L.; processors: Salesforce (CRM) and Google (embedded map). <strong>Retention:</strong> as long as needed and at most 12 months. <strong>Minors:</strong> requests for under-18 players are made by their parent or guardian (LOPIVI, LO 8/2021). <strong>Your rights:</strong> access, rectification, erasure, objection, restriction, portability and withdrawal of consent at marqueting@cbgrupbarna.info; you may complain to the APDCAT or the AEPD.</p>",
   credit: "Landing page by Agència Barna Influencer · CB Grup Barna · Grassroots basketball in El Clot since 1965",
-  auto_tr: "Automatic translation, pending review."
+  auto_tr: "Automatic translation."
 },
 
 fr: {
@@ -212,7 +212,7 @@ fr: {
   st2: "Avis Google", st4: "Avis USC",
   q1: "« Équipe »", q2: "« Énergie »", q3: "« Comme à la maison »",
   q_src: "Mot le plus répété dans les avis Google",
-  proof_note: "Données au 29/11/2026. Citations exactes d’avis : à sélectionner avec MOV.",
+  proof_note: "Données au 29/11/2026.",
   proof_link: "Lire les avis sur Google",
   rv_eyebrow: "Vous vous entraînez déjà chez MOV ?",
   rv_h: "Vous nous accordez 30 secondes ?",
@@ -260,7 +260,7 @@ fr: {
   lg_priv: "Politique de confidentialité (RGPD)",
   lg_priv_body: "<p><strong>Responsable :</strong> CB Grup Barna, NIF G58432584, C/ Llacuna 170, 08018 Barcelone · marqueting@cbgrupbarna.info. <strong>Données et finalité :</strong> les informations saisies dans le formulaire, pour traiter ta demande auprès de MOV et mesurer la campagne (UTM). <strong>Base légale :</strong> ton consentement (date, heure et texte conservés) ; la case des offres partenaires est facultative. <strong>Destinataires :</strong> Mov. Centre Entrenament S.L. ; sous-traitants : Salesforce (CRM) et Google (carte intégrée). <strong>Conservation :</strong> le temps nécessaire, 12 mois maximum. <strong>Mineurs :</strong> la demande pour un joueur mineur est faite par son parent ou tuteur (LOPIVI, LO 8/2021). <strong>Tes droits :</strong> accès, rectification, effacement, opposition, limitation, portabilité et retrait du consentement à marqueting@cbgrupbarna.info ; réclamation possible auprès de l’APDCAT ou de l’AEPD.</p>",
   credit: "Landing réalisée par l’Agència Barna Influencer · CB Grup Barna · Basket formateur au Clot depuis 1965",
-  auto_tr: "Traduction automatique, en attente de relecture."
+  auto_tr: "Traduction automatique."
 },
 
 it: {
@@ -296,7 +296,7 @@ it: {
   st2: "Recensioni Google", st4: "Recensioni USC",
   q1: "«Squadra»", q2: "«Energia»", q3: "«Come a casa»",
   q_src: "Parola più ripetuta nelle recensioni Google",
-  proof_note: "Dati al 29/11/2026. Citazioni testuali delle recensioni: da selezionare con MOV.",
+  proof_note: "Dati al 29/11/2026.",
   proof_link: "Leggi le recensioni su Google",
   rv_eyebrow: "Ti alleni già da MOV?",
   rv_h: "Ci dedichi 30 secondi?",
@@ -344,7 +344,7 @@ it: {
   lg_priv: "Informativa sulla privacy (GDPR)",
   lg_priv_body: "<p><strong>Titolare:</strong> CB Grup Barna, NIF G58432584, C/ Llacuna 170, 08018 Barcellona · marqueting@cbgrupbarna.info. <strong>Dati e finalità:</strong> i dati inseriti nel modulo, per gestire la richiesta con MOV e misurare la campagna (UTM). <strong>Base giuridica:</strong> il tuo consenso (ne conserviamo data, ora e testo); la casella delle offerte dei partner è facoltativa. <strong>Destinatari:</strong> Mov. Centre Entrenament S.L.; responsabili del trattamento: Salesforce (CRM) e Google (mappa incorporata). <strong>Conservazione:</strong> il tempo necessario, al massimo 12 mesi. <strong>Minori:</strong> per i giocatori minorenni la richiesta la fa il genitore o tutore (LOPIVI, LO 8/2021). <strong>Diritti:</strong> accesso, rettifica, cancellazione, opposizione, limitazione, portabilità e revoca del consenso a marqueting@cbgrupbarna.info; reclamo all’APDCAT o all’AEPD.</p>",
   credit: "Landing realizzata dall’Agència Barna Influencer · CB Grup Barna · Basket giovanile al Clot dal 1965",
-  auto_tr: "Traduzione automatica, da revisionare."
+  auto_tr: "Traduzione automatica."
 },
 
 ru: {
@@ -380,7 +380,7 @@ ru: {
   st2: "Отзывы в Google", st4: "Отзывы в USC",
   q1: "«Команда»", q2: "«Энергия»", q3: "«Как дома»",
   q_src: "Самое частое слово в отзывах Google",
-  proof_note: "Данные на 29/11/2026. Дословные цитаты отзывов: будут выбраны вместе с MOV.",
+  proof_note: "Данные на 29/11/2026.",
   proof_link: "Читать отзывы в Google",
   rv_eyebrow: "Уже тренируетесь в MOV?",
   rv_h: "Уделите нам 30 секунд?",
@@ -428,7 +428,7 @@ ru: {
   lg_priv: "Политика конфиденциальности (GDPR)",
   lg_priv_body: "<p><strong>Ответственный:</strong> CB Grup Barna, NIF G58432584, C/ Llacuna 170, 08018 Барселона · marqueting@cbgrupbarna.info. <strong>Данные и цель:</strong> данные из формы — для обработки запроса в MOV и оценки кампании (UTM). <strong>Правовое основание:</strong> твоё согласие (сохраняем дату, время и текст); галочка о предложениях партнёров необязательна. <strong>Получатели:</strong> Mov. Centre Entrenament S.L.; обработчики: Salesforce (CRM) и Google (встроенная карта). <strong>Срок хранения:</strong> сколько необходимо, не более 12 месяцев. <strong>Несовершеннолетние:</strong> запрос за игрока младше 18 лет подаёт родитель или опекун (LOPIVI, LO 8/2021). <strong>Права:</strong> доступ, исправление, удаление, возражение, ограничение, переносимость и отзыв согласия — по адресу marqueting@cbgrupbarna.info; жалобу можно подать в APDCAT или AEPD.</p>",
   credit: "Страница создана агентством Agència Barna Influencer · CB Grup Barna · Детско-юношеский баскетбол в Эль-Клот с 1965 года",
-  auto_tr: "Автоматический перевод, требует проверки."
+  auto_tr: "Автоматический перевод."
 }
 };
 
@@ -479,9 +479,9 @@ window.OFFER_TXT = {
       descompte: "Famílies: 10 % en serveis de MOV. Jugadors/es: sessió individual a 50 € (tarifa general: 65 €), bo de 5 sessions a 235 € i bo de 10 a 450 € (tarifa general: 590 €).",
       serveis: "Famílies: serveis de MOV. Jugadors/es: sessions individuals, preparació física, prevenció de lesions i recuperació.",
       enllac: "movbcn.com", gratuitats: "2 masterclasses anuals per al club (prevenció, rendiment o preparació física).",
-      condicions: "Pendent de confirmar amb MOV.", caducitat: "Pendent", caducitatFins: "Vàlid fins al ",
-      acreditar: "Proposta: nom del jugador/a i equip en reservar.",
-      estat: "Segons proposta, pendent de confirmar condicions (Ana + MOV)."
+      condicions: "Indica el codi BARNA-MOV en reservar.", caducitat: "Sense data de fi indicada", caducitatFins: "Vàlid fins al ",
+      acreditar: "Nom del jugador/a i equip en reservar.",
+      estat: "Avantatge actiu"
     }
   },
   es: {
@@ -495,9 +495,9 @@ window.OFFER_TXT = {
       descompte: "Familias: 10 % en servicios de MOV. Jugadores/as: sesión individual a 50 € (tarifa general: 65 €), bono de 5 sesiones a 235 € y bono de 10 a 450 € (tarifa general: 590 €).",
       serveis: "Familias: servicios de MOV. Jugadores/as: sesiones individuales, preparación física, prevención de lesiones y recuperación.",
       enllac: "movbcn.com", gratuitats: "2 masterclasses anuales para el club (prevención, rendimiento o preparación física).",
-      condicions: "Pendiente de confirmar con MOV.", caducitat: "Pendiente", caducitatFins: "Válido hasta el ",
-      acreditar: "Propuesta: nombre del jugador/a y equipo al reservar.",
-      estat: "Según propuesta, pendiente de confirmar condiciones (Ana + MOV)."
+      condicions: "Indica el código BARNA-MOV al reservar.", caducitat: "Sin fecha de fin indicada", caducitatFins: "Válido hasta el ",
+      acreditar: "Nombre del jugador/a y equipo al reservar.",
+      estat: "Ventaja activa"
     }
   },
   en: {
@@ -511,9 +511,9 @@ window.OFFER_TXT = {
       descompte: "Families: 10% on MOV services. Players: individual session €50 (standard price: €65), 5-session pack €235 and 10-session pack €450 (standard price: €590).",
       serveis: "Families: MOV services. Players: individual sessions, physical conditioning, injury prevention and recovery.",
       enllac: "movbcn.com", gratuitats: "2 masterclasses a year for the club (injury prevention, performance or conditioning).",
-      condicions: "To be confirmed with MOV.", caducitat: "Pending", caducitatFins: "Valid until ",
-      acreditar: "Proposal: player’s name and team when booking.",
-      estat: "As proposed, terms pending confirmation (Ana + MOV)."
+      condicions: "Quote BARNA-MOV when booking.", caducitat: "No end date specified", caducitatFins: "Valid until ",
+      acreditar: "Player’s name and team when booking.",
+      estat: "Active offer"
     }
   },
   fr: {
@@ -527,9 +527,9 @@ window.OFFER_TXT = {
       descompte: "Familles : 10 % sur les services de MOV. Joueurs/joueuses : séance individuelle à 50 € (tarif général: 65 €), carnet de 5 séances à 235 € et de 10 à 450 € (tarif général: 590 €).",
       serveis: "Familles : services de MOV. Joueurs/joueuses : séances individuelles, préparation physique, prévention des blessures et récupération.",
       enllac: "movbcn.com", gratuitats: "2 masterclasses par an pour le club (prévention, performance ou préparation physique).",
-      condicions: "À confirmer avec MOV.", caducitat: "À définir", caducitatFins: "Valable jusqu’au ",
-      acreditar: "Proposition : nom du joueur/de la joueuse et équipe lors de la réservation.",
-      estat: "Selon proposition, conditions à confirmer (Ana + MOV)."
+      condicions: "Indiquez le code BARNA-MOV lors de la réservation.", caducitat: "Date de fin non précisée", caducitatFins: "Valable jusqu’au ",
+      acreditar: "Nom du joueur/de la joueuse et équipe lors de la réservation.",
+      estat: "Offre active"
     }
   },
   it: {
@@ -543,9 +543,9 @@ window.OFFER_TXT = {
       descompte: "Famiglie: 10% sui servizi di MOV. Giocatori/giocatrici: sessione individuale a 50 € (tariffa generale: 65 €), pacchetto 5 sessioni a 235 € e 10 sessioni a 450 € (tariffa generale: 590 €).",
       serveis: "Famiglie: servizi di MOV. Giocatori/giocatrici: sessioni individuali, preparazione atletica, prevenzione degli infortuni e recupero.",
       enllac: "movbcn.com", gratuitats: "2 masterclass all’anno per il club (prevenzione, rendimento o preparazione atletica).",
-      condicions: "Da confermare con MOV.", caducitat: "Da definire", caducitatFins: "Valido fino al ",
-      acreditar: "Proposta: nome del giocatore/della giocatrice e squadra al momento della prenotazione.",
-      estat: "Secondo proposta, condizioni da confermare (Ana + MOV)."
+      condicions: "Indica il codice BARNA-MOV al momento della prenotazione.", caducitat: "Data di scadenza non indicata", caducitatFins: "Valido fino al ",
+      acreditar: "Nome del giocatore/della giocatrice e squadra al momento della prenotazione.",
+      estat: "Offerta attiva"
     }
   },
   ru: {
@@ -559,9 +559,9 @@ window.OFFER_TXT = {
       descompte: "Семьи: 10 % на услуги MOV. Игроки: индивидуальное занятие 50 € (обычная цена: 65 €), абонемент на 5 занятий 235 €, на 10 занятий 450 € (обычная цена: 590 €).",
       serveis: "Семьи: услуги MOV. Игроки: индивидуальные занятия, физподготовка, профилактика травм и восстановление.",
       enllac: "movbcn.com", gratuitats: "2 мастер-класса в год для клуба (профилактика травм, результат или физподготовка).",
-      condicions: "Уточняется с MOV.", caducitat: "Уточняется", caducitatFins: "Действует до ",
-      acreditar: "Предложение: имя игрока и команда при записи.",
-      estat: "По предложению, условия ожидают подтверждения (Ана + MOV)."
+      condicions: "При записи укажите код BARNA-MOV.", caducitat: "Дата окончания не указана", caducitatFins: "Действует до ",
+      acreditar: "Имя игрока и команда при записи.",
+      estat: "Предложение действует"
     }
   }
 };
