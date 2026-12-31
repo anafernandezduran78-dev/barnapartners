@@ -7,10 +7,10 @@ permissions:
   contents: write
 jobs:
   review:
-    if: github.event.before == 'ff8bc4796b7a29c7f29c981094a141a12ac8e1fa'
+    if: github.event.before == '31aa02b3ee302af592662c0358a2d0a50b19b8b3'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: |
           python3 - <<'PY'
           from pathlib import Path
@@ -38,6 +38,11 @@ jobs:
            new=re.sub(r'\s*[|·]\s*CB Grup Barna\s*$','',title,flags=re.I) if len(title)>60 else title
            if new and new!=title:s=s[:m.start(1)]+html.escape(new)+s[m.end(1):]
            head=""
+           if d=="mov" and lang=="ca" and "BARNA-MOV" in s and "Poblenou" in s and not re.search(r'"@type"\s*:\s*"Service"',s):
+            service={"@context":"https://schema.org","@type":"Service","name":"Entrenament personal a Poblenou per a la comunitat del CB Grup Barna","provider":{"@type":"Organization","name":"MOV"},"areaServed":"Poblenou, Barcelona","url":url,"serviceType":"Entrenament personal i preparació física"}
+            head+='<script data-id="barna-seo-31" type="application/ld+json">'+json.dumps(service,ensure_ascii=False)+'</script>\n'
+           if d=="mov" and not head and 'rel="up"' not in s:
+            head+='<link rel="up" href="https://barnapartners.eu/" title="Barna Partners">\n'
            if "twitter:title" not in s and new:
             head+='<meta name="twitter:title" content="'+html.escape(new)+'">\n'
            if "BreadcrumbList" not in s:
